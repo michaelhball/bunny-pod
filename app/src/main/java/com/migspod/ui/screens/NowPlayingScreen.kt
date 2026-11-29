@@ -162,7 +162,9 @@ fun NowPlayingScreen(
                         // Gives up height first, so the controls stay on screen in landscape.
                         .weight(1f, fill = false)
                         .fillMaxWidth(0.8f)
-                        .aspectRatio(1f)
+                        // Height first: on a short screen the square shrinks to the space
+                        // left, instead of drawing over the top bar and the title.
+                        .aspectRatio(1f, matchHeightConstraintsFirst = true)
                         .shadow(12.dp, RoundedCornerShape(20.dp))
                         .clip(RoundedCornerShape(20.dp)),
                     contentScale = ContentScale.Crop,
