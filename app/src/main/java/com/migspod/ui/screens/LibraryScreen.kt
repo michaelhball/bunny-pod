@@ -25,11 +25,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
+import com.migspod.R
 import com.migspod.data.PodcastRepository
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -43,7 +45,7 @@ fun LibraryScreen(
     val podcasts by remember { repository.getAllPodcasts() }.collectAsStateWithLifecycle(null)
 
     Column(modifier = Modifier.fillMaxSize()) {
-        TopAppBar(title = { Text("MigsPod") })
+        TopAppBar(title = { Text(stringResource(R.string.app_name)) })
 
         val loaded = podcasts ?: return@Column
         if (loaded.isEmpty()) {

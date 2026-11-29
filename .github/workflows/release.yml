@@ -75,7 +75,7 @@ jobs:
           VERSION: ${{ steps.ver.outputs.version }}
         run: |
           gh release create "$GITHUB_REF_NAME" \
-            --title "MigsPod v$VERSION" \
+            --title "bunnypod v$VERSION" \
             --notes "Release v$VERSION. See commit log for changes." \
             app/build/outputs/apk/release/app-release.apk \
             app/build/outputs/bundle/release/app-release.aab

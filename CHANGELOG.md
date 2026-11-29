@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- The app is called bunnypod: the name under the icon, the Library title and the battery prompt use it
+
 ### Fixed
 - On shorter screens the Now Playing artwork fits the space above the title; it drew over the top bar and the episode title
 

@@ -22,7 +22,7 @@ private const val PREFS = "migspod_player"
 private const val KEY_NUDGE_SHOWN = "battery_nudge_shown"
 
 /**
- * One-time prompt asking the user to exempt MigsPod from battery optimization.
+ * One-time prompt asking the user to exempt bunnypod from battery optimization.
  *
  * Aggressive OEM power management (notably ColorOS/OPPO, MIUI, etc.) kills the
  * playback foreground service when the app is swiped from recents, stopping
@@ -57,9 +57,9 @@ fun BatteryOptimizationNudge() {
         text = {
             Text(
                 "Some phones stop audio when you swipe the app away from recents. " +
-                    "To keep episodes playing in the background, allow MigsPod to run " +
+                    "To keep episodes playing in the background, allow bunnypod to run " +
                     "without battery restrictions — look for “Allow background " +
-                    "activity” or set MigsPod to “Don’t optimize”."
+                    "activity” or set bunnypod to “Don’t optimize”."
             )
         },
         confirmButton = {
