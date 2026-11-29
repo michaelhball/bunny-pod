@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to MigsPod will be documented in this file.
+All notable changes to bunnypod will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - The app is called bunnypod: the name under the icon, the Library title and the battery prompt use it
+- The app icon shows bunny ears on a pair of headphones. The launcher draws the icon from vector shapes, so the icon stays sharp at every size and follows the launcher's icon shape
 
 ### Fixed
 - On shorter screens the Now Playing artwork fits the space above the title; it drew over the top bar and the episode title

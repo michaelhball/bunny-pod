@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.148"
+        android:scaleY="0.148"
+        android:translateX="16.11"
+        android:translateY="17.3">
+        <path
+            android:pathData="M205.43,253.03 C147.93,198.18 93.13,92.12 146.98,69.26 C200.83,46.41 239.06,159.5 238.57,238.97 Z"
+            android:fillColor="#FFFFFF" />
+        <path
+            android:pathData="M273.43,238.97 C272.94,159.5 311.17,46.41 365.02,69.26 C418.87,92.12 364.07,198.18 306.57,253.03 Z"
+            android:fillColor="#FFFFFF" />
+        <path
+            android:pathData="M144,346 A112,112 0 0 1 368,346"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="38" />
+        <path
+            android:pathData="M104,356 A40,40 0 0 1 184,356 V390 A40,40 0 0 1 104,390 Z"
+            android:fillColor="#FFFFFF" />
+        <path
+            android:pathData="M328,356 A40,40 0 0 1 408,356 V390 A40,40 0 0 1 328,390 Z"
+            android:fillColor="#FFFFFF" />
+        <path
+            android:pathData="M202.46,199.97 C194.73,203.26 168.97,172.25 153.88,136.71 C145.3,116.5 146.59,96.59 156.75,92.28 C166.91,87.96 182.12,100.87 190.7,121.08 C205.79,156.62 210.2,196.69 202.46,199.97 Z"
+            android:fillColor="#B9ABFF" />
+        <path
+            android:pathData="M309.54,199.97 C301.8,196.69 306.21,156.62 321.3,121.08 C329.88,100.87 345.09,87.96 355.25,92.28 C365.41,96.59 366.7,116.5 358.12,136.71 C343.03,172.25 317.27,203.26 309.54,199.97 Z"
+            android:fillColor="#B9ABFF" />
+        <path
+            android:pathData="M129,355 A15,15 0 0 1 159,355 V391 A15,15 0 0 1 129,391 Z"
+            android:fillColor="#B9ABFF" />
+        <path
+            android:pathData="M353,355 A15,15 0 0 1 383,355 V391 A15,15 0 0 1 353,391 Z"
+            android:fillColor="#B9ABFF" />
+    </group>
+</vector>
