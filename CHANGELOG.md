@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-11-29
+
+### Added
+- If the app crashes, it sends a crash report to Firebase Crashlytics; the report carries no name, subscriptions or listening history (see PRIVACY.md)
+
 ### Changed
 - The app is called bunnypod: the name under the icon, the Library title and the battery prompt use it
 - The app icon shows bunny ears on a pair of headphones. The launcher draws the icon from vector shapes, so the icon stays sharp at every size and follows the launcher's icon shape
