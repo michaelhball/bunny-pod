@@ -7,7 +7,7 @@ import androidx.media3.common.MediaMetadata
 import coil.imageLoader
 import coil.request.ImageRequest
 import coil.request.SuccessResult
-import com.migspod.MigsPodApp
+import com.migspod.BunnypodApp
 import com.migspod.data.Episode
 import com.migspod.data.Podcast
 import com.migspod.data.sha256Hex
@@ -52,7 +52,7 @@ internal suspend fun loadArtworkBytes(url: String?): ByteArray? {
     if (url.isNullOrEmpty()) return null
     return withContext(Dispatchers.IO) {
         runCatching {
-            val context = MigsPodApp.instance
+            val context = BunnypodApp.instance
             val request = ImageRequest.Builder(context)
                 .data(url)
                 .size(ARTWORK_SIZE_PX)

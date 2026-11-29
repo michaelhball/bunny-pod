@@ -8,7 +8,7 @@ import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
 import com.google.common.util.concurrent.ListenableFuture
 import com.google.common.util.concurrent.MoreExecutors
-import com.migspod.MigsPodApp
+import com.migspod.BunnypodApp
 import com.migspod.data.Episode
 import com.migspod.data.Podcast
 import kotlinx.coroutines.Dispatchers
@@ -71,7 +71,7 @@ object PlayerController {
         saveLastEpisode(episode.id)
 
         val podcast = withContext(Dispatchers.IO) {
-            MigsPodApp.instance.database.podcastDao().getPodcast(episode.podcastFeedUrl)
+            BunnypodApp.instance.database.podcastDao().getPodcast(episode.podcastFeedUrl)
         }
 
         // Pass the start position into setMediaItem rather than seekTo() afterwards —
@@ -92,7 +92,7 @@ object PlayerController {
 
     /** Stop and unload, and forget the episode so it isn't restored on next launch. */
     fun close() {
-        MigsPodApp.instance.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit {
+        BunnypodApp.instance.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit {
             remove(KEY_LAST_EPISODE)
         }
         stop()
@@ -136,10 +136,10 @@ object PlayerController {
 
     /** The last episode played, if it's unfinished — what "resume" should bring back. */
     internal suspend fun loadLastEpisode(): Pair<Episode, Podcast?>? = withContext(Dispatchers.IO) {
-        val id = MigsPodApp.instance
+        val id = BunnypodApp.instance
             .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
             .getString(KEY_LAST_EPISODE, null) ?: return@withContext null
-        val db = MigsPodApp.instance.database
+        val db = BunnypodApp.instance.database
         val episode = db.episodeDao().getEpisode(id) ?: return@withContext null
         if (episode.isCompleted) return@withContext null
         episode to db.podcastDao().getPodcast(episode.podcastFeedUrl)
@@ -164,7 +164,7 @@ object PlayerController {
      * is what the system lockscreen / notification / Quick Settings actually render.
      */
     private fun embedArtwork(artworkUrl: String?, episodeId: String) {
-        MigsPodApp.instance.appScope.launch {
+        BunnypodApp.instance.appScope.launch {
             val bytes = loadArtworkBytes(artworkUrl) ?: return@launch
             withContext(Dispatchers.Main) {
                 val controller = mediaController ?: return@withContext
@@ -182,13 +182,13 @@ object PlayerController {
     }
 
     private fun saveLastEpisode(episodeId: String) {
-        MigsPodApp.instance.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit {
+        BunnypodApp.instance.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit {
             putString(KEY_LAST_EPISODE, episodeId)
         }
     }
 
     private fun restoreLastEpisode() {
-        MigsPodApp.instance.appScope.launch {
+        BunnypodApp.instance.appScope.launch {
             val (episode, podcast) = loadLastEpisode() ?: return@launch
             // Don't resurrect one that was never actually started.
             if (episode.playbackPositionMs <= 0) return@launch

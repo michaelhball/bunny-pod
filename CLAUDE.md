@@ -1,4 +1,4 @@
-# MigsPod - Claude Code Instructions
+# bunnypod - Claude Code Instructions
 
 ## Git Workflow
 - This repo has a remote (`origin`, GitHub: `michaelhball/bunny-pod`). After committing, push to `origin main` to keep the remote current (batch pushes at the end of a turn are fine).

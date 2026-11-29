@@ -21,7 +21,7 @@ import com.migspod.data.Episode
 import com.migspod.data.Podcast
 import com.migspod.data.PodcastRepository
 import com.migspod.ui.screens.EpisodeDetailContent
-import com.migspod.ui.theme.MigsPodTheme
+import com.migspod.ui.theme.BunnypodTheme
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Before
@@ -54,7 +54,7 @@ class EpisodeDetailScreenTest {
     @Test
     fun takesFullHeightBeforeTheEpisodeHasLoaded() {
         composeTestRule.setContent {
-            MigsPodTheme {
+            BunnypodTheme {
                 Column(Modifier.width(300.dp).height(400.dp)) {
                     Box(Modifier.testTag("content")) {
                         EpisodeDetailContent(
@@ -83,7 +83,7 @@ class EpisodeDetailScreenTest {
             )
         ))
         composeTestRule.setContent {
-            MigsPodTheme {
+            BunnypodTheme {
                 EpisodeDetailContent(episodeId = "ep-long", repository = repository, onNowPlaying = {})
             }
         }
@@ -111,7 +111,7 @@ class EpisodeDetailScreenTest {
         ))
 
         composeTestRule.setContent {
-            MigsPodTheme {
+            BunnypodTheme {
                 EpisodeDetailContent(
                     episodeId = "ep-1",
                     repository = repository,
@@ -136,7 +136,7 @@ class EpisodeDetailScreenTest {
         ))
 
         composeTestRule.setContent {
-            MigsPodTheme {
+            BunnypodTheme {
                 EpisodeDetailContent(
                     episodeId = "ep-1",
                     repository = repository,
@@ -159,7 +159,7 @@ class EpisodeDetailScreenTest {
         ))
 
         composeTestRule.setContent {
-            MigsPodTheme {
+            BunnypodTheme {
                 EpisodeDetailContent(
                     episodeId = "ep-1",
                     repository = repository,
@@ -182,7 +182,7 @@ class EpisodeDetailScreenTest {
         ))
 
         composeTestRule.setContent {
-            MigsPodTheme {
+            BunnypodTheme {
                 EpisodeDetailContent(
                     episodeId = "ep-1",
                     repository = repository,

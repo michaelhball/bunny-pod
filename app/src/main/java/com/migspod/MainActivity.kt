@@ -12,8 +12,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import com.migspod.player.PlayerController
-import com.migspod.ui.MigsPodApp
-import com.migspod.ui.theme.MigsPodTheme
+import com.migspod.ui.BunnypodApp
+import com.migspod.ui.theme.BunnypodTheme
 
 class MainActivity : ComponentActivity() {
 
@@ -28,8 +28,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
         maybeRequestNotificationPermission()
         setContent {
-            MigsPodTheme {
-                MigsPodApp()
+            BunnypodTheme {
+                BunnypodApp()
             }
         }
     }

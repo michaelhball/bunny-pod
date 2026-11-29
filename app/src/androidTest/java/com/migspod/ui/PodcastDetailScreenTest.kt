@@ -14,7 +14,7 @@ import com.migspod.data.Episode
 import com.migspod.data.Podcast
 import com.migspod.data.PodcastRepository
 import com.migspod.ui.screens.PodcastDetailScreen
-import com.migspod.ui.theme.MigsPodTheme
+import com.migspod.ui.theme.BunnypodTheme
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertFalse
@@ -75,7 +75,7 @@ class PodcastDetailScreenTest {
         ))
 
         composeTestRule.setContent {
-            MigsPodTheme {
+            BunnypodTheme {
                 PodcastDetailScreen(
                     feedUrl = "feed-1",
                     repository = repository,
@@ -101,7 +101,7 @@ class PodcastDetailScreenTest {
         )
 
         composeTestRule.setContent {
-            MigsPodTheme {
+            BunnypodTheme {
                 PodcastDetailScreen(
                     feedUrl = "feed-1",
                     repository = repository,
@@ -130,7 +130,7 @@ class PodcastDetailScreenTest {
         ))
 
         composeTestRule.setContent {
-            MigsPodTheme {
+            BunnypodTheme {
                 PodcastDetailScreen(
                     feedUrl = "feed-1",
                     repository = repository,
@@ -152,7 +152,7 @@ class PodcastDetailScreenTest {
         var backCalled = false
 
         composeTestRule.setContent {
-            MigsPodTheme {
+            BunnypodTheme {
                 PodcastDetailScreen(
                     feedUrl = "feed-1",
                     repository = repository,

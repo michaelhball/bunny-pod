@@ -12,7 +12,7 @@ import com.migspod.data.Episode
 import com.migspod.data.Podcast
 import com.migspod.data.PodcastRepository
 import com.migspod.ui.screens.NewEpisodesScreen
-import com.migspod.ui.theme.MigsPodTheme
+import com.migspod.ui.theme.BunnypodTheme
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Before
@@ -45,7 +45,7 @@ class NewEpisodesScreenTest {
     @Test
     fun emptyStateShowsMessage() {
         composeTestRule.setContent {
-            MigsPodTheme {
+            BunnypodTheme {
                 NewEpisodesScreen(repository = repository, onEpisodeClick = {})
             }
         }
@@ -72,7 +72,7 @@ class NewEpisodesScreenTest {
         ))
 
         composeTestRule.setContent {
-            MigsPodTheme {
+            BunnypodTheme {
                 NewEpisodesScreen(repository = repository, onEpisodeClick = {})
             }
         }
@@ -97,7 +97,7 @@ class NewEpisodesScreenTest {
         ))
 
         composeTestRule.setContent {
-            MigsPodTheme {
+            BunnypodTheme {
                 NewEpisodesScreen(repository = repository, onEpisodeClick = {})
             }
         }
@@ -119,7 +119,7 @@ class NewEpisodesScreenTest {
             Episode(id = "e", podcastFeedUrl = "f", title = "Old", publishedDate = now - 30 * day),
         ))
         composeTestRule.setContent {
-            MigsPodTheme {
+            BunnypodTheme {
                 NewEpisodesScreen(repository = repository, onEpisodeClick = {})
             }
         }

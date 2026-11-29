@@ -1,4 +1,4 @@
-# MigsPod Manual Testing Plan
+# bunnypod Manual Testing Plan
 
 Things automation can't verify reliably. Run end-to-end on a real device before the first Play Store push. Tick each box; note pass/fail beside it.
 
@@ -17,7 +17,7 @@ Install the new debug build **over** the existing one (`./gradlew installDebug`)
 - [ ] Paste a feed URL into the search box and hit search → the Add dialog opens prefilled
 - [ ] Pause → mini-player shows **✕** → tap it → player gone; relaunch → it does **not** come back
 - [ ] Podcast ⋮ → Unsubscribe → confirmation dialog; Cancel keeps it; Unsubscribe removes it (and its downloads)
-- [ ] **Headphone/Bluetooth resume**: play something, pause, swipe MigsPod from recents (or let the OS kill it), press play on the headphones → the last episode resumes at its position
+- [ ] **Headphone/Bluetooth resume**: play something, pause, swipe bunnypod from recents (or let the OS kill it), press play on the headphones → the last episode resumes at its position
 
 **Fixes to confirm**
 - [ ] Mini-player now also shows on a podcast's page (play from an episode's ⋮ menu there)
@@ -101,7 +101,7 @@ _Original pass: BROKEN — after quitting, the mini-player was gone on relaunch 
 - [x] Re-open app → mini-player is back, pointing at that episode _(fixed: restore-on-launch; verified on-device)_
 - [x] Resume → audio starts at saved position, not 0:00 _(fixed: pass start position into setMediaItem; verified on-device — resumed at ~1:20:00, DB playbackPositionMs persisted)_
 - [ ] **Force-quit via Settings → Apps → Force stop** → re-open → mini-player restored, resumes at saved position
-- [ ] Listen for ~5 minutes, swipe app away from recents *while playing* — playback continues in the background — _⚠️ on this ColorOS/OPPO device the OS kills the swiped app's service even though it's a proper foreground service. Background playback can't be guaranteed without exempting MigsPod from battery optimization (Settings → Battery → MigsPod → Allow background activity / don't optimize). After a kill, relaunch now restores the session so nothing is lost._
+- [ ] Listen for ~5 minutes, swipe app away from recents *while playing* — playback continues in the background — _⚠️ on this ColorOS/OPPO device the OS kills the swiped app's service even though it's a proper foreground service. Background playback can't be guaranteed without exempting bunnypod from battery optimization (Settings → Battery → bunnypod → Allow background activity / don't optimize). After a kill, relaunch now restores the session so nothing is lost._
 - [ ] After ~10s in background, pull notification → media card present with working controls _(confirmed at framework level: foreground notification `channel=default_channel_id, category=transport`; ColorOS shows it in the shade's media area, not as a banner)_
 
 ## 7. Episode completion
@@ -173,14 +173,14 @@ Or simpler: wait ~1h with the app installed and Wi-Fi available, then check that
 
 - [ ] **Notification posture**: notification appears low-priority (no sound/vibration)
 - [ ] **Notification dismissal**: cannot be dismissed while playing (foreground service requirement) — verify swiping it does nothing during playback
-- [ ] **App in Recents**: shows correct app name "MigsPod" and icon
+- [ ] **App in Recents**: shows correct app name "bunnypod" and icon
 - [ ] **App icon on launcher**: rendered correctly (note: custom icon still TODO per `TODO.md`)
 - [ ] **Themed icon** (Android 13+, Settings → Wallpaper & style → Themed icons): currently NOT supported — note as known issue until monochrome layer added
 
 ## 15. Memory & battery sanity
 
 - [ ] Play continuously for 30 minutes → memory stable (use Android Studio Profiler or `dumpsys meminfo com.migspod`)
-- [ ] Battery usage screen shows MigsPod ≲ similar to other media apps for the same playback duration
+- [ ] Battery usage screen shows bunnypod ≲ similar to other media apps for the same playback duration
 
 ## 16. Upgrade path
 

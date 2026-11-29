@@ -23,5 +23,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "MigsPod"
+rootProject.name = "bunnypod"
 include(":app")

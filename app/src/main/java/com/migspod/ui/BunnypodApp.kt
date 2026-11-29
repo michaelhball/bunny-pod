@@ -35,7 +35,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.migspod.MigsPodApp as App
+import com.migspod.BunnypodApp as App
 import com.migspod.player.PlaybackState
 import com.migspod.ui.screens.DownloadsScreen
 import com.migspod.ui.screens.EpisodeDetailSheet
@@ -89,7 +89,7 @@ private fun NavController.popIfCurrent(route: String) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MigsPodApp() {
+fun BunnypodApp() {
     val navController = rememberNavController()
     val repository = App.instance.repository
     val currentEpisodeId by PlaybackState.currentEpisodeId.collectAsStateWithLifecycle()

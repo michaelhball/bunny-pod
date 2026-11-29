@@ -20,7 +20,7 @@ import androidx.media3.session.MediaSessionService
 import com.google.common.util.concurrent.ListenableFuture
 import com.google.common.util.concurrent.SettableFuture
 import com.migspod.MainActivity
-import com.migspod.MigsPodApp
+import com.migspod.BunnypodApp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -51,7 +51,7 @@ class PlaybackService : MediaSessionService() {
         // our own channel + a fixed id makes the behaviour deterministic.
         setMediaNotificationProvider(
             DefaultMediaNotificationProvider.Builder(this)
-                .setChannelId(MigsPodApp.PLAYBACK_CHANNEL_ID)
+                .setChannelId(BunnypodApp.PLAYBACK_CHANNEL_ID)
                 .setNotificationId(MEDIA_NOTIFICATION_ID)
                 .build()
         )
@@ -160,7 +160,7 @@ class PlaybackService : MediaSessionService() {
                 // A paused restore failing (e.g. offline at launch) isn't worth a toast;
                 // tapping play retries and reports then.
                 if (!exoPlayer.playWhenReady) return
-                MigsPodApp.instance.showToast(playbackErrorMessage(error))
+                BunnypodApp.instance.showToast(playbackErrorMessage(error))
                 // The buttons follow playWhenReady, so this shows Play, which retries.
                 exoPlayer.pause()
             }
@@ -194,15 +194,15 @@ class PlaybackService : MediaSessionService() {
 
     // App scope, not the service's: the final save in onDestroy must outlive it.
     private fun savePosition(episodeId: String, positionMs: Long) {
-        MigsPodApp.instance.appScope.launch(dbWrites) {
-            MigsPodApp.instance.database.episodeDao().updatePlaybackPosition(episodeId, positionMs)
+        BunnypodApp.instance.appScope.launch(dbWrites) {
+            BunnypodApp.instance.database.episodeDao().updatePlaybackPosition(episodeId, positionMs)
         }
     }
 
     private fun markCurrentCompleted() {
         val episodeId = player?.currentMediaItem?.episodeId ?: return
-        MigsPodApp.instance.appScope.launch(dbWrites) {
-            val db = MigsPodApp.instance.database
+        BunnypodApp.instance.appScope.launch(dbWrites) {
+            val db = BunnypodApp.instance.database
             db.episodeDao().markCompleted(episodeId, true)
             db.episodeDao().updatePlaybackPosition(episodeId, 0)
         }

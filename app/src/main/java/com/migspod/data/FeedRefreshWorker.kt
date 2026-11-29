@@ -3,7 +3,7 @@ package com.migspod.data
 import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
-import com.migspod.MigsPodApp
+import com.migspod.BunnypodApp
 
 class FeedRefreshWorker(
     context: Context,
@@ -11,7 +11,7 @@ class FeedRefreshWorker(
 ) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
-        val result = MigsPodApp.instance.repository.refreshAllPodcasts()
+        val result = BunnypodApp.instance.repository.refreshAllPodcasts()
         return if (result.isSuccess) Result.success() else Result.retry()
     }
 }

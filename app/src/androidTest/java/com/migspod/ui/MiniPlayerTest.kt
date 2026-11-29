@@ -14,7 +14,7 @@ import com.migspod.data.Podcast
 import com.migspod.data.PodcastRepository
 import com.migspod.player.PlaybackState
 import com.migspod.ui.components.MiniPlayer
-import com.migspod.ui.theme.MigsPodTheme
+import com.migspod.ui.theme.BunnypodTheme
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertNull
@@ -54,7 +54,7 @@ class MiniPlayerTest {
     fun pausedPlayerCanBeClosed() {
         PlaybackState.currentEpisodeId.value = "ep-1"
         composeTestRule.setContent {
-            MigsPodTheme {
+            BunnypodTheme {
                 MiniPlayer(repository = repository, onClick = {})
             }
         }

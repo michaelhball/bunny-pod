@@ -14,7 +14,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.migspod.data.AppDatabase
 import com.migspod.data.PodcastRepository
 import com.migspod.ui.screens.SearchScreen
-import com.migspod.ui.theme.MigsPodTheme
+import com.migspod.ui.theme.BunnypodTheme
 import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
@@ -51,7 +51,7 @@ class SearchScreenTest {
     @Test
     fun searchScreenShowsSearchField() {
         composeTestRule.setContent {
-            MigsPodTheme {
+            BunnypodTheme {
                 SearchScreen(repository = repository)
             }
         }
@@ -61,7 +61,7 @@ class SearchScreenTest {
     @Test
     fun searchScreenShowsTitle() {
         composeTestRule.setContent {
-            MigsPodTheme {
+            BunnypodTheme {
                 SearchScreen(repository = repository)
             }
         }
@@ -71,7 +71,7 @@ class SearchScreenTest {
     @Test
     fun canTypeInSearchField() {
         composeTestRule.setContent {
-            MigsPodTheme {
+            BunnypodTheme {
                 SearchScreen(repository = repository)
             }
         }
@@ -83,7 +83,7 @@ class SearchScreenTest {
     @Test
     fun searchWithQueryShowsResultsOrLoading() {
         composeTestRule.setContent {
-            MigsPodTheme {
+            BunnypodTheme {
                 SearchScreen(repository = repository)
             }
         }
@@ -102,7 +102,7 @@ class SearchScreenTest {
     @Test
     fun addByUrlRejectsAnInvalidAddress() {
         composeTestRule.setContent {
-            MigsPodTheme {
+            BunnypodTheme {
                 SearchScreen(repository = repository)
             }
         }
@@ -129,7 +129,7 @@ class SearchScreenTest {
         var opened: String? = null
         try {
             composeTestRule.setContent {
-                MigsPodTheme {
+                BunnypodTheme {
                     SearchScreen(repository = repository, onResultClick = { opened = it })
                 }
             }
@@ -149,7 +149,7 @@ class SearchScreenTest {
     @Test
     fun pastingAFeedUrlIntoSearchOffersToAddIt() {
         composeTestRule.setContent {
-            MigsPodTheme {
+            BunnypodTheme {
                 SearchScreen(repository = repository)
             }
         }

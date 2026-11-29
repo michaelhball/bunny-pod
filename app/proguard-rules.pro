@@ -1,4 +1,4 @@
-# MigsPod R8 rules.
+# bunnypod R8 rules.
 # Room, Media3, Coil and coroutines ship their own consumer rules, and the app does
 # no reflection of its own, so nothing here needs a -keep.
 

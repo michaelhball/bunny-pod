@@ -10,7 +10,7 @@ import com.migspod.data.AppDatabase
 import com.migspod.data.Podcast
 import com.migspod.data.PodcastRepository
 import com.migspod.ui.screens.LibraryScreen
-import com.migspod.ui.theme.MigsPodTheme
+import com.migspod.ui.theme.BunnypodTheme
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Before
@@ -43,7 +43,7 @@ class LibraryScreenTest {
     @Test
     fun emptyLibraryShowsMessage() {
         composeTestRule.setContent {
-            MigsPodTheme {
+            BunnypodTheme {
                 LibraryScreen(repository = repository, onPodcastClick = {})
             }
         }
@@ -60,7 +60,7 @@ class LibraryScreenTest {
         )
 
         composeTestRule.setContent {
-            MigsPodTheme {
+            BunnypodTheme {
                 LibraryScreen(repository = repository, onPodcastClick = {})
             }
         }

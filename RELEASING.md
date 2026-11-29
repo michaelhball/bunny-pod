@@ -1,4 +1,4 @@
-# Releasing MigsPod
+# Releasing bunnypod
 
 This is the canonical release process. It mirrors the migs-music setup so the
 same secret names and patterns apply across both Android projects.
@@ -106,7 +106,7 @@ git push && git push --tags  # CI takes over from here
 CI will:
 
 1. Build a signed APK + AAB
-2. Create a GitHub Release named `MigsPod v1.0.1` with both artifacts attached
+2. Create a GitHub Release named `bunnypod v1.0.1` with both artifacts attached
 3. Upload the AAB to the Play Store Internal track (if `PLAY_SERVICE_ACCOUNT_JSON` is configured)
 
 After CI is green:

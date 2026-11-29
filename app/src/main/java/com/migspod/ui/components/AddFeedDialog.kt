@@ -22,7 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import com.migspod.MigsPodApp as App
+import com.migspod.BunnypodApp as App
 import com.migspod.data.PodcastRepository
 import com.migspod.data.normalizeFeedUrl
 import com.migspod.data.toUserMessage

@@ -1,4 +1,4 @@
-# MigsPod - Production TODO
+# bunnypod - Production TODO
 
 ## Before First Release
 

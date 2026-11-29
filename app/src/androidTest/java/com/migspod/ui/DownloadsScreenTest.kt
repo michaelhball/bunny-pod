@@ -22,7 +22,7 @@ import com.migspod.data.PodcastRepository
 import com.migspod.player.PlaybackState
 import com.migspod.ui.screens.DOWNLOADS_PREFS
 import com.migspod.ui.screens.DownloadsScreen
-import com.migspod.ui.theme.MigsPodTheme
+import com.migspod.ui.theme.BunnypodTheme
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Before
@@ -57,7 +57,7 @@ class DownloadsScreenTest {
     @Test
     fun emptyStateShowsMessage() {
         composeTestRule.setContent {
-            MigsPodTheme {
+            BunnypodTheme {
                 DownloadsScreen(repository = repository, onEpisodeClick = {})
             }
         }
@@ -84,7 +84,7 @@ class DownloadsScreenTest {
         ))
 
         composeTestRule.setContent {
-            MigsPodTheme {
+            BunnypodTheme {
                 DownloadsScreen(repository = repository, onEpisodeClick = {})
             }
         }
@@ -112,7 +112,7 @@ class DownloadsScreenTest {
         ))
 
         composeTestRule.setContent {
-            MigsPodTheme {
+            BunnypodTheme {
                 DownloadsScreen(repository = repository, onEpisodeClick = {})
             }
         }
@@ -136,7 +136,7 @@ class DownloadsScreenTest {
         ))
 
         composeTestRule.setContent {
-            MigsPodTheme {
+            BunnypodTheme {
                 DownloadsScreen(repository = repository, onEpisodeClick = {})
             }
         }
@@ -168,7 +168,7 @@ class DownloadsScreenTest {
 
         var onDownloadsTab by mutableStateOf(true)
         composeTestRule.setContent {
-            MigsPodTheme {
+            BunnypodTheme {
                 if (onDownloadsTab) DownloadsScreen(repository = repository, onEpisodeClick = {})
             }
         }
@@ -202,7 +202,7 @@ class DownloadsScreenTest {
         PlaybackState.currentEpisodeId.value = "a-45"
 
         composeTestRule.setContent {
-            MigsPodTheme {
+            BunnypodTheme {
                 DownloadsScreen(repository = repository, onEpisodeClick = {})
             }
         }
@@ -232,7 +232,7 @@ class DownloadsScreenTest {
         ))
 
         composeTestRule.setContent {
-            MigsPodTheme {
+            BunnypodTheme {
                 DownloadsScreen(repository = repository, onEpisodeClick = {})
             }
         }

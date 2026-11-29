@@ -25,7 +25,7 @@ import kotlinx.coroutines.launch
 import java.io.File
 import java.util.concurrent.TimeUnit
 
-class MigsPodApp : Application(), ImageLoaderFactory {
+class BunnypodApp : Application(), ImageLoaderFactory {
 
     lateinit var database: AppDatabase
         private set
@@ -99,7 +99,7 @@ class MigsPodApp : Application(), ImageLoaderFactory {
 
     companion object {
         const val PLAYBACK_CHANNEL_ID = "migspod_playback"
-        lateinit var instance: MigsPodApp
+        lateinit var instance: BunnypodApp
             private set
     }
 }

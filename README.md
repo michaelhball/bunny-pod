@@ -1,4 +1,4 @@
-# MigsPod
+# bunnypod
 
 A personal, ad-free podcast player for Android. Built as a clean alternative to Castbox — no social features, no bloat, just podcasts.
 
@@ -94,7 +94,7 @@ app/src/main/java/com/migspod/
 │   ├── screens/    # All app screens
 │   └── theme/      # Material 3 dark theme
 ├── MainActivity.kt
-└── MigsPodApp.kt   # Application class
+└── BunnypodApp.kt   # Application class
 ```
 
 ## CI
