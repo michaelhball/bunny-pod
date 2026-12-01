@@ -61,6 +61,7 @@ import com.migspod.data.Episode
 import com.migspod.data.PodcastRepository
 import com.migspod.player.PlaybackState
 import com.migspod.player.PlayerController
+import com.migspod.ui.components.LeftToRight
 import com.migspod.ui.components.PollPlayer
 import kotlinx.coroutines.launch
 import java.util.Locale
@@ -195,48 +196,50 @@ fun NowPlayingScreen(
 
                 Spacer(Modifier.height(28.dp))
 
-                SeekBar(player)
+                LeftToRight { SeekBar(player) }
 
                 Spacer(Modifier.height(16.dp))
 
                 // Playback controls: -10s, play/pause, +30s
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceEvenly,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    IconButton(
-                        onClick = { PlayerController.seekBack() },
-                        modifier = Modifier.size(64.dp),
+                LeftToRight {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceEvenly,
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Icon(
-                            Icons.Default.Replay10,
-                            contentDescription = stringResource(R.string.player_back_10),
-                            modifier = Modifier.size(40.dp),
-                            tint = MaterialTheme.colorScheme.onSurface,
-                        )
-                    }
-                    IconButton(
-                        onClick = { PlayerController.togglePlayPause() },
-                        modifier = Modifier.size(80.dp),
-                    ) {
-                        Icon(
-                            imageVector = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
-                            contentDescription = stringResource(if (isPlaying) R.string.action_pause else R.string.action_play),
+                        IconButton(
+                            onClick = { PlayerController.seekBack() },
                             modifier = Modifier.size(64.dp),
-                            tint = MaterialTheme.colorScheme.onSurface,
-                        )
-                    }
-                    IconButton(
-                        onClick = { PlayerController.seekForward() },
-                        modifier = Modifier.size(64.dp),
-                    ) {
-                        Icon(
-                            Icons.Default.Forward30,
-                            contentDescription = stringResource(R.string.player_forward_30),
-                            modifier = Modifier.size(40.dp),
-                            tint = MaterialTheme.colorScheme.onSurface,
-                        )
+                        ) {
+                            Icon(
+                                Icons.Default.Replay10,
+                                contentDescription = stringResource(R.string.player_back_10),
+                                modifier = Modifier.size(40.dp),
+                                tint = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
+                        IconButton(
+                            onClick = { PlayerController.togglePlayPause() },
+                            modifier = Modifier.size(80.dp),
+                        ) {
+                            Icon(
+                                imageVector = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
+                                contentDescription = stringResource(if (isPlaying) R.string.action_pause else R.string.action_play),
+                                modifier = Modifier.size(64.dp),
+                                tint = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
+                        IconButton(
+                            onClick = { PlayerController.seekForward() },
+                            modifier = Modifier.size(64.dp),
+                        ) {
+                            Icon(
+                                Icons.Default.Forward30,
+                                contentDescription = stringResource(R.string.player_forward_30),
+                                modifier = Modifier.size(40.dp),
+                                tint = MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
                     }
                 }
 

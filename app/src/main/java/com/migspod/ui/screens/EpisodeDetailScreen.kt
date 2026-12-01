@@ -47,6 +47,7 @@ import com.migspod.R
 import com.migspod.data.Podcast
 import com.migspod.data.PodcastRepository
 import com.migspod.player.PlayerController
+import com.migspod.ui.components.LeftToRight
 import com.migspod.ui.components.LinkifiedText
 import com.migspod.ui.deleteDownload
 import com.migspod.ui.formatFullDate
@@ -155,11 +156,13 @@ fun EpisodeDetailContent(
             // Progress bar
             if (ep.playbackPositionMs > 0 && !ep.isCompleted && ep.durationMs > 0) {
                 Spacer(Modifier.height(8.dp))
-                LinearProgressIndicator(
-                    progress = { ep.playbackPositionMs.toFloat() / ep.durationMs.toFloat() },
-                    modifier = Modifier.fillMaxWidth().height(4.dp),
-                    color = MaterialTheme.colorScheme.primary,
-                )
+                LeftToRight {
+                    LinearProgressIndicator(
+                        progress = { ep.playbackPositionMs.toFloat() / ep.durationMs.toFloat() },
+                        modifier = Modifier.fillMaxWidth().height(4.dp),
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
                 // Inserted ads can make the audio longer than the length the feed states.
                 if (ep.playbackPositionMs < ep.durationMs) {
                     Text(

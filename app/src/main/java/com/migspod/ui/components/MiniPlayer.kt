@@ -79,12 +79,14 @@ fun MiniPlayer(
             tonalElevation = 4.dp,
         ) {
             Column(modifier = Modifier.windowInsetsPadding(windowInsets)) {
-                LinearProgressIndicator(
-                    progress = { progress },
-                    modifier = Modifier.fillMaxWidth().height(2.dp),
-                    color = MaterialTheme.colorScheme.primary,
-                    trackColor = MaterialTheme.colorScheme.surfaceVariant,
-                )
+                LeftToRight {
+                    LinearProgressIndicator(
+                        progress = { progress },
+                        modifier = Modifier.fillMaxWidth().height(2.dp),
+                        color = MaterialTheme.colorScheme.primary,
+                        trackColor = MaterialTheme.colorScheme.surfaceVariant,
+                    )
+                }
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()

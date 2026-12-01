@@ -53,6 +53,7 @@ import com.migspod.data.Podcast
 import com.migspod.data.PodcastRepository
 import com.migspod.player.PlaybackState
 import com.migspod.player.PlayerController
+import com.migspod.ui.components.LeftToRight
 import com.migspod.ui.components.LinkifiedText
 import com.migspod.ui.deleteDownload
 import com.migspod.ui.formatDayAndYear
@@ -287,17 +288,19 @@ private fun EpisodeRow(
             }
             if (episode.playbackPositionMs > 0 && !episode.isCompleted) {
                 Spacer(Modifier.height(4.dp))
-                LinearProgressIndicator(
-                    progress = {
-                        if (episode.durationMs > 0) {
-                            episode.playbackPositionMs.toFloat() / episode.durationMs.toFloat()
-                        } else 0f
-                    },
-                    modifier = Modifier
-                        .fillMaxWidth(0.5f)
-                        .height(3.dp),
-                    color = MaterialTheme.colorScheme.primary,
-                )
+                LeftToRight {
+                    LinearProgressIndicator(
+                        progress = {
+                            if (episode.durationMs > 0) {
+                                episode.playbackPositionMs.toFloat() / episode.durationMs.toFloat()
+                            } else 0f
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth(0.5f)
+                            .height(3.dp),
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
             }
         }
         Box {

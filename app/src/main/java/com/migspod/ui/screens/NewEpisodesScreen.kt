@@ -50,6 +50,7 @@ import com.migspod.R
 import com.migspod.data.Episode
 import com.migspod.data.Podcast
 import com.migspod.data.PodcastRepository
+import com.migspod.ui.components.LeftToRight
 import com.migspod.ui.formatDay
 import com.migspod.ui.formatDuration
 import com.migspod.ui.startDownload
@@ -238,17 +239,19 @@ private fun NewEpisodeRow(
             }
             if (episode.playbackPositionMs > 0 && !episode.isCompleted) {
                 Spacer(Modifier.height(4.dp))
-                LinearProgressIndicator(
-                    progress = {
-                        if (episode.durationMs > 0) {
-                            episode.playbackPositionMs.toFloat() / episode.durationMs.toFloat()
-                        } else 0f
-                    },
-                    modifier = Modifier
-                        .fillMaxWidth(0.4f)
-                        .height(3.dp),
-                    color = MaterialTheme.colorScheme.primary,
-                )
+                LeftToRight {
+                    LinearProgressIndicator(
+                        progress = {
+                            if (episode.durationMs > 0) {
+                                episode.playbackPositionMs.toFloat() / episode.durationMs.toFloat()
+                            } else 0f
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth(0.4f)
+                            .height(3.dp),
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
             }
         }
         if (episode.downloadPath != null) {
