@@ -41,6 +41,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
@@ -49,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.edit
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
+import com.migspod.R
 import com.migspod.data.Episode
 import com.migspod.data.Podcast
 import com.migspod.data.PodcastRepository
@@ -63,10 +66,7 @@ private data class PodcastGroup(
     val newestDate: Long,
 )
 
-private enum class SortMode(val label: String) {
-    GROUPED("By podcast"),
-    BY_DATE("By date"),
-}
+private enum class SortMode { GROUPED, BY_DATE }
 
 private fun List<PodcastGroup>.rowIndexOf(episodeId: String?): Int {
     var row = 0
@@ -138,7 +138,7 @@ fun DownloadsScreen(
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
-            title = { Text("Downloads") },
+            title = { Text(stringResource(R.string.tab_downloads)) },
             actions = {
                 if (downloadedEpisodes.isNotEmpty()) {
                     TextButton(onClick = {
@@ -146,7 +146,10 @@ fun DownloadsScreen(
                         prefs.edit { putBoolean(KEY_GROUP_BY_PODCAST, sortMode == SortMode.GROUPED) }
                     }) {
                         Text(
-                            if (sortMode == SortMode.GROUPED) "By date" else "By podcast",
+                            stringResource(
+                                if (sortMode == SortMode.GROUPED) R.string.downloads_sort_by_date
+                                else R.string.downloads_sort_by_podcast
+                            ),
                             style = MaterialTheme.typography.labelLarge,
                         )
                     }
@@ -163,13 +166,13 @@ fun DownloadsScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(
-                    text = "No downloads",
+                    text = stringResource(R.string.downloads_empty_title),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    text = "Download episodes from the episode menu for offline listening",
+                    text = stringResource(R.string.downloads_empty_body),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
@@ -201,7 +204,11 @@ fun DownloadsScreen(
                                     style = MaterialTheme.typography.titleSmall,
                                 )
                                 Text(
-                                    text = "${group.episodes.size} downloaded",
+                                    text = pluralStringResource(
+                                        R.plurals.downloads_count,
+                                        group.episodes.size,
+                                        group.episodes.size,
+                                    ),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -294,7 +301,7 @@ private fun DownloadedEpisodeRow(
             Row {
                 if (episode.isCompleted) {
                     Text(
-                        text = "✓ Played · ",
+                        text = "${stringResource(R.string.episode_played)} · ",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.primary,
                     )
@@ -347,7 +354,7 @@ private fun DownloadedEpisodeRow(
         IconButton(onClick = onDeleteDownload) {
             Icon(
                 Icons.Default.Delete,
-                contentDescription = "Delete download",
+                contentDescription = stringResource(R.string.action_delete_download),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }

@@ -1,5 +1,8 @@
 package com.migspod.data
 
+import android.content.Context
+import androidx.annotation.StringRes
+import com.migspod.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -55,7 +58,7 @@ class PodcastRepository(
         try {
             // Already subscribed under the other scheme: the same show, not a second one.
             otherScheme(feedUrl)?.let { podcastDao.getPodcast(it) }?.let { return@withContext Result.success(it) }
-            val fetched = fetchFeed(feedUrl) ?: throw IOException("Empty response from feed")
+            val fetched = fetchFeed(feedUrl) ?: throw UserFacingException(R.string.error_feed_empty)
             val feed = fetched.feed
             val podcast = Podcast(
                 feedUrl = feedUrl,
@@ -170,22 +173,22 @@ class PodcastRepository(
         val destFile = downloadFileFor(episodeId)
         val partFile = File(destFile.path + PART_SUFFIX)
         try {
-            val episode = episodeDao.getEpisode(episodeId) ?: throw IOException("Episode not found")
-            if (episode.audioUrl.isEmpty()) throw IOException("Episode has no audio")
+            val episode = episodeDao.getEpisode(episodeId) ?: throw UserFacingException(R.string.error_episode_not_found)
+            if (episode.audioUrl.isEmpty()) throw UserFacingException(R.string.error_episode_no_audio)
 
             downloadsDir.mkdirs()
             val request = Request.Builder().url(episode.audioUrl).build()
             client.newCall(request).execute().use { resp ->
-                if (!resp.isSuccessful) throw IOException("Server returned HTTP ${resp.code}")
-                val body = resp.body ?: throw IOException("Empty response")
+                if (!resp.isSuccessful) throw UserFacingException(R.string.error_http, resp.code)
+                val body = resp.body ?: throw UserFacingException(R.string.error_empty_response)
                 // e.g. a Wi-Fi captive portal answering with its login page
-                if (body.contentType()?.type == "text") throw IOException("Server didn't return audio")
+                if (body.contentType()?.type == "text") throw UserFacingException(R.string.error_not_audio)
                 partFile.outputStream().use { output ->
-                    CappedInputStream(body.byteStream(), maxDownloadBytes, "This episode is too large to download")
+                    CappedInputStream(body.byteStream(), maxDownloadBytes, R.string.error_download_too_large)
                         .use { input -> input.copyTo(output) }
                 }
             }
-            if (!partFile.renameTo(destFile)) throw IOException("Couldn't save the download")
+            if (!partFile.renameTo(destFile)) throw UserFacingException(R.string.error_download_save)
             if (episodeDao.updateDownloadPath(episodeId, destFile.absolutePath) == 0) {
                 destFile.delete() // podcast was unsubscribed mid-download
             }
@@ -247,7 +250,7 @@ class PodcastRepository(
             }&media=podcast&limit=25"
             val request = Request.Builder().url(url).build()
             val body = feedClient.newCall(request).execute().use { response ->
-                if (!response.isSuccessful) throw IOException("Search isn't available right now")
+                if (!response.isSuccessful) throw UserFacingException(R.string.error_search_unavailable)
                 response.body?.string()
             } ?: return@withContext Result.success(emptyList())
             val json = JSONObject(body)
@@ -286,11 +289,11 @@ class PodcastRepository(
         }.build()
         feedClient.newCall(request).execute().use { resp ->
             if (resp.code == 304) return null
-            if (!resp.isSuccessful) throw IOException("Server returned HTTP ${resp.code}")
-            val body = resp.body ?: throw IOException("Empty response from feed")
-            val feed = CappedInputStream(body.byteStream(), maxFeedBytes, "This feed is too large")
+            if (!resp.isSuccessful) throw UserFacingException(R.string.error_http, resp.code)
+            val body = resp.body ?: throw UserFacingException(R.string.error_feed_empty)
+            val feed = CappedInputStream(body.byteStream(), maxFeedBytes, R.string.error_feed_too_large)
                 .use { RssFeedParser.parse(it) }
-            if (feed.title.isBlank() && feed.episodes.isEmpty()) throw IOException(NOT_A_FEED)
+            if (feed.title.isBlank() && feed.episodes.isEmpty()) throw UserFacingException(R.string.error_not_a_feed)
             return FetchedFeed(feed, resp.header("ETag"), resp.header("Last-Modified"))
         }
     }
@@ -316,7 +319,7 @@ class PodcastRepository(
 private class CappedInputStream(
     input: InputStream,
     private val limit: Long,
-    private val message: String,
+    @StringRes private val messageRes: Int,
 ) : FilterInputStream(input) {
     private var count = 0L
 
@@ -327,20 +330,23 @@ private class CappedInputStream(
 
     private fun counted(bytes: Int) {
         count += bytes
-        if (count > limit) throw IOException(message)
+        if (count > limit) throw UserFacingException(messageRes)
     }
 }
 
 private const val PART_SUFFIX = ".part"
 private const val MAX_PARALLEL_REFRESHES = 8
-private const val NOT_A_FEED = "That doesn't look like a podcast feed"
+
+/** A failure whose reason is one of the app's own messages, shown in the phone's language. */
+class UserFacingException(@StringRes val messageRes: Int, vararg val args: Any) : IOException()
 
 /** A short, human-readable reason for a failed network/feed operation. */
-fun Throwable.toUserMessage(): String = when (this) {
-    is UnknownHostException, is ConnectException -> "No internet connection"
-    is SocketTimeoutException -> "The server took too long to respond"
-    is XmlPullParserException -> NOT_A_FEED
-    else -> message ?: "Something went wrong"
+fun Throwable.toUserMessage(context: Context): String = when (this) {
+    is UserFacingException -> context.getString(messageRes, *args)
+    is UnknownHostException, is ConnectException -> context.getString(R.string.error_no_connection)
+    is SocketTimeoutException -> context.getString(R.string.error_timeout)
+    is XmlPullParserException -> context.getString(R.string.error_not_a_feed)
+    else -> message ?: context.getString(R.string.error_generic)
 }
 
 @androidx.compose.runtime.Immutable

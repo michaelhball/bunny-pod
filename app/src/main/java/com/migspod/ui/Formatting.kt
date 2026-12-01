@@ -1,30 +1,52 @@
 package com.migspod.ui
 
-import java.time.Instant
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
+import android.icu.text.DateFormat
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.ui.res.stringResource
+import com.migspod.R
+import java.util.Date
 import java.util.Locale
+import java.util.TimeZone
 
-private val dayFormat = DateTimeFormatter.ofPattern("MMM d", Locale.getDefault())
-private val dayAndYearFormat = DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.getDefault())
-private val fullDateFormat = DateTimeFormatter.ofPattern("MMMM d, yyyy", Locale.getDefault())
+/** Date formats in the word order, month names and digits of one language and region. */
+private class DateFormats(val locale: Locale, val zone: TimeZone) {
+    val day: DateFormat = DateFormat.getInstanceForSkeleton(DateFormat.ABBR_MONTH_DAY, locale)
+    val dayAndYear: DateFormat = DateFormat.getInstanceForSkeleton(DateFormat.YEAR_ABBR_MONTH_DAY, locale)
+    val fullDate: DateFormat = DateFormat.getInstanceForSkeleton(DateFormat.YEAR_MONTH_DAY, locale)
+}
 
-private fun DateTimeFormatter.formatMs(ms: Long): String =
-    format(Instant.ofEpochMilli(ms).atZone(ZoneId.systemDefault()))
+private var cachedFormats: DateFormats? = null
 
-/** "Nov 10" */
-internal fun formatDay(ms: Long): String = dayFormat.formatMs(ms)
+// Built again when the phone's language or time zone changes while the app is running.
+@Synchronized
+private fun format(ms: Long, pick: DateFormats.() -> DateFormat): String {
+    val locale = Locale.getDefault()
+    val zone = TimeZone.getDefault()
+    val formats = cachedFormats?.takeIf { it.locale == locale && it.zone == zone }
+        ?: DateFormats(locale, zone).also { cachedFormats = it }
+    return formats.pick().format(Date(ms))
+}
 
-/** "Nov 10, 2026" */
-internal fun formatDayAndYear(ms: Long): String = dayAndYearFormat.formatMs(ms)
+/** "Nov 10" in US English */
+internal fun formatDay(ms: Long): String = format(ms) { day }
 
-/** "November 10, 2026" */
-internal fun formatFullDate(ms: Long): String = fullDateFormat.formatMs(ms)
+/** "Nov 10, 2026" in US English */
+internal fun formatDayAndYear(ms: Long): String = format(ms) { dayAndYear }
+
+/** "November 10, 2026" in US English */
+internal fun formatFullDate(ms: Long): String = format(ms) { fullDate }
 
 /** "1h 3m", or "48m" under an hour */
+@Composable
+@ReadOnlyComposable
 internal fun formatDuration(ms: Long): String {
     val totalSeconds = ms / 1000
     val hours = totalSeconds / 3600
     val minutes = (totalSeconds % 3600) / 60
-    return if (hours > 0) "${hours}h ${minutes}m" else "${minutes}m"
+    return if (hours > 0) {
+        stringResource(R.string.duration_hours_minutes, hours, minutes)
+    } else {
+        stringResource(R.string.duration_minutes, minutes)
+    }
 }

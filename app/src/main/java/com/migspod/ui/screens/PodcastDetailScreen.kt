@@ -41,15 +41,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.migspod.BunnypodApp as App
+import com.migspod.R
 import com.migspod.data.Episode
 import com.migspod.data.Podcast
 import com.migspod.data.PodcastRepository
-import com.migspod.data.toUserMessage
 import com.migspod.player.PlaybackState
 import com.migspod.player.PlayerController
 import com.migspod.ui.components.LinkifiedText
@@ -96,7 +97,7 @@ fun PodcastDetailScreen(
         scope.launch {
             isRefreshing = true
             repository.refreshPodcast(feedUrl).onFailure {
-                App.instance.showToast("Couldn't refresh: ${it.toUserMessage()}")
+                App.instance.showFailureToast(R.string.failed_refresh, it)
             }
             podcast = withContext(Dispatchers.IO) { repository.getPodcast(feedUrl) }
             isRefreshing = false
@@ -108,16 +109,16 @@ fun PodcastDetailScreen(
             title = { Text(podcast?.title ?: "", maxLines = 1, overflow = TextOverflow.Ellipsis) },
             navigationIcon = {
                 IconButton(onClick = onBack) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back))
                 }
             },
             actions = {
                 IconButton(onClick = { showMenu = true }) {
-                    Icon(Icons.Default.MoreVert, contentDescription = "More")
+                    Icon(Icons.Default.MoreVert, contentDescription = stringResource(R.string.action_more))
                 }
                 DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
                     DropdownMenuItem(
-                        text = { Text("Unsubscribe") },
+                        text = { Text(stringResource(R.string.action_unsubscribe)) },
                         onClick = {
                             showMenu = false
                             confirmUnsubscribe = true
@@ -131,16 +132,16 @@ fun PodcastDetailScreen(
         if (confirmUnsubscribe && p != null) {
             AlertDialog(
                 onDismissRequest = { confirmUnsubscribe = false },
-                title = { Text("Unsubscribe from ${p.title}?") },
-                text = { Text("This removes its episodes, your listening progress and any downloads.") },
+                title = { Text(stringResource(R.string.unsubscribe_confirm_title, p.title)) },
+                text = { Text(stringResource(R.string.unsubscribe_confirm_body)) },
                 confirmButton = {
                     TextButton(onClick = {
                         confirmUnsubscribe = false
                         unsubscribe(p)
-                    }) { Text("Unsubscribe") }
+                    }) { Text(stringResource(R.string.action_unsubscribe)) }
                 },
                 dismissButton = {
-                    TextButton(onClick = { confirmUnsubscribe = false }) { Text("Cancel") }
+                    TextButton(onClick = { confirmUnsubscribe = false }) { Text(stringResource(R.string.action_cancel)) }
                 },
             )
         }
@@ -248,7 +249,7 @@ private fun EpisodeRow(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (episode.isCompleted) {
                     Text(
-                        text = "✓ Played",
+                        text = stringResource(R.string.episode_played),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.primary,
                     )
@@ -256,14 +257,14 @@ private fun EpisodeRow(
                 }
                 if (episode.downloadPath != null) {
                     Text(
-                        text = "Downloaded",
+                        text = stringResource(R.string.episode_downloaded),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.primary,
                     )
                     separator()
                 } else if (isDownloading) {
                     Text(
-                        text = "Downloading…",
+                        text = stringResource(R.string.episode_downloading),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -301,11 +302,11 @@ private fun EpisodeRow(
         }
         Box {
             IconButton(onClick = { menuOpen = true }) {
-                Icon(Icons.Default.MoreVert, contentDescription = "Episode options")
+                Icon(Icons.Default.MoreVert, contentDescription = stringResource(R.string.episode_options))
             }
             DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                 DropdownMenuItem(
-                    text = { Text(if (episode.playbackPositionMs > 0 && !episode.isCompleted) "Resume" else "Play") },
+                    text = { Text(stringResource(if (episode.playbackPositionMs > 0 && !episode.isCompleted) R.string.action_resume else R.string.action_play)) },
                     onClick = {
                         menuOpen = false
                         scope.launch { PlayerController.playEpisode(episode) }
@@ -313,7 +314,7 @@ private fun EpisodeRow(
                 )
                 if (episode.downloadPath == null && !isDownloading && episode.audioUrl.isNotEmpty()) {
                     DropdownMenuItem(
-                        text = { Text("Download") },
+                        text = { Text(stringResource(R.string.action_download)) },
                         onClick = {
                             menuOpen = false
                             onDownload()
@@ -322,7 +323,7 @@ private fun EpisodeRow(
                 }
                 if (episode.downloadPath != null) {
                     DropdownMenuItem(
-                        text = { Text("Delete download") },
+                        text = { Text(stringResource(R.string.action_delete_download)) },
                         onClick = {
                             menuOpen = false
                             deleteDownload(repository, episode.id)
@@ -330,7 +331,7 @@ private fun EpisodeRow(
                     )
                 }
                 DropdownMenuItem(
-                    text = { Text(if (episode.isCompleted) "Mark unplayed" else "Mark played") },
+                    text = { Text(stringResource(if (episode.isCompleted) R.string.action_mark_unplayed else R.string.action_mark_played)) },
                     onClick = {
                         menuOpen = false
                         App.instance.appScope.launch {

@@ -29,6 +29,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -38,9 +39,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
+import com.migspod.R
 import com.migspod.data.Podcast
 import com.migspod.data.PodcastRepository
 import com.migspod.player.PlayerController
@@ -160,7 +163,10 @@ fun EpisodeDetailContent(
                 // Inserted ads can make the audio longer than the length the feed states.
                 if (ep.playbackPositionMs < ep.durationMs) {
                     Text(
-                        text = "${formatTime(ep.durationMs - ep.playbackPositionMs)} remaining",
+                        text = stringResource(
+                            R.string.episode_time_remaining,
+                            formatTime(ep.durationMs - ep.playbackPositionMs),
+                        ),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -181,7 +187,7 @@ fun EpisodeDetailContent(
             ) {
                 Icon(Icons.Default.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(4.dp))
-                Text(if (ep.playbackPositionMs > 0 && !ep.isCompleted) "Resume" else "Play")
+                Text(stringResource(if (ep.playbackPositionMs > 0 && !ep.isCompleted) R.string.action_resume else R.string.action_play))
             }
 
             Spacer(Modifier.height(8.dp))
@@ -195,7 +201,7 @@ fun EpisodeDetailContent(
                     ) {
                         Icon(Icons.Default.Delete, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(4.dp))
-                        Text("Delete download")
+                        Text(stringResource(R.string.action_delete_download))
                     }
                 }
             } else if (isDownloading) {
@@ -206,7 +212,7 @@ fun EpisodeDetailContent(
                 ) {
                     CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
                     Spacer(Modifier.width(4.dp))
-                    Text("Downloading…")
+                    Text(stringResource(R.string.episode_downloading))
                 }
             } else if (ep.audioUrl.isNotEmpty()) {
                 OutlinedButton(
@@ -215,7 +221,7 @@ fun EpisodeDetailContent(
                 ) {
                     Icon(Icons.Default.Download, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(4.dp))
-                    Text("Download")
+                    Text(stringResource(R.string.action_download))
                 }
             }
 
@@ -236,9 +242,15 @@ fun EpisodeDetailContent(
     }
 }
 
+@Composable
+@ReadOnlyComposable
 private fun formatDurationLong(ms: Long): String {
     val totalSeconds = ms / 1000
     val hours = totalSeconds / 3600
     val minutes = (totalSeconds % 3600) / 60
-    return if (hours > 0) "${hours}h ${minutes}min" else "${minutes} min"
+    return if (hours > 0) {
+        stringResource(R.string.duration_long_hours_minutes, hours, minutes)
+    } else {
+        stringResource(R.string.duration_long_minutes, minutes)
+    }
 }

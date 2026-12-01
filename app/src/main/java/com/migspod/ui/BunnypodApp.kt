@@ -26,6 +26,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -36,6 +37,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.migspod.BunnypodApp as App
+import com.migspod.R
 import com.migspod.player.PlaybackState
 import com.migspod.ui.screens.DownloadsScreen
 import com.migspod.ui.screens.EpisodeDetailSheet
@@ -49,17 +51,17 @@ import com.migspod.ui.components.MiniPlayer
 
 private data class EpisodeSheetTarget(val episodeId: String, val showDeleteAction: Boolean)
 
-sealed class Screen(val route: String, val label: String) {
-    object Library : Screen("library", "Library")
-    object NewEpisodes : Screen("new_episodes", "New")
-    object Downloads : Screen("downloads", "Downloads")
-    object Search : Screen("search", "Search")
-    object PodcastDetail : Screen("podcast/{feedUrl}", "Podcast") {
+sealed class Screen(val route: String) {
+    object Library : Screen("library")
+    object NewEpisodes : Screen("new_episodes")
+    object Downloads : Screen("downloads")
+    object Search : Screen("search")
+    object PodcastDetail : Screen("podcast/{feedUrl}") {
         fun createRoute(feedUrl: String): String {
             return "podcast/${Uri.encode(feedUrl)}"
         }
     }
-    object NowPlaying : Screen("now_playing", "Now Playing")
+    object NowPlaying : Screen("now_playing")
 }
 
 private val bottomBarRoutes = listOf(
@@ -118,26 +120,26 @@ fun BunnypodApp() {
                 if (showBottomBar) {
                     NavigationBar {
                         NavigationBarItem(
-                            icon = { Icon(Icons.Default.Search, contentDescription = "Search") },
-                            label = { Text("Search") },
+                            icon = { Icon(Icons.Default.Search, contentDescription = stringResource(R.string.tab_search)) },
+                            label = { Text(stringResource(R.string.tab_search)) },
                             selected = currentRoute == Screen.Search.route,
                             onClick = { navController.navigateToTab(Screen.Search.route) }
                         )
                         NavigationBarItem(
-                            icon = { Icon(Icons.Default.RssFeed, contentDescription = "New") },
-                            label = { Text("New") },
+                            icon = { Icon(Icons.Default.RssFeed, contentDescription = stringResource(R.string.tab_new)) },
+                            label = { Text(stringResource(R.string.tab_new)) },
                             selected = currentRoute == Screen.NewEpisodes.route,
                             onClick = { navController.navigateToTab(Screen.NewEpisodes.route) }
                         )
                         NavigationBarItem(
-                            icon = { Icon(Icons.Default.Download, contentDescription = "Downloads") },
-                            label = { Text("Downloads") },
+                            icon = { Icon(Icons.Default.Download, contentDescription = stringResource(R.string.tab_downloads)) },
+                            label = { Text(stringResource(R.string.tab_downloads)) },
                             selected = currentRoute == Screen.Downloads.route,
                             onClick = { navController.navigateToTab(Screen.Downloads.route) }
                         )
                         NavigationBarItem(
-                            icon = { Icon(Icons.Default.Home, contentDescription = "Library") },
-                            label = { Text("Library") },
+                            icon = { Icon(Icons.Default.Home, contentDescription = stringResource(R.string.tab_library)) },
+                            label = { Text(stringResource(R.string.tab_library)) },
                             selected = currentRoute == Screen.Library.route,
                             onClick = { navController.navigateToTab(Screen.Library.route) }
                         )

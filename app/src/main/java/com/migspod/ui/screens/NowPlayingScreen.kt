@@ -48,6 +48,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
@@ -55,6 +56,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.Player
 import coil.compose.AsyncImage
+import com.migspod.R
 import com.migspod.data.Episode
 import com.migspod.data.PodcastRepository
 import com.migspod.player.PlaybackState
@@ -137,7 +139,7 @@ fun NowPlayingScreen(
                     IconButton(onClick = onBack) {
                         Icon(
                             Icons.Default.KeyboardArrowDown,
-                            contentDescription = "Close",
+                            contentDescription = stringResource(R.string.action_close),
                         )
                     }
                 },
@@ -209,7 +211,7 @@ fun NowPlayingScreen(
                     ) {
                         Icon(
                             Icons.Default.Replay10,
-                            contentDescription = "Back 10s",
+                            contentDescription = stringResource(R.string.player_back_10),
                             modifier = Modifier.size(40.dp),
                             tint = MaterialTheme.colorScheme.onSurface,
                         )
@@ -220,7 +222,7 @@ fun NowPlayingScreen(
                     ) {
                         Icon(
                             imageVector = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
-                            contentDescription = if (isPlaying) "Pause" else "Play",
+                            contentDescription = stringResource(if (isPlaying) R.string.action_pause else R.string.action_play),
                             modifier = Modifier.size(64.dp),
                             tint = MaterialTheme.colorScheme.onSurface,
                         )
@@ -231,7 +233,7 @@ fun NowPlayingScreen(
                     ) {
                         Icon(
                             Icons.Default.Forward30,
-                            contentDescription = "Forward 30s",
+                            contentDescription = stringResource(R.string.player_forward_30),
                             modifier = Modifier.size(40.dp),
                             tint = MaterialTheme.colorScheme.onSurface,
                         )
@@ -241,7 +243,7 @@ fun NowPlayingScreen(
                 Spacer(Modifier.height(12.dp))
 
                 TextButton(onClick = onShowDetails) {
-                    Text("Episode details")
+                    Text(stringResource(R.string.player_episode_details))
                 }
 
                 Spacer(Modifier.height(24.dp))

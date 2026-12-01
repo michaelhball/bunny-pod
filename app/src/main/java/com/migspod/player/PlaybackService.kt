@@ -21,6 +21,7 @@ import com.google.common.util.concurrent.ListenableFuture
 import com.google.common.util.concurrent.SettableFuture
 import com.migspod.MainActivity
 import com.migspod.BunnypodApp
+import com.migspod.R
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -89,11 +90,11 @@ class PlaybackService : MediaSessionService() {
         // built-in SEEK_BACK / SEEK_FORWARD commands (increments set above).
         val rewindButton = CommandButton.Builder(CommandButton.ICON_SKIP_BACK_10)
             .setPlayerCommand(Player.COMMAND_SEEK_BACK)
-            .setDisplayName("Rewind 10 seconds")
+            .setDisplayName(getString(R.string.notification_rewind))
             .build()
         val forwardButton = CommandButton.Builder(CommandButton.ICON_SKIP_FORWARD_30)
             .setPlayerCommand(Player.COMMAND_SEEK_FORWARD)
-            .setDisplayName("Fast-forward 30 seconds")
+            .setDisplayName(getString(R.string.notification_forward))
             .build()
 
         // Opens the app when the media card in the shade or on the lock screen is tapped.
@@ -208,15 +209,17 @@ class PlaybackService : MediaSessionService() {
         }
     }
 
-    private fun playbackErrorMessage(error: PlaybackException): String = when (error.errorCode) {
-        PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED,
-        PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT ->
-            "No connection — couldn't play this episode"
-        PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS,
-        PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND ->
-            "This episode's audio isn't available"
-        else -> "Couldn't play this episode"
-    }
+    private fun playbackErrorMessage(error: PlaybackException): String = getString(
+        when (error.errorCode) {
+            PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED,
+            PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT ->
+                R.string.playback_error_no_connection
+            PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS,
+            PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND ->
+                R.string.playback_error_unavailable
+            else -> R.string.playback_error_generic
+        }
+    )
 
     private inner class SessionCallback : MediaSession.Callback {
         // A headphone/Bluetooth "play" (or the system's resume card) after the app was

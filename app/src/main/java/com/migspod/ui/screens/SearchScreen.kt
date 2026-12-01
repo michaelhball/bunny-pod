@@ -40,12 +40,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.migspod.BunnypodApp as App
+import com.migspod.R
 import com.migspod.data.PodcastRepository
 import com.migspod.data.SearchResult
 import com.migspod.data.looksLikeFeedUrl
@@ -92,7 +94,7 @@ fun SearchScreen(
                 subscribingUrls = subscribingUrls - feedUrl
                 result
                     .onSuccess { if (openWhenDone) onResultClick(it.feedUrl) }
-                    .onFailure { App.instance.showToast("Couldn't subscribe: ${it.toUserMessage()}") }
+                    .onFailure { App.instance.showFailureToast(R.string.failed_subscribe, it) }
             }
         }
     }
@@ -109,7 +111,7 @@ fun SearchScreen(
             errorMessage = null
             repository.searchPodcasts(query).fold(
                 onSuccess = { results = it },
-                onFailure = { errorMessage = it.toUserMessage() }
+                onFailure = { errorMessage = it.toUserMessage(App.instance) }
             )
             isSearching = false
         }
@@ -117,9 +119,9 @@ fun SearchScreen(
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
-            title = { Text("Search Podcasts") },
+            title = { Text(stringResource(R.string.search_title)) },
             actions = {
-                TextButton(onClick = { addFeedUrl = "" }) { Text("Add by URL") }
+                TextButton(onClick = { addFeedUrl = "" }) { Text(stringResource(R.string.search_add_by_url)) }
             },
         )
 
@@ -129,7 +131,7 @@ fun SearchScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 16.dp),
-            placeholder = { Text("Search for podcasts...") },
+            placeholder = { Text(stringResource(R.string.search_placeholder)) },
             leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
@@ -148,7 +150,7 @@ fun SearchScreen(
 
         errorMessage?.let {
             Text(
-                text = "Error: $it",
+                text = stringResource(R.string.search_error, it),
                 color = MaterialTheme.colorScheme.error,
                 modifier = Modifier.padding(16.dp),
             )
@@ -197,7 +199,7 @@ fun SearchScreen(
                     if (isSubscribed) {
                         Icon(
                             Icons.Default.Check,
-                            contentDescription = "Subscribed",
+                            contentDescription = stringResource(R.string.search_subscribed),
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.padding(8.dp),
                         )
@@ -208,7 +210,7 @@ fun SearchScreen(
                         )
                     } else {
                         IconButton(onClick = { subscribe(result.feedUrl, openWhenDone = false) }) {
-                            Icon(Icons.Default.Add, contentDescription = "Subscribe")
+                            Icon(Icons.Default.Add, contentDescription = stringResource(R.string.search_subscribe))
                         }
                     }
                 }

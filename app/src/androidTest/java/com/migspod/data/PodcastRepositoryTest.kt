@@ -31,10 +31,11 @@ class PodcastRepositoryTest {
     private lateinit var repository: PodcastRepository
     private lateinit var server: MockWebServer
     private lateinit var downloadsDir: File
+    private lateinit var context: Context
 
     @Before
     fun setup() {
-        val context = ApplicationProvider.getApplicationContext<Context>()
+        context = ApplicationProvider.getApplicationContext()
         db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
             .allowMainThreadQueries()
             .build()
@@ -112,7 +113,7 @@ class PodcastRepositoryTest {
 
         val result = small.subscribeToPodcast(feedUrl)
 
-        assertEquals("This feed is too large", result.exceptionOrNull()?.toUserMessage())
+        assertEquals("This feed is too large", result.exceptionOrNull()?.toUserMessage(context))
         assertNull(db.podcastDao().getPodcast(feedUrl))
     }
 
@@ -300,7 +301,7 @@ class PodcastRepositoryTest {
             override fun dispatch(request: RecordedRequest) = MockResponse().setResponseCode(503)
         }
         val allDown = repository.refreshAllPodcasts()
-        assertEquals("Server returned HTTP 503", allDown.exceptionOrNull()?.message)
+        assertEquals("Server returned HTTP 503", allDown.exceptionOrNull()?.toUserMessage(context))
     }
 
     @Test
@@ -373,7 +374,7 @@ class PodcastRepositoryTest {
 
         val result = small.downloadEpisode("ep-d")
 
-        assertEquals("This episode is too large to download", result.exceptionOrNull()?.toUserMessage())
+        assertEquals("This episode is too large to download", result.exceptionOrNull()?.toUserMessage(context))
         assertNull(db.episodeDao().getEpisode("ep-d")!!.downloadPath)
         assertTrue(downloadsDir.list().isNullOrEmpty())
     }

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Dates follow the phone's language and region: a phone set to British English shows "10 Nov 2026" where a phone set to US English shows "Nov 10, 2026"
+- Every piece of interface text sits in the string resources (`res/values/strings.xml`), so a translation is one added file per language
+
 ## [0.1.4] - 2026-11-29
 
 ### Added

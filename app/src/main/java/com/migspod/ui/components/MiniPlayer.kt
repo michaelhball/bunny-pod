@@ -33,10 +33,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
+import com.migspod.R
 import com.migspod.data.PodcastRepository
 import com.migspod.player.PlaybackState
 import com.migspod.player.PlayerController
@@ -117,7 +119,7 @@ fun MiniPlayer(
                     IconButton(onClick = { PlayerController.togglePlayPause() }) {
                         Icon(
                             imageVector = if (isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
-                            contentDescription = if (isPlaying) "Pause" else "Play",
+                            contentDescription = stringResource(if (isPlaying) R.string.action_pause else R.string.action_play),
                         )
                     }
                     // Only while paused, so it can't be hit by accident mid-listen.
@@ -126,7 +128,7 @@ fun MiniPlayer(
                         IconButton(onClick = { PlayerController.close() }) {
                             Icon(
                                 Icons.Default.Close,
-                                contentDescription = "Close player",
+                                contentDescription = stringResource(R.string.player_close),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }

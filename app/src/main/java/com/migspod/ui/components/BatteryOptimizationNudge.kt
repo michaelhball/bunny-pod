@@ -15,8 +15,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.core.content.edit
 import androidx.core.content.getSystemService
+import com.migspod.R
 
 private const val PREFS = "migspod_player"
 private const val KEY_NUDGE_SHOWN = "battery_nudge_shown"
@@ -53,23 +55,18 @@ fun BatteryOptimizationNudge() {
 
     AlertDialog(
         onDismissRequest = { markShownAndHide() },
-        title = { Text("Keep playback alive") },
+        title = { Text(stringResource(R.string.battery_title)) },
         text = {
-            Text(
-                "Some phones stop audio when you swipe the app away from recents. " +
-                    "To keep episodes playing in the background, allow bunnypod to run " +
-                    "without battery restrictions — look for “Allow background " +
-                    "activity” or set bunnypod to “Don’t optimize”."
-            )
+            Text(stringResource(R.string.battery_body))
         },
         confirmButton = {
             TextButton(onClick = {
                 openBatterySettings(context)
                 markShownAndHide()
-            }) { Text("Open settings") }
+            }) { Text(stringResource(R.string.battery_open_settings)) }
         },
         dismissButton = {
-            TextButton(onClick = { markShownAndHide() }) { Text("Not now") }
+            TextButton(onClick = { markShownAndHide() }) { Text(stringResource(R.string.battery_not_now)) }
         },
     )
 }

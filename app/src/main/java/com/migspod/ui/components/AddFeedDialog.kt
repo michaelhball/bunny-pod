@@ -19,10 +19,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.migspod.BunnypodApp as App
+import com.migspod.R
 import com.migspod.data.PodcastRepository
 import com.migspod.data.normalizeFeedUrl
 import com.migspod.data.toUserMessage
@@ -46,7 +48,7 @@ fun AddFeedDialog(
         if (busy) return
         val feedUrl = normalizeFeedUrl(url)
         if (feedUrl == null) {
-            error = "That isn't a valid web address"
+            error = App.instance.getString(R.string.add_feed_invalid)
             return
         }
         busy = true
@@ -58,7 +60,7 @@ fun AddFeedDialog(
                 busy = false
                 result
                     .onSuccess { onAdded(it.feedUrl) }
-                    .onFailure { error = it.toUserMessage() }
+                    .onFailure { error = it.toUserMessage(App.instance) }
             }
         }
     }
@@ -66,11 +68,11 @@ fun AddFeedDialog(
     val errorText = error
     AlertDialog(
         onDismissRequest = { if (!busy) onDismiss() },
-        title = { Text("Add by RSS URL") },
+        title = { Text(stringResource(R.string.add_feed_title)) },
         text = {
             Column {
                 Text(
-                    text = "For shows that aren't in search, like private or members-only feeds.",
+                    text = stringResource(R.string.add_feed_body),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -100,12 +102,12 @@ fun AddFeedDialog(
                 if (busy) {
                     CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
                 } else {
-                    Text("Add")
+                    Text(stringResource(R.string.action_add))
                 }
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss, enabled = !busy) { Text("Cancel") }
+            TextButton(onClick = onDismiss, enabled = !busy) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }

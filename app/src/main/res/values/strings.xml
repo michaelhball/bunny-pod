@@ -1,4 +1,123 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">bunnypod</string>
+    <string name="app_name" translatable="false">bunnypod</string>
+
+    <!-- Tabs -->
+    <string name="tab_search">Search</string>
+    <string name="tab_new">New</string>
+    <string name="tab_downloads">Downloads</string>
+    <string name="tab_library">Library</string>
+
+    <!-- Actions shared by several screens -->
+    <string name="action_play">Play</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_download">Download</string>
+    <string name="action_delete_download">Delete download</string>
+    <string name="action_mark_played">Mark played</string>
+    <string name="action_mark_unplayed">Mark unplayed</string>
+    <string name="action_unsubscribe">Unsubscribe</string>
+    <string name="action_add">Add</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_back">Back</string>
+    <string name="action_close">Close</string>
+    <string name="action_more">More</string>
+
+    <!-- Episode rows -->
+    <string name="episode_played">✓ Played</string>
+    <string name="episode_downloaded">Downloaded</string>
+    <string name="episode_downloading">Downloading…</string>
+    <string name="episode_options">Episode options</string>
+    <!-- %1$s is the time left, such as 12:34 -->
+    <string name="episode_time_remaining">%1$s remaining</string>
+    <!-- Short episode length: hours and minutes, or minutes alone -->
+    <string name="duration_hours_minutes">%1$dh %2$dm</string>
+    <string name="duration_minutes">%1$dm</string>
+    <!-- Episode length on the episode details sheet -->
+    <string name="duration_long_hours_minutes">%1$dh %2$dmin</string>
+    <string name="duration_long_minutes">%1$d min</string>
+
+    <!-- Library -->
+    <string name="library_empty_title">No podcasts yet</string>
+    <string name="library_empty_body">Use the Search tab to find and subscribe to podcasts</string>
+
+    <!-- Search -->
+    <string name="search_title">Search Podcasts</string>
+    <string name="search_add_by_url">Add by URL</string>
+    <string name="search_placeholder">Search for podcasts...</string>
+    <!-- %1$s is the reason the search failed -->
+    <string name="search_error">Error: %1$s</string>
+    <string name="search_subscribed">Subscribed</string>
+    <string name="search_subscribe">Subscribe</string>
+
+    <!-- Add a podcast by its feed address -->
+    <string name="add_feed_title">Add by RSS URL</string>
+    <string name="add_feed_body">For shows that aren\'t in search, like private or members-only feeds.</string>
+    <string name="add_feed_invalid">That isn\'t a valid web address</string>
+
+    <!-- New episodes -->
+    <string name="new_title">New Episodes</string>
+    <string name="new_empty_title">No episodes yet</string>
+    <string name="new_empty_body">Subscribe to podcasts and pull down to refresh</string>
+    <string name="age_today">Today</string>
+    <string name="age_this_week">This Week</string>
+    <string name="age_earlier">Earlier</string>
+
+    <!-- Downloads -->
+    <string name="downloads_sort_by_date">By date</string>
+    <string name="downloads_sort_by_podcast">By podcast</string>
+    <string name="downloads_empty_title">No downloads</string>
+    <string name="downloads_empty_body">Download episodes from the episode menu for offline listening</string>
+    <plurals name="downloads_count">
+        <item quantity="one">%1$d downloaded</item>
+        <item quantity="other">%1$d downloaded</item>
+    </plurals>
+
+    <!-- Podcast screen -->
+    <!-- %1$s is the podcast's title -->
+    <string name="unsubscribe_confirm_title">Unsubscribe from %1$s?</string>
+    <string name="unsubscribe_confirm_body">This removes its episodes, your listening progress and any downloads.</string>
+
+    <!-- Player -->
+    <string name="player_close">Close player</string>
+    <string name="player_back_10">Back 10s</string>
+    <string name="player_forward_30">Forward 30s</string>
+    <string name="player_episode_details">Episode details</string>
+
+    <!-- Media notification -->
+    <string name="notification_channel_name">Playback</string>
+    <string name="notification_channel_description">Podcast playback controls</string>
+    <string name="notification_rewind">Rewind 10 seconds</string>
+    <string name="notification_forward">Fast-forward 30 seconds</string>
+
+    <!-- Battery prompt -->
+    <string name="battery_title">Keep playback alive</string>
+    <string name="battery_body">Some phones stop audio when you swipe the app away from recents. To keep episodes playing in the background, allow bunnypod to run without battery restrictions — look for “Allow background activity” or set bunnypod to “Don’t optimize”.</string>
+    <string name="battery_open_settings">Open settings</string>
+    <string name="battery_not_now">Not now</string>
+
+    <!-- Failure messages. %1$s is the reason, one of the error_ strings below -->
+    <string name="failed_subscribe">Couldn\'t subscribe: %1$s</string>
+    <string name="failed_refresh">Couldn\'t refresh: %1$s</string>
+    <string name="failed_download">Download failed: %1$s</string>
+
+    <string name="error_no_connection">No internet connection</string>
+    <string name="error_timeout">The server took too long to respond</string>
+    <string name="error_not_a_feed">That doesn\'t look like a podcast feed</string>
+    <string name="error_generic">Something went wrong</string>
+    <string name="error_feed_empty">Empty response from feed</string>
+    <string name="error_feed_too_large">This feed is too large</string>
+    <!-- %1$d is the HTTP status code, such as 404 -->
+    <string name="error_http">Server returned HTTP %1$d</string>
+    <string name="error_search_unavailable">Search isn\'t available right now</string>
+    <string name="error_episode_not_found">Episode not found</string>
+    <string name="error_episode_no_audio">Episode has no audio</string>
+    <string name="error_empty_response">Empty response</string>
+    <string name="error_not_audio">Server didn\'t return audio</string>
+    <string name="error_download_too_large">This episode is too large to download</string>
+    <string name="error_download_save">Couldn\'t save the download</string>
+
+    <string name="playback_error_no_connection">No connection — couldn\'t play this episode</string>
+    <string name="playback_error_unavailable">This episode\'s audio isn\'t available</string>
+    <string name="playback_error_generic">Couldn\'t play this episode</string>
 </resources>

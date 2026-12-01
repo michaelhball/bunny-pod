@@ -1,5 +1,6 @@
 package com.migspod.ui.screens
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -38,16 +39,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.migspod.BunnypodApp as App
+import com.migspod.R
 import com.migspod.data.Episode
 import com.migspod.data.Podcast
 import com.migspod.data.PodcastRepository
-import com.migspod.data.toUserMessage
 import com.migspod.ui.formatDay
 import com.migspod.ui.formatDuration
 import com.migspod.ui.startDownload
@@ -55,10 +57,10 @@ import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.ZoneId
 
-internal enum class EpisodeAge(val label: String) {
-    TODAY("Today"),
-    THIS_WEEK("This Week"),
-    EARLIER("Earlier"),
+internal enum class EpisodeAge(@StringRes val label: Int) {
+    TODAY(R.string.age_today),
+    THIS_WEEK(R.string.age_this_week),
+    EARLIER(R.string.age_earlier),
 }
 
 /** "This Week" is the six days before today, so it isn't nearly empty on a Monday. */
@@ -101,7 +103,7 @@ fun NewEpisodesScreen(
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
-        TopAppBar(title = { Text("New Episodes") })
+        TopAppBar(title = { Text(stringResource(R.string.new_title)) })
 
         if (episodesOrNull == null) return@Column
         if (episodes.isEmpty() && !isRefreshing) {
@@ -111,13 +113,13 @@ fun NewEpisodesScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 Text(
-                    text = "No episodes yet",
+                    text = stringResource(R.string.new_empty_title),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    text = "Subscribe to podcasts and pull down to refresh",
+                    text = stringResource(R.string.new_empty_body),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
@@ -131,7 +133,7 @@ fun NewEpisodesScreen(
                     scope.launch {
                         isRefreshing = true
                         repository.refreshAllPodcasts().onFailure {
-                            App.instance.showToast("Couldn't refresh: ${it.toUserMessage()}")
+                            App.instance.showFailureToast(R.string.failed_refresh, it)
                         }
                         isRefreshing = false
                     }
@@ -143,7 +145,7 @@ fun NewEpisodesScreen(
                         // An Int key: episode keys are ids from the feed, which are Strings.
                         item(key = age.ordinal, contentType = "header") {
                             Text(
-                                text = age.label,
+                                text = stringResource(age.label),
                                 style = MaterialTheme.typography.titleSmall,
                                 color = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 4.dp),
@@ -206,7 +208,7 @@ private fun NewEpisodeRow(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (episode.isCompleted) {
                     Text(
-                        text = "✓ Played · ",
+                        text = "${stringResource(R.string.episode_played)} · ",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.primary,
                     )
@@ -252,7 +254,7 @@ private fun NewEpisodeRow(
         if (episode.downloadPath != null) {
             Icon(
                 Icons.Default.CheckCircle,
-                contentDescription = "Downloaded",
+                contentDescription = stringResource(R.string.episode_downloaded),
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(20.dp),
             )
@@ -265,7 +267,7 @@ private fun NewEpisodeRow(
             IconButton(onClick = onDownload) {
                 Icon(
                     Icons.Default.Download,
-                    contentDescription = "Download",
+                    contentDescription = stringResource(R.string.action_download),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }

@@ -3,9 +3,11 @@ package com.migspod
 import android.app.Application
 import android.app.NotificationChannel
 import android.app.NotificationManager
+import android.content.res.Configuration
 import android.os.Handler
 import android.os.Looper
 import android.widget.Toast
+import androidx.annotation.StringRes
 import androidx.work.Constraints
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.NetworkType
@@ -18,6 +20,7 @@ import coil.memory.MemoryCache
 import com.migspod.data.AppDatabase
 import com.migspod.data.FeedRefreshWorker
 import com.migspod.data.PodcastRepository
+import com.migspod.data.toUserMessage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -51,6 +54,17 @@ class BunnypodApp : Application(), ImageLoaderFactory {
 
     fun showToast(message: String) {
         mainHandler.post { Toast.makeText(this, message, Toast.LENGTH_SHORT).show() }
+    }
+
+    /** Shows [messageRes] with the reason for [cause] in its placeholder. */
+    fun showFailureToast(@StringRes messageRes: Int, cause: Throwable) {
+        showToast(getString(messageRes, cause.toUserMessage(this)))
+    }
+
+    // The system shows the channel name in the phone's settings; keep it in the phone's language.
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        createNotificationChannel()
     }
 
     override fun newImageLoader(): ImageLoader {
@@ -88,10 +102,10 @@ class BunnypodApp : Application(), ImageLoaderFactory {
     private fun createNotificationChannel() {
         val channel = NotificationChannel(
             PLAYBACK_CHANNEL_ID,
-            "Playback",
+            getString(R.string.notification_channel_name),
             NotificationManager.IMPORTANCE_LOW
         ).apply {
-            description = "Podcast playback controls"
+            description = getString(R.string.notification_channel_description)
         }
         val manager = getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(channel)

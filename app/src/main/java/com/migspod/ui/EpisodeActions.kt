@@ -1,8 +1,8 @@
 package com.migspod.ui
 
 import com.migspod.BunnypodApp
+import com.migspod.R
 import com.migspod.data.PodcastRepository
-import com.migspod.data.toUserMessage
 import com.migspod.player.PlayerController
 import kotlinx.coroutines.launch
 
@@ -11,7 +11,7 @@ fun startDownload(repository: PodcastRepository, episodeId: String) {
     val app = BunnypodApp.instance
     app.appScope.launch {
         repository.downloadEpisode(episodeId).onFailure {
-            app.showToast("Download failed: ${it.toUserMessage()}")
+            app.showFailureToast(R.string.failed_download, it)
         }
     }
 }
