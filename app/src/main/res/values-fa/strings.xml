@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tabs -->
+    <string name="tab_search">جستجو</string>
+    <string name="tab_new">جدید</string>
+    <string name="tab_downloads">بارگیری‌ها</string>
+    <string name="tab_library">کتابخانه</string>
+
+    <!-- Actions shared by several screens -->
+    <string name="action_play">پخش</string>
+    <string name="action_resume">ادامه</string>
+    <string name="action_pause">مکث</string>
+    <string name="action_download">بارگیری</string>
+    <string name="action_delete_download">حذف بارگیری</string>
+    <string name="action_mark_played">علامت‌گذاری به‌عنوان پخش‌شده</string>
+    <string name="action_mark_unplayed">علامت‌گذاری به‌عنوان پخش‌نشده</string>
+    <string name="action_unsubscribe">حذف اشتراک</string>
+    <string name="action_add">افزودن</string>
+    <string name="action_cancel">لغو</string>
+    <string name="action_back">برگشت</string>
+    <string name="action_close">بستن</string>
+    <string name="action_more">بیشتر</string>
+
+    <!-- Episode rows -->
+    <string name="episode_played">✓ پخش‌شده</string>
+    <string name="episode_downloaded">بارگیری‌شده</string>
+    <string name="episode_downloading">درحال بارگیری…</string>
+    <string name="episode_options">گزینه‌های قسمت</string>
+    <!-- %1$s is the time left, such as 12:34 -->
+    <string name="episode_time_remaining">%1$s باقی‌مانده</string>
+    <!-- Short episode length: hours and minutes, or minutes alone -->
+    <string name="duration_hours_minutes">%1$d ساعت و %2$d دقیقه</string>
+    <string name="duration_minutes">%1$d دقیقه</string>
+    <!-- Episode length on the episode details sheet -->
+    <string name="duration_long_hours_minutes">%1$d ساعت و %2$d دقیقه</string>
+    <string name="duration_long_minutes">%1$d دقیقه</string>
+
+    <!-- Library -->
+    <string name="library_empty_title">هنوز پادکستی ندارید</string>
+    <string name="library_empty_body">برای پیدا کردن پادکست‌ها و اشتراک در آن‌ها از برگه «جستجو» استفاده کنید</string>
+
+    <!-- Search -->
+    <string name="search_title">جستجوی پادکست</string>
+    <string name="search_add_by_url">افزودن با نشانی وب</string>
+    <string name="search_placeholder">جستجوی پادکست…</string>
+    <!-- %1$s is the reason the search failed -->
+    <string name="search_error">خطا: %1$s</string>
+    <string name="search_subscribed">مشترک شده‌اید</string>
+    <string name="search_subscribe">اشتراک</string>
+
+    <!-- Add a podcast by its feed address -->
+    <string name="add_feed_title">افزودن با نشانی RSS</string>
+    <string name="add_feed_body">برای برنامه‌هایی که در جستجو نیستند، مانند فیدهای خصوصی یا ویژه اعضا.</string>
+    <string name="add_feed_invalid">این نشانی وب معتبر نیست</string>
+
+    <!-- New episodes -->
+    <string name="new_title">قسمت‌های جدید</string>
+    <string name="new_empty_title">هنوز قسمتی وجود ندارد</string>
+    <string name="new_empty_body">در پادکست‌ها مشترک شوید و برای تازه‌سازی، صفحه را به پایین بکشید</string>
+    <string name="age_today">امروز</string>
+    <string name="age_this_week">این هفته</string>
+    <string name="age_earlier">قبل‌تر</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">بارگیری‌ها</string>
+    <string name="downloads_sort_by_date">براساس تاریخ</string>
+    <string name="downloads_sort_by_podcast">براساس پادکست</string>
+    <string name="downloads_empty_title">هیچ بارگیری‌ای وجود ندارد</string>
+    <string name="downloads_empty_body">برای گوش دادن آفلاین، قسمت‌ها را از منوی قسمت بارگیری کنید</string>
+    <plurals name="downloads_count">
+        <item quantity="one">%1$d قسمت بارگیری‌شده</item>
+        <item quantity="other">%1$d قسمت بارگیری‌شده</item>
+    </plurals>
+
+    <!-- Podcast screen -->
+    <!-- %1$s is the podcast's title -->
+    <string name="unsubscribe_confirm_title">اشتراک %1$s حذف شود؟</string>
+    <string name="unsubscribe_confirm_body">با این کار قسمت‌های آن، پیشرفت گوش دادن شما و همه بارگیری‌ها حذف می‌شود.</string>
+
+    <!-- Player -->
+    <string name="player_close">بستن پخش‌کننده</string>
+    <string name="player_back_10">۱۰ ثانیه به عقب</string>
+    <string name="player_forward_30">۳۰ ثانیه به جلو</string>
+    <string name="player_episode_details">جزئیات قسمت</string>
+
+    <!-- Media notification -->
+    <string name="notification_channel_name">پخش</string>
+    <string name="notification_channel_description">کنترل‌های پخش پادکست</string>
+    <string name="notification_rewind">۱۰ ثانیه به عقب</string>
+    <string name="notification_forward">۳۰ ثانیه به جلو</string>
+
+    <!-- Battery prompt -->
+    <string name="battery_title">ادامه پخش در پس‌زمینه</string>
+    <string name="battery_body">بعضی تلفن‌ها وقتی برنامه را از فهرست برنامه‌های اخیر کنار می‌کشید، صدا را قطع می‌کنند. برای اینکه پخش قسمت‌ها در پس‌زمینه ادامه پیدا کند، به bunnypod اجازه دهید بدون محدودیت باتری اجرا شود: دنبال «مجاز کردن فعالیت در پس‌زمینه» بگردید یا bunnypod را روی «بهینه‌سازی نشود» تنظیم کنید.</string>
+    <string name="battery_open_settings">باز کردن تنظیمات</string>
+    <string name="battery_not_now">الآن نه</string>
+
+    <!-- Failure messages. %1$s is the reason, one of the error_ strings below -->
+    <string name="failed_subscribe">اشتراک انجام نشد: %1$s</string>
+    <string name="failed_refresh">تازه‌سازی انجام نشد: %1$s</string>
+    <string name="failed_download">بارگیری انجام نشد: %1$s</string>
+
+    <string name="error_no_connection">اتصال اینترنت برقرار نیست</string>
+    <string name="error_timeout">پاسخ سرور بیش از حد طول کشید</string>
+    <string name="error_not_a_feed">به نظر نمی‌رسد این نشانی فید پادکست باشد</string>
+    <string name="error_generic">مشکلی پیش آمد</string>
+    <string name="error_feed_empty">فید پاسخ خالی برگرداند</string>
+    <string name="error_feed_too_large">این فید بیش از حد بزرگ است</string>
+    <!-- %1$d is the HTTP status code, such as 404 -->
+    <string name="error_http">سرور HTTP %1$d برگرداند</string>
+    <string name="error_search_unavailable">جستجو درحال‌حاضر دردسترس نیست</string>
+    <string name="error_episode_not_found">قسمت پیدا نشد</string>
+    <string name="error_episode_no_audio">این قسمت فایل صوتی ندارد</string>
+    <string name="error_empty_response">پاسخ خالی</string>
+    <string name="error_not_audio">سرور فایل صوتی برنگرداند</string>
+    <string name="error_download_too_large">این قسمت برای بارگیری بیش از حد بزرگ است</string>
+    <string name="error_download_save">بارگیری ذخیره نشد</string>
+
+    <string name="playback_error_no_connection">اتصال برقرار نیست: این قسمت پخش نشد</string>
+    <string name="playback_error_unavailable">فایل صوتی این قسمت دردسترس نیست</string>
+    <string name="playback_error_generic">این قسمت پخش نشد</string>
+</resources>

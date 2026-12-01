@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tabs -->
+    <string name="tab_search">Търсене</string>
+    <string name="tab_new">Нови</string>
+    <string name="tab_downloads">Изтеглени</string>
+    <string name="tab_library">Библиотека</string>
+
+    <!-- Actions shared by several screens -->
+    <string name="action_play">Пускане</string>
+    <string name="action_resume">Възобновяване</string>
+    <string name="action_pause">Пауза</string>
+    <string name="action_download">Изтегляне</string>
+    <string name="action_delete_download">Изтриване на изтегления епизод</string>
+    <string name="action_mark_played">Отбелязване като изслушан</string>
+    <string name="action_mark_unplayed">Отбелязване като неизслушан</string>
+    <string name="action_unsubscribe">Отписване</string>
+    <string name="action_add">Добавяне</string>
+    <string name="action_cancel">Отказ</string>
+    <string name="action_back">Назад</string>
+    <string name="action_close">Затваряне</string>
+    <string name="action_more">Още</string>
+
+    <!-- Episode rows -->
+    <string name="episode_played">✓ Изслушан</string>
+    <string name="episode_downloaded">Изтеглен</string>
+    <string name="episode_downloading">Изтегля се…</string>
+    <string name="episode_options">Опции за епизода</string>
+    <!-- %1$s is the time left, such as 12:34 -->
+    <string name="episode_time_remaining">Остават %1$s</string>
+    <!-- Short episode length: hours and minutes, or minutes alone -->
+    <string name="duration_hours_minutes">%1$d ч %2$d мин</string>
+    <string name="duration_minutes">%1$d мин</string>
+    <!-- Episode length on the episode details sheet -->
+    <string name="duration_long_hours_minutes">%1$d ч %2$d мин</string>
+    <string name="duration_long_minutes">%1$d мин</string>
+
+    <!-- Library -->
+    <string name="library_empty_title">Все още няма подкасти</string>
+    <string name="library_empty_body">Намерете подкасти в раздела „Търсене“ и се абонирайте за тях</string>
+
+    <!-- Search -->
+    <string name="search_title">Търсене на подкасти</string>
+    <string name="search_add_by_url">Добавяне чрез URL</string>
+    <string name="search_placeholder">Търсене на подкасти…</string>
+    <!-- %1$s is the reason the search failed -->
+    <string name="search_error">Грешка: %1$s</string>
+    <string name="search_subscribed">Абонирани сте</string>
+    <string name="search_subscribe">Абониране</string>
+
+    <!-- Add a podcast by its feed address -->
+    <string name="add_feed_title">Добавяне чрез RSS адрес</string>
+    <string name="add_feed_body">За подкасти, които липсват в търсенето, например частни емисии или емисии само за членове.</string>
+    <string name="add_feed_invalid">Това не е валиден уеб адрес</string>
+
+    <!-- New episodes -->
+    <string name="new_title">Нови епизоди</string>
+    <string name="new_empty_title">Все още няма епизоди</string>
+    <string name="new_empty_body">Абонирайте се за подкасти и плъзнете надолу, за да опресните</string>
+    <string name="age_today">Днес</string>
+    <string name="age_this_week">Тази седмица</string>
+    <string name="age_earlier">По-рано</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">Изтеглени</string>
+    <string name="downloads_sort_by_date">По дата</string>
+    <string name="downloads_sort_by_podcast">По подкаст</string>
+    <string name="downloads_empty_title">Няма изтеглени епизоди</string>
+    <string name="downloads_empty_body">Изтегляйте епизоди от менюто на епизода, за да ги слушате офлайн</string>
+    <plurals name="downloads_count">
+        <item quantity="one">%1$d изтеглен</item>
+        <item quantity="other">%1$d изтеглени</item>
+    </plurals>
+
+    <!-- Podcast screen -->
+    <!-- %1$s is the podcast's title -->
+    <string name="unsubscribe_confirm_title">Отписване от „%1$s“?</string>
+    <string name="unsubscribe_confirm_body">Това ще премахне епизодите, напредъка ви в слушането и всички изтеглени файлове.</string>
+
+    <!-- Player -->
+    <string name="player_close">Затваряне на плейъра</string>
+    <string name="player_back_10">10 секунди назад</string>
+    <string name="player_forward_30">30 секунди напред</string>
+    <string name="player_episode_details">Подробности за епизода</string>
+
+    <!-- Media notification -->
+    <string name="notification_channel_name">Възпроизвеждане</string>
+    <string name="notification_channel_description">Контроли за възпроизвеждане на подкасти</string>
+    <string name="notification_rewind">Превъртане назад с 10 секунди</string>
+    <string name="notification_forward">Превъртане напред с 30 секунди</string>
+
+    <!-- Battery prompt -->
+    <string name="battery_title">Възпроизвеждане без прекъсване</string>
+    <string name="battery_body">Някои телефони спират звука, когато плъзнете приложението извън списъка със скорошни приложения. За да продължат епизодите да се възпроизвеждат на заден план, разрешете на bunnypod да работи без ограничения за батерията: потърсете „Разрешаване на активността на заден план“ или задайте за bunnypod „Без оптимизиране“.</string>
+    <string name="battery_open_settings">Отваряне на настройките</string>
+    <string name="battery_not_now">Не сега</string>
+
+    <!-- Failure messages. %1$s is the reason, one of the error_ strings below -->
+    <string name="failed_subscribe">Абонирането не бе успешно: %1$s</string>
+    <string name="failed_refresh">Опресняването не бе успешно: %1$s</string>
+    <string name="failed_download">Изтеглянето не бе успешно: %1$s</string>
+
+    <string name="error_no_connection">Няма връзка с интернет</string>
+    <string name="error_timeout">Сървърът не отговори навреме</string>
+    <string name="error_not_a_feed">Това не изглежда като емисия на подкаст</string>
+    <string name="error_generic">Нещо се обърка</string>
+    <string name="error_feed_empty">Емисията върна празен отговор</string>
+    <string name="error_feed_too_large">Тази емисия е твърде голяма</string>
+    <!-- %1$d is the HTTP status code, such as 404 -->
+    <string name="error_http">Сървърът върна HTTP %1$d</string>
+    <string name="error_search_unavailable">Търсенето не е налице в момента</string>
+    <string name="error_episode_not_found">Епизодът не е намерен</string>
+    <string name="error_episode_no_audio">Епизодът няма аудио</string>
+    <string name="error_empty_response">Празен отговор</string>
+    <string name="error_not_audio">Сървърът не върна аудио</string>
+    <string name="error_download_too_large">Този епизод е твърде голям за изтегляне</string>
+    <string name="error_download_save">Изтегленият файл не можа да бъде запазен</string>
+
+    <string name="playback_error_no_connection">Няма връзка: епизодът не можа да бъде пуснат</string>
+    <string name="playback_error_unavailable">Аудиото на този епизод не е налице</string>
+    <string name="playback_error_generic">Епизодът не можа да бъде пуснат</string>
+</resources>

@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tabs -->
+    <string name="tab_search">Pretraži</string>
+    <string name="tab_new">Novo</string>
+    <string name="tab_downloads">Preuzimanja</string>
+    <string name="tab_library">Knjižnica</string>
+
+    <!-- Actions shared by several screens -->
+    <string name="action_play">Reproduciraj</string>
+    <string name="action_resume">Nastavi</string>
+    <string name="action_pause">Pauziraj</string>
+    <string name="action_download">Preuzmi</string>
+    <string name="action_delete_download">Izbriši preuzimanje</string>
+    <string name="action_mark_played">Označi kao preslušano</string>
+    <string name="action_mark_unplayed">Označi kao nepreslušano</string>
+    <string name="action_unsubscribe">Otkaži pretplatu</string>
+    <string name="action_add">Dodaj</string>
+    <string name="action_cancel">Odustani</string>
+    <string name="action_back">Natrag</string>
+    <string name="action_close">Zatvori</string>
+    <string name="action_more">Više</string>
+
+    <!-- Episode rows -->
+    <string name="episode_played">✓ Preslušano</string>
+    <string name="episode_downloaded">Preuzeto</string>
+    <string name="episode_downloading">Preuzimanje…</string>
+    <string name="episode_options">Opcije epizode</string>
+    <!-- %1$s is the time left, such as 12:34 -->
+    <string name="episode_time_remaining">Još %1$s</string>
+    <!-- Short episode length: hours and minutes, or minutes alone -->
+    <string name="duration_hours_minutes">%1$d h %2$d min</string>
+    <string name="duration_minutes">%1$d min</string>
+    <!-- Episode length on the episode details sheet -->
+    <string name="duration_long_hours_minutes">%1$d h %2$d min</string>
+    <string name="duration_long_minutes">%1$d min</string>
+
+    <!-- Library -->
+    <string name="library_empty_title">Još nema podcasta</string>
+    <string name="library_empty_body">Na kartici „Pretraži” pronađite podcaste i pretplatite se na njih</string>
+
+    <!-- Search -->
+    <string name="search_title">Pretraživanje podcasta</string>
+    <string name="search_add_by_url">Dodaj putem URL-a</string>
+    <string name="search_placeholder">Pretražite podcaste…</string>
+    <!-- %1$s is the reason the search failed -->
+    <string name="search_error">Pogreška: %1$s</string>
+    <string name="search_subscribed">Pretplaćeno</string>
+    <string name="search_subscribe">Pretplati se</string>
+
+    <!-- Add a podcast by its feed address -->
+    <string name="add_feed_title">Dodaj putem RSS URL-a</string>
+    <string name="add_feed_body">Za emisije kojih nema u pretraživanju, na primjer privatne feedove ili feedove samo za članove.</string>
+    <string name="add_feed_invalid">To nije valjana web-adresa</string>
+
+    <!-- New episodes -->
+    <string name="new_title">Nove epizode</string>
+    <string name="new_empty_title">Još nema epizoda</string>
+    <string name="new_empty_body">Pretplatite se na podcaste i povucite prema dolje za osvježavanje</string>
+    <string name="age_today">Danas</string>
+    <string name="age_this_week">Ovaj tjedan</string>
+    <string name="age_earlier">Ranije</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">Preuzimanja</string>
+    <string name="downloads_sort_by_date">Po datumu</string>
+    <string name="downloads_sort_by_podcast">Po podcastu</string>
+    <string name="downloads_empty_title">Nema preuzimanja</string>
+    <string name="downloads_empty_body">Preuzmite epizode iz izbornika epizode da biste ih slušali izvanmrežno</string>
+    <plurals name="downloads_count">
+        <item quantity="one">%1$d preuzimanje</item>
+        <item quantity="few">%1$d preuzimanja</item>
+        <item quantity="other">%1$d preuzimanja</item>
+    </plurals>
+
+    <!-- Podcast screen -->
+    <!-- %1$s is the podcast's title -->
+    <string name="unsubscribe_confirm_title">Otkazati pretplatu na %1$s?</string>
+    <string name="unsubscribe_confirm_body">Time se uklanjaju epizode, vaš napredak slušanja i sva preuzimanja.</string>
+
+    <!-- Player -->
+    <string name="player_close">Zatvori player</string>
+    <string name="player_back_10">10 s natrag</string>
+    <string name="player_forward_30">30 s naprijed</string>
+    <string name="player_episode_details">Pojedinosti o epizodi</string>
+
+    <!-- Media notification -->
+    <string name="notification_channel_name">Reprodukcija</string>
+    <string name="notification_channel_description">Kontrole za reprodukciju podcasta</string>
+    <string name="notification_rewind">Premotaj 10 sekundi unatrag</string>
+    <string name="notification_forward">Premotaj 30 sekundi unaprijed</string>
+
+    <!-- Battery prompt -->
+    <string name="battery_title">Održite reprodukciju u pozadini</string>
+    <string name="battery_body">Neki telefoni zaustavljaju zvuk kada aplikaciju odbacite s popisa nedavnih aplikacija. Da bi se epizode nastavile reproducirati u pozadini, dopustite aplikaciji bunnypod rad bez ograničenja baterije: potražite opciju „Dopusti aktivnost u pozadini” ili za bunnypod odaberite „Ne optimiziraj”.</string>
+    <string name="battery_open_settings">Otvori postavke</string>
+    <string name="battery_not_now">Ne sada</string>
+
+    <!-- Failure messages. %1$s is the reason, one of the error_ strings below -->
+    <string name="failed_subscribe">Pretplata nije uspjela: %1$s</string>
+    <string name="failed_refresh">Osvježavanje nije uspjelo: %1$s</string>
+    <string name="failed_download">Preuzimanje nije uspjelo: %1$s</string>
+
+    <string name="error_no_connection">Nema internetske veze</string>
+    <string name="error_timeout">Poslužitelj nije odgovorio na vrijeme</string>
+    <string name="error_not_a_feed">Ovo ne izgleda kao feed podcasta</string>
+    <string name="error_generic">Nešto je pošlo po zlu</string>
+    <string name="error_feed_empty">Feed je vratio prazan odgovor</string>
+    <string name="error_feed_too_large">Ovaj je feed prevelik</string>
+    <!-- %1$d is the HTTP status code, such as 404 -->
+    <string name="error_http">Poslužitelj je vratio HTTP %1$d</string>
+    <string name="error_search_unavailable">Pretraživanje trenutačno nije dostupno</string>
+    <string name="error_episode_not_found">Epizoda nije pronađena</string>
+    <string name="error_episode_no_audio">Epizoda nema zvučni zapis</string>
+    <string name="error_empty_response">Prazan odgovor</string>
+    <string name="error_not_audio">Poslužitelj nije vratio zvučni zapis</string>
+    <string name="error_download_too_large">Ova je epizoda prevelika za preuzimanje</string>
+    <string name="error_download_save">Preuzimanje nije moguće spremiti</string>
+
+    <string name="playback_error_no_connection">Nema veze: epizodu nije moguće reproducirati</string>
+    <string name="playback_error_unavailable">Zvučni zapis ove epizode nije dostupan</string>
+    <string name="playback_error_generic">Epizodu nije moguće reproducirati</string>
+</resources>

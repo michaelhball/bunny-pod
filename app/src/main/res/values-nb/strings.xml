@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tabs -->
+    <string name="tab_search">Søk</string>
+    <string name="tab_new">Nytt</string>
+    <string name="tab_downloads">Nedlastet</string>
+    <string name="tab_library">Bibliotek</string>
+
+    <!-- Actions shared by several screens -->
+    <string name="action_play">Spill av</string>
+    <string name="action_resume">Fortsett</string>
+    <string name="action_pause">Sett på pause</string>
+    <string name="action_download">Last ned</string>
+    <string name="action_delete_download">Slett nedlasting</string>
+    <string name="action_mark_played">Merk som spilt</string>
+    <string name="action_mark_unplayed">Merk som ikke spilt</string>
+    <string name="action_unsubscribe">Si opp abonnement</string>
+    <string name="action_add">Legg til</string>
+    <string name="action_cancel">Avbryt</string>
+    <string name="action_back">Tilbake</string>
+    <string name="action_close">Lukk</string>
+    <string name="action_more">Mer</string>
+
+    <!-- Episode rows -->
+    <string name="episode_played">✓ Spilt</string>
+    <string name="episode_downloaded">Nedlastet</string>
+    <string name="episode_downloading">Laster ned…</string>
+    <string name="episode_options">Alternativer for episoden</string>
+    <!-- %1$s is the time left, such as 12:34 -->
+    <string name="episode_time_remaining">%1$s igjen</string>
+    <!-- Short episode length: hours and minutes, or minutes alone -->
+    <string name="duration_hours_minutes">%1$d t %2$d min</string>
+    <string name="duration_minutes">%1$d min</string>
+    <!-- Episode length on the episode details sheet -->
+    <string name="duration_long_hours_minutes">%1$d t %2$d min</string>
+    <string name="duration_long_minutes">%1$d min</string>
+
+    <!-- Library -->
+    <string name="library_empty_title">Ingen podkaster ennå</string>
+    <string name="library_empty_body">Bruk fanen «Søk» for å finne og abonnere på podkaster</string>
+
+    <!-- Search -->
+    <string name="search_title">Søk etter podkaster</string>
+    <string name="search_add_by_url">Legg til via URL</string>
+    <string name="search_placeholder">Søk etter podkaster…</string>
+    <!-- %1$s is the reason the search failed -->
+    <string name="search_error">Feil: %1$s</string>
+    <string name="search_subscribed">Abonnerer</string>
+    <string name="search_subscribe">Abonner</string>
+
+    <!-- Add a podcast by its feed address -->
+    <string name="add_feed_title">Legg til via RSS-URL</string>
+    <string name="add_feed_body">For podkaster som ikke finnes i søket, for eksempel private feeder eller feeder som bare er for medlemmer.</string>
+    <string name="add_feed_invalid">Det er ikke en gyldig nettadresse</string>
+
+    <!-- New episodes -->
+    <string name="new_title">Nye episoder</string>
+    <string name="new_empty_title">Ingen episoder ennå</string>
+    <string name="new_empty_body">Abonner på podkaster, og dra ned for å oppdatere</string>
+    <string name="age_today">I dag</string>
+    <string name="age_this_week">Denne uken</string>
+    <string name="age_earlier">Tidligere</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">Nedlastinger</string>
+    <string name="downloads_sort_by_date">Etter dato</string>
+    <string name="downloads_sort_by_podcast">Etter podkast</string>
+    <string name="downloads_empty_title">Ingen nedlastinger</string>
+    <string name="downloads_empty_body">Last ned episoder fra menyen til episoden for å lytte uten nett</string>
+    <plurals name="downloads_count">
+        <item quantity="one">%1$d nedlastet</item>
+        <item quantity="other">%1$d nedlastet</item>
+    </plurals>
+
+    <!-- Podcast screen -->
+    <!-- %1$s is the podcast's title -->
+    <string name="unsubscribe_confirm_title">Vil du si opp abonnementet på %1$s?</string>
+    <string name="unsubscribe_confirm_body">Dette fjerner episodene, lyttefremdriften din og alle nedlastinger.</string>
+
+    <!-- Player -->
+    <string name="player_close">Lukk avspilleren</string>
+    <string name="player_back_10">10 sekunder tilbake</string>
+    <string name="player_forward_30">30 sekunder frem</string>
+    <string name="player_episode_details">Detaljer om episoden</string>
+
+    <!-- Media notification -->
+    <string name="notification_channel_name">Avspilling</string>
+    <string name="notification_channel_description">Kontroller for avspilling av podkaster</string>
+    <string name="notification_rewind">Spol 10 sekunder tilbake</string>
+    <string name="notification_forward">Spol 30 sekunder frem</string>
+
+    <!-- Battery prompt -->
+    <string name="battery_title">Hold avspillingen i gang</string>
+    <string name="battery_body">Noen telefoner stopper lyden når du sveiper appen bort fra nylige apper. For at episoder skal fortsette å spille i bakgrunnen, må bunnypod få kjøre uten batteribegrensninger: Se etter «Tillat bakgrunnsaktivitet», eller sett bunnypod til «Ikke optimaliser».</string>
+    <string name="battery_open_settings">Åpne innstillinger</string>
+    <string name="battery_not_now">Ikke nå</string>
+
+    <!-- Failure messages. %1$s is the reason, one of the error_ strings below -->
+    <string name="failed_subscribe">Kunne ikke abonnere: %1$s</string>
+    <string name="failed_refresh">Kunne ikke oppdatere: %1$s</string>
+    <string name="failed_download">Nedlastingen mislyktes: %1$s</string>
+
+    <string name="error_no_connection">Ingen internettforbindelse</string>
+    <string name="error_timeout">Serveren brukte for lang tid på å svare</string>
+    <string name="error_not_a_feed">Det ser ikke ut som en podkastfeed</string>
+    <string name="error_generic">Noe gikk galt</string>
+    <string name="error_feed_empty">Tomt svar fra feeden</string>
+    <string name="error_feed_too_large">Denne feeden er for stor</string>
+    <!-- %1$d is the HTTP status code, such as 404 -->
+    <string name="error_http">Serveren svarte med HTTP %1$d</string>
+    <string name="error_search_unavailable">Søk er ikke tilgjengelig akkurat nå</string>
+    <string name="error_episode_not_found">Fant ikke episoden</string>
+    <string name="error_episode_no_audio">Episoden har ingen lyd</string>
+    <string name="error_empty_response">Tomt svar</string>
+    <string name="error_not_audio">Serveren sendte ikke lyd</string>
+    <string name="error_download_too_large">Denne episoden er for stor til å lastes ned</string>
+    <string name="error_download_save">Kunne ikke lagre nedlastingen</string>
+
+    <string name="playback_error_no_connection">Ingen forbindelse: Kunne ikke spille av episoden</string>
+    <string name="playback_error_unavailable">Lyden for denne episoden er ikke tilgjengelig</string>
+    <string name="playback_error_generic">Kunne ikke spille av episoden</string>
+</resources>

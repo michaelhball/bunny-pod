@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tabs -->
+    <string name="tab_search">بحث</string>
+    <string name="tab_new">جديد</string>
+    <string name="tab_downloads">التنزيلات</string>
+    <string name="tab_library">المكتبة</string>
+
+    <!-- Actions shared by several screens -->
+    <string name="action_play">تشغيل</string>
+    <string name="action_resume">استئناف</string>
+    <string name="action_pause">إيقاف مؤقت</string>
+    <string name="action_download">تنزيل</string>
+    <string name="action_delete_download">حذف التنزيل</string>
+    <string name="action_mark_played">تمييز كمسموعة</string>
+    <string name="action_mark_unplayed">تمييز كغير مسموعة</string>
+    <string name="action_unsubscribe">إنهاء الاشتراك</string>
+    <string name="action_add">إضافة</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_back">رجوع</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_more">المزيد</string>
+
+    <!-- Episode rows -->
+    <string name="episode_played">✓ تم الاستماع</string>
+    <string name="episode_downloaded">تم التنزيل</string>
+    <string name="episode_downloading">جارٍ التنزيل…</string>
+    <string name="episode_options">خيارات الحلقة</string>
+    <!-- %1$s is the time left, such as 12:34 -->
+    <string name="episode_time_remaining">المتبقي %1$s</string>
+    <!-- Short episode length: hours and minutes, or minutes alone -->
+    <string name="duration_hours_minutes">%1$d س %2$d د</string>
+    <string name="duration_minutes">%1$d د</string>
+    <!-- Episode length on the episode details sheet -->
+    <string name="duration_long_hours_minutes">%1$d س %2$d د</string>
+    <string name="duration_long_minutes">%1$d د</string>
+
+    <!-- Library -->
+    <string name="library_empty_title">لا توجد برامج بودكاست بعد</string>
+    <string name="library_empty_body">استخدم علامة التبويب «بحث» للعثور على برامج البودكاست والاشتراك فيها</string>
+
+    <!-- Search -->
+    <string name="search_title">البحث عن بودكاست</string>
+    <string name="search_add_by_url">إضافة عبر رابط</string>
+    <string name="search_placeholder">ابحث عن بودكاست…</string>
+    <!-- %1$s is the reason the search failed -->
+    <string name="search_error">خطأ: %1$s</string>
+    <string name="search_subscribed">تم الاشتراك</string>
+    <string name="search_subscribe">اشتراك</string>
+
+    <!-- Add a podcast by its feed address -->
+    <string name="add_feed_title">إضافة عبر رابط RSS</string>
+    <string name="add_feed_body">للبرامج غير المتوفرة في البحث، مثل الخلاصات الخاصة أو المخصصة للأعضاء فقط.</string>
+    <string name="add_feed_invalid">هذا ليس عنوان ويب صالحًا</string>
+
+    <!-- New episodes -->
+    <string name="new_title">حلقات جديدة</string>
+    <string name="new_empty_title">لا توجد حلقات بعد</string>
+    <string name="new_empty_body">اشترك في برامج بودكاست واسحب للأسفل للتحديث</string>
+    <string name="age_today">اليوم</string>
+    <string name="age_this_week">هذا الأسبوع</string>
+    <string name="age_earlier">سابقًا</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">التنزيلات</string>
+    <string name="downloads_sort_by_date">حسب التاريخ</string>
+    <string name="downloads_sort_by_podcast">حسب البودكاست</string>
+    <string name="downloads_empty_title">لا توجد تنزيلات</string>
+    <string name="downloads_empty_body">نزّل الحلقات من قائمة الحلقة للاستماع إليها بلا اتصال بالإنترنت</string>
+    <plurals name="downloads_count">
+        <item quantity="zero">عدد التنزيلات: %1$d</item>
+        <item quantity="one">عدد التنزيلات: %1$d</item>
+        <item quantity="two">عدد التنزيلات: %1$d</item>
+        <item quantity="few">عدد التنزيلات: %1$d</item>
+        <item quantity="many">عدد التنزيلات: %1$d</item>
+        <item quantity="other">عدد التنزيلات: %1$d</item>
+    </plurals>
+
+    <!-- Podcast screen -->
+    <!-- %1$s is the podcast's title -->
+    <string name="unsubscribe_confirm_title">هل تريد إنهاء الاشتراك في %1$s؟</string>
+    <string name="unsubscribe_confirm_body">ستُزال حلقاته وتقدّمك في الاستماع وجميع التنزيلات.</string>
+
+    <!-- Player -->
+    <string name="player_close">إغلاق المشغّل</string>
+    <string name="player_back_10">ترجيع 10 ثوانٍ</string>
+    <string name="player_forward_30">تقديم 30 ثانية</string>
+    <string name="player_episode_details">تفاصيل الحلقة</string>
+
+    <!-- Media notification -->
+    <string name="notification_channel_name">التشغيل</string>
+    <string name="notification_channel_description">عناصر التحكم في تشغيل البودكاست</string>
+    <string name="notification_rewind">ترجيع 10 ثوانٍ</string>
+    <string name="notification_forward">تقديم 30 ثانية</string>
+
+    <!-- Battery prompt -->
+    <string name="battery_title">إبقاء التشغيل مستمرًا</string>
+    <string name="battery_body">بعض الهواتف توقف الصوت عند إزالة التطبيق بالسحب من قائمة التطبيقات الأخيرة. لمواصلة تشغيل الحلقات في الخلفية، اسمح لتطبيق bunnypod بالعمل بدون قيود على البطارية: ابحث عن «السماح بالنشاط في الخلفية» أو اضبط bunnypod على «عدم التحسين».</string>
+    <string name="battery_open_settings">فتح الإعدادات</string>
+    <string name="battery_not_now">ليس الآن</string>
+
+    <!-- Failure messages. %1$s is the reason, one of the error_ strings below -->
+    <string name="failed_subscribe">تعذّر الاشتراك: %1$s</string>
+    <string name="failed_refresh">تعذّر التحديث: %1$s</string>
+    <string name="failed_download">تعذّر التنزيل: %1$s</string>
+
+    <string name="error_no_connection">لا يوجد اتصال بالإنترنت</string>
+    <string name="error_timeout">استغرق الخادم وقتًا طويلًا للاستجابة</string>
+    <string name="error_not_a_feed">هذا الرابط لا يبدو خلاصة بودكاست</string>
+    <string name="error_generic">حدث خطأ ما</string>
+    <string name="error_feed_empty">أرسلت الخلاصة ردًّا فارغًا</string>
+    <string name="error_feed_too_large">هذه الخلاصة كبيرة جدًا</string>
+    <!-- %1$d is the HTTP status code, such as 404 -->
+    <string name="error_http">ردّ الخادم برمز HTTP %1$d</string>
+    <string name="error_search_unavailable">البحث غير متاح حاليًا</string>
+    <string name="error_episode_not_found">لم يُعثر على الحلقة</string>
+    <string name="error_episode_no_audio">الحلقة لا تحتوي على ملف صوتي</string>
+    <string name="error_empty_response">ردّ فارغ</string>
+    <string name="error_not_audio">لم يُرسل الخادم ملفًا صوتيًا</string>
+    <string name="error_download_too_large">هذه الحلقة كبيرة جدًا ولا يمكن تنزيلها</string>
+    <string name="error_download_save">تعذّر حفظ التنزيل</string>
+
+    <string name="playback_error_no_connection">لا يوجد اتصال: تعذّر تشغيل هذه الحلقة</string>
+    <string name="playback_error_unavailable">الملف الصوتي لهذه الحلقة غير متاح</string>
+    <string name="playback_error_generic">تعذّر تشغيل هذه الحلقة</string>
+</resources>

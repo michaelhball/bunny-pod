@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tabs -->
+    <string name="tab_search">Haku</string>
+    <string name="tab_new">Uudet</string>
+    <string name="tab_downloads">Lataukset</string>
+    <string name="tab_library">Kirjasto</string>
+
+    <!-- Actions shared by several screens -->
+    <string name="action_play">Toista</string>
+    <string name="action_resume">Jatka</string>
+    <string name="action_pause">Keskeytä</string>
+    <string name="action_download">Lataa</string>
+    <string name="action_delete_download">Poista lataus</string>
+    <string name="action_mark_played">Merkitse kuunnelluksi</string>
+    <string name="action_mark_unplayed">Merkitse kuuntelemattomaksi</string>
+    <string name="action_unsubscribe">Lopeta tilaus</string>
+    <string name="action_add">Lisää</string>
+    <string name="action_cancel">Peruuta</string>
+    <string name="action_back">Takaisin</string>
+    <string name="action_close">Sulje</string>
+    <string name="action_more">Lisää vaihtoehtoja</string>
+
+    <!-- Episode rows -->
+    <string name="episode_played">✓ Kuunneltu</string>
+    <string name="episode_downloaded">Ladattu</string>
+    <string name="episode_downloading">Ladataan…</string>
+    <string name="episode_options">Jakson valinnat</string>
+    <!-- %1$s is the time left, such as 12:34 -->
+    <string name="episode_time_remaining">%1$s jäljellä</string>
+    <!-- Short episode length: hours and minutes, or minutes alone -->
+    <string name="duration_hours_minutes">%1$d t %2$d min</string>
+    <string name="duration_minutes">%1$d min</string>
+    <!-- Episode length on the episode details sheet -->
+    <string name="duration_long_hours_minutes">%1$d t %2$d min</string>
+    <string name="duration_long_minutes">%1$d min</string>
+
+    <!-- Library -->
+    <string name="library_empty_title">Ei vielä podcasteja</string>
+    <string name="library_empty_body">Etsi ja tilaa podcasteja Haku-välilehdellä</string>
+
+    <!-- Search -->
+    <string name="search_title">Hae podcasteja</string>
+    <string name="search_add_by_url">Lisää URL-osoitteella</string>
+    <string name="search_placeholder">Hae podcasteja…</string>
+    <!-- %1$s is the reason the search failed -->
+    <string name="search_error">Virhe: %1$s</string>
+    <string name="search_subscribed">Tilattu</string>
+    <string name="search_subscribe">Tilaa</string>
+
+    <!-- Add a podcast by its feed address -->
+    <string name="add_feed_title">Lisää RSS-osoitteella</string>
+    <string name="add_feed_body">Podcasteille, joita ei löydy hausta, kuten yksityisille tai vain jäsenille tarkoitetuille syötteille.</string>
+    <string name="add_feed_invalid">Tämä ei ole kelvollinen verkko-osoite</string>
+
+    <!-- New episodes -->
+    <string name="new_title">Uudet jaksot</string>
+    <string name="new_empty_title">Ei vielä jaksoja</string>
+    <string name="new_empty_body">Tilaa podcasteja ja päivitä vetämällä alas</string>
+    <string name="age_today">Tänään</string>
+    <string name="age_this_week">Tällä viikolla</string>
+    <string name="age_earlier">Aiemmin</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">Lataukset</string>
+    <string name="downloads_sort_by_date">Päivämäärän mukaan</string>
+    <string name="downloads_sort_by_podcast">Podcastin mukaan</string>
+    <string name="downloads_empty_title">Ei latauksia</string>
+    <string name="downloads_empty_body">Lataa jaksoja jakson valikosta, niin voit kuunnella niitä ilman verkkoyhteyttä</string>
+    <plurals name="downloads_count">
+        <item quantity="one">%1$d ladattu</item>
+        <item quantity="other">%1$d ladattu</item>
+    </plurals>
+
+    <!-- Podcast screen -->
+    <!-- %1$s is the podcast's title -->
+    <string name="unsubscribe_confirm_title">Lopetetaanko tilaus: %1$s?</string>
+    <string name="unsubscribe_confirm_body">Tämä poistaa podcastin jaksot, kuuntelun edistymisen ja kaikki lataukset.</string>
+
+    <!-- Player -->
+    <string name="player_close">Sulje soitin</string>
+    <string name="player_back_10">10 sekuntia taaksepäin</string>
+    <string name="player_forward_30">30 sekuntia eteenpäin</string>
+    <string name="player_episode_details">Jakson tiedot</string>
+
+    <!-- Media notification -->
+    <string name="notification_channel_name">Toisto</string>
+    <string name="notification_channel_description">Podcastien toiston hallinta</string>
+    <string name="notification_rewind">Kelaa 10 sekuntia taaksepäin</string>
+    <string name="notification_forward">Kelaa 30 sekuntia eteenpäin</string>
+
+    <!-- Battery prompt -->
+    <string name="battery_title">Pidä toisto käynnissä</string>
+    <string name="battery_body">Jotkin puhelimet pysäyttävät äänen, kun pyyhkäiset sovelluksen pois viimeisimmistä sovelluksista. Jotta jaksot jatkuvat taustalla, salli sovelluksen bunnypod toimia ilman akkurajoituksia: etsi asetus ”Salli taustatoiminta” tai valitse sovellukselle bunnypod ”Älä optimoi”.</string>
+    <string name="battery_open_settings">Avaa asetukset</string>
+    <string name="battery_not_now">Ei nyt</string>
+
+    <!-- Failure messages. %1$s is the reason, one of the error_ strings below -->
+    <string name="failed_subscribe">Tilaaminen epäonnistui: %1$s</string>
+    <string name="failed_refresh">Päivittäminen epäonnistui: %1$s</string>
+    <string name="failed_download">Lataus epäonnistui: %1$s</string>
+
+    <string name="error_no_connection">Ei internetyhteyttä</string>
+    <string name="error_timeout">Palvelin ei vastannut ajoissa</string>
+    <string name="error_not_a_feed">Tämä ei näytä podcast-syötteeltä</string>
+    <string name="error_generic">Jokin meni vikaan</string>
+    <string name="error_feed_empty">Syöte palautti tyhjän vastauksen</string>
+    <string name="error_feed_too_large">Tämä syöte on liian suuri</string>
+    <!-- %1$d is the HTTP status code, such as 404 -->
+    <string name="error_http">Palvelin palautti HTTP-tilakoodin %1$d</string>
+    <string name="error_search_unavailable">Haku ei ole juuri nyt käytettävissä</string>
+    <string name="error_episode_not_found">Jaksoa ei löytynyt</string>
+    <string name="error_episode_no_audio">Jaksossa ei ole ääntä</string>
+    <string name="error_empty_response">Tyhjä vastaus</string>
+    <string name="error_not_audio">Palvelin ei palauttanut ääntä</string>
+    <string name="error_download_too_large">Tämä jakso on liian suuri ladattavaksi</string>
+    <string name="error_download_save">Latauksen tallentaminen epäonnistui</string>
+
+    <string name="playback_error_no_connection">Ei yhteyttä: jakson toistaminen ei onnistunut</string>
+    <string name="playback_error_unavailable">Tämän jakson ääni ei ole saatavilla</string>
+    <string name="playback_error_generic">Jakson toistaminen ei onnistunut</string>
+</resources>

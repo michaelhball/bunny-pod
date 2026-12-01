@@ -8,10 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- German, Spanish, French, Italian and Portuguese: the app shows in the phone's language. On Android 13 and later, the system's app settings can set a language for bunnypod alone
+- 35 languages besides English: the app shows in the phone's language. On Android 13 and later, the system's app settings can set a language for bunnypod alone. The languages are Arabic, Bulgarian, Catalan, Chinese (Simplified and Traditional), Croatian, Czech, Danish, Dutch, Finnish, French, German, Greek, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Malay, Norwegian, Persian, Polish, Portuguese, Romanian, Russian, Serbian, Slovak, Spanish, Swedish, Thai, Turkish, Ukrainian and Vietnamese
+- Right-to-left layout for Arabic, Hebrew and Persian; the seek bar, the skip buttons and the progress bars keep running left to right
 
 ### Changed
 - Dates follow the phone's language and region: a phone set to British English shows "10 Nov 2026" where a phone set to US English shows "Nov 10, 2026"
+- Each title and description takes its text direction from its own first letter, so an English title inside an Arabic interface keeps its numbers and punctuation in place
 - Every piece of interface text sits in the string resources (`res/values/strings.xml`), so a translation is one added file per language
 
 ## [0.1.4] - 2026-11-29

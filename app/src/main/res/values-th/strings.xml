@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tabs -->
+    <string name="tab_search">ค้นหา</string>
+    <string name="tab_new">ใหม่</string>
+    <string name="tab_downloads">ดาวน์โหลด</string>
+    <string name="tab_library">คลัง</string>
+
+    <!-- Actions shared by several screens -->
+    <string name="action_play">เล่น</string>
+    <string name="action_resume">เล่นต่อ</string>
+    <string name="action_pause">หยุดชั่วคราว</string>
+    <string name="action_download">ดาวน์โหลด</string>
+    <string name="action_delete_download">ลบรายการที่ดาวน์โหลด</string>
+    <string name="action_mark_played">ทำเครื่องหมายว่าฟังแล้ว</string>
+    <string name="action_mark_unplayed">ทำเครื่องหมายว่ายังไม่ได้ฟัง</string>
+    <string name="action_unsubscribe">เลิกติดตาม</string>
+    <string name="action_add">เพิ่ม</string>
+    <string name="action_cancel">ยกเลิก</string>
+    <string name="action_back">กลับ</string>
+    <string name="action_close">ปิด</string>
+    <string name="action_more">เพิ่มเติม</string>
+
+    <!-- Episode rows -->
+    <string name="episode_played">✓ ฟังแล้ว</string>
+    <string name="episode_downloaded">ดาวน์โหลดแล้ว</string>
+    <string name="episode_downloading">กำลังดาวน์โหลด…</string>
+    <string name="episode_options">ตัวเลือกของตอน</string>
+    <!-- %1$s is the time left, such as 12:34 -->
+    <string name="episode_time_remaining">เหลือ %1$s</string>
+    <!-- Short episode length: hours and minutes, or minutes alone -->
+    <string name="duration_hours_minutes">%1$d ชม. %2$d นาที</string>
+    <string name="duration_minutes">%1$d นาที</string>
+    <!-- Episode length on the episode details sheet -->
+    <string name="duration_long_hours_minutes">%1$d ชม. %2$d นาที</string>
+    <string name="duration_long_minutes">%1$d นาที</string>
+
+    <!-- Library -->
+    <string name="library_empty_title">ยังไม่มีพอดแคสต์</string>
+    <string name="library_empty_body">ใช้แท็บ “ค้นหา” เพื่อค้นหาและติดตามพอดแคสต์</string>
+
+    <!-- Search -->
+    <string name="search_title">ค้นหาพอดแคสต์</string>
+    <string name="search_add_by_url">เพิ่มด้วย URL</string>
+    <string name="search_placeholder">ค้นหาพอดแคสต์…</string>
+    <!-- %1$s is the reason the search failed -->
+    <string name="search_error">ข้อผิดพลาด: %1$s</string>
+    <string name="search_subscribed">ติดตามแล้ว</string>
+    <string name="search_subscribe">ติดตาม</string>
+
+    <!-- Add a podcast by its feed address -->
+    <string name="add_feed_title">เพิ่มด้วย URL ของ RSS</string>
+    <string name="add_feed_body">สำหรับรายการที่ค้นหาไม่พบ เช่น ฟีดส่วนตัวหรือฟีดสำหรับสมาชิกเท่านั้น</string>
+    <string name="add_feed_invalid">ที่อยู่เว็บนี้ไม่ถูกต้อง</string>
+
+    <!-- New episodes -->
+    <string name="new_title">ตอนใหม่</string>
+    <string name="new_empty_title">ยังไม่มีตอน</string>
+    <string name="new_empty_body">ติดตามพอดแคสต์แล้วดึงลงเพื่อรีเฟรช</string>
+    <string name="age_today">วันนี้</string>
+    <string name="age_this_week">สัปดาห์นี้</string>
+    <string name="age_earlier">ก่อนหน้านี้</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">รายการที่ดาวน์โหลด</string>
+    <string name="downloads_sort_by_date">ตามวันที่</string>
+    <string name="downloads_sort_by_podcast">ตามพอดแคสต์</string>
+    <string name="downloads_empty_title">ไม่มีรายการที่ดาวน์โหลด</string>
+    <string name="downloads_empty_body">ดาวน์โหลดตอนจากเมนูของตอนเพื่อฟังแบบออฟไลน์</string>
+    <plurals name="downloads_count">
+        <item quantity="other">ดาวน์โหลดแล้ว %1$d ตอน</item>
+    </plurals>
+
+    <!-- Podcast screen -->
+    <!-- %1$s is the podcast's title -->
+    <string name="unsubscribe_confirm_title">เลิกติดตาม %1$s ใช่ไหม</string>
+    <string name="unsubscribe_confirm_body">การดำเนินการนี้จะนำตอนของพอดแคสต์ ความคืบหน้าในการฟังของคุณ และรายการที่ดาวน์โหลดทั้งหมดออก</string>
+
+    <!-- Player -->
+    <string name="player_close">ปิดเครื่องเล่น</string>
+    <string name="player_back_10">กรอกลับ 10 วินาที</string>
+    <string name="player_forward_30">กรอไปข้างหน้า 30 วินาที</string>
+    <string name="player_episode_details">รายละเอียดตอน</string>
+
+    <!-- Media notification -->
+    <string name="notification_channel_name">การเล่น</string>
+    <string name="notification_channel_description">ตัวควบคุมการเล่นพอดแคสต์</string>
+    <string name="notification_rewind">กรอกลับ 10 วินาที</string>
+    <string name="notification_forward">กรอไปข้างหน้า 30 วินาที</string>
+
+    <!-- Battery prompt -->
+    <string name="battery_title">ให้เล่นต่อเนื่องในเบื้องหลัง</string>
+    <string name="battery_body">โทรศัพท์บางรุ่นจะหยุดเสียงเมื่อคุณปัดแอปออกจากรายการแอปล่าสุด หากต้องการให้เล่นตอนต่อในเบื้องหลัง ให้อนุญาต bunnypod ทำงานโดยไม่มีข้อจำกัดด้านแบตเตอรี่ โดยมองหา “อนุญาตให้มีกิจกรรมในเบื้องหลัง” หรือตั้งค่า bunnypod เป็น “ไม่เพิ่มประสิทธิภาพ”</string>
+    <string name="battery_open_settings">เปิดการตั้งค่า</string>
+    <string name="battery_not_now">ไว้ทีหลัง</string>
+
+    <!-- Failure messages. %1$s is the reason, one of the error_ strings below -->
+    <string name="failed_subscribe">ติดตามไม่ได้: %1$s</string>
+    <string name="failed_refresh">รีเฟรชไม่ได้: %1$s</string>
+    <string name="failed_download">ดาวน์โหลดไม่สำเร็จ: %1$s</string>
+
+    <string name="error_no_connection">ไม่มีการเชื่อมต่ออินเทอร์เน็ต</string>
+    <string name="error_timeout">เซิร์ฟเวอร์ใช้เวลาตอบกลับนานเกินไป</string>
+    <string name="error_not_a_feed">ดูเหมือนว่านี่ไม่ใช่ฟีดพอดแคสต์</string>
+    <string name="error_generic">เกิดข้อผิดพลาดบางอย่าง</string>
+    <string name="error_feed_empty">ฟีดส่งการตอบกลับที่ว่างเปล่า</string>
+    <string name="error_feed_too_large">ฟีดนี้มีขนาดใหญ่เกินไป</string>
+    <!-- %1$d is the HTTP status code, such as 404 -->
+    <string name="error_http">เซิร์ฟเวอร์ตอบกลับด้วย HTTP %1$d</string>
+    <string name="error_search_unavailable">การค้นหาไม่พร้อมใช้งานในขณะนี้</string>
+    <string name="error_episode_not_found">ไม่พบตอนที่เลือก</string>
+    <string name="error_episode_no_audio">ตอนที่เลือกไม่มีไฟล์เสียง</string>
+    <string name="error_empty_response">การตอบกลับว่างเปล่า</string>
+    <string name="error_not_audio">เซิร์ฟเวอร์ไม่ได้ส่งไฟล์เสียงกลับมา</string>
+    <string name="error_download_too_large">ตอนที่เลือกมีขนาดใหญ่เกินกว่าจะดาวน์โหลดได้</string>
+    <string name="error_download_save">บันทึกไฟล์ที่ดาวน์โหลดไม่ได้</string>
+
+    <string name="playback_error_no_connection">ไม่มีการเชื่อมต่อ: เล่นตอนที่เลือกไม่ได้</string>
+    <string name="playback_error_unavailable">ไฟล์เสียงของตอนที่เลือกไม่พร้อมใช้งาน</string>
+    <string name="playback_error_generic">เล่นตอนที่เลือกไม่ได้</string>
+</resources>

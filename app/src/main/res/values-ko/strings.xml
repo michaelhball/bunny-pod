@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tabs -->
+    <string name="tab_search">검색</string>
+    <string name="tab_new">최신</string>
+    <string name="tab_downloads">다운로드</string>
+    <string name="tab_library">보관함</string>
+
+    <!-- Actions shared by several screens -->
+    <string name="action_play">재생</string>
+    <string name="action_resume">이어서 재생</string>
+    <string name="action_pause">일시중지</string>
+    <string name="action_download">다운로드</string>
+    <string name="action_delete_download">다운로드 삭제</string>
+    <string name="action_mark_played">재생함으로 표시</string>
+    <string name="action_mark_unplayed">재생 안 함으로 표시</string>
+    <string name="action_unsubscribe">구독 해지</string>
+    <string name="action_add">추가</string>
+    <string name="action_cancel">취소</string>
+    <string name="action_back">뒤로</string>
+    <string name="action_close">닫기</string>
+    <string name="action_more">더보기</string>
+
+    <!-- Episode rows -->
+    <string name="episode_played">✓ 재생함</string>
+    <string name="episode_downloaded">다운로드됨</string>
+    <string name="episode_downloading">다운로드 중…</string>
+    <string name="episode_options">에피소드 옵션</string>
+    <!-- %1$s is the time left, such as 12:34 -->
+    <string name="episode_time_remaining">%1$s 남음</string>
+    <!-- Short episode length: hours and minutes, or minutes alone -->
+    <string name="duration_hours_minutes">%1$d시간 %2$d분</string>
+    <string name="duration_minutes">%1$d분</string>
+    <!-- Episode length on the episode details sheet -->
+    <string name="duration_long_hours_minutes">%1$d시간 %2$d분</string>
+    <string name="duration_long_minutes">%1$d분</string>
+
+    <!-- Library -->
+    <string name="library_empty_title">아직 팟캐스트가 없습니다</string>
+    <string name="library_empty_body">‘검색’ 탭에서 팟캐스트를 찾아 구독하세요</string>
+
+    <!-- Search -->
+    <string name="search_title">팟캐스트 검색</string>
+    <string name="search_add_by_url">URL로 추가</string>
+    <string name="search_placeholder">팟캐스트 검색…</string>
+    <!-- %1$s is the reason the search failed -->
+    <string name="search_error">오류: %1$s</string>
+    <string name="search_subscribed">구독 중</string>
+    <string name="search_subscribe">구독</string>
+
+    <!-- Add a podcast by its feed address -->
+    <string name="add_feed_title">RSS URL로 추가</string>
+    <string name="add_feed_body">비공개 피드나 회원 전용 피드처럼 검색에 나오지 않는 팟캐스트를 추가할 수 있습니다.</string>
+    <string name="add_feed_invalid">올바른 웹 주소가 아닙니다</string>
+
+    <!-- New episodes -->
+    <string name="new_title">최신 에피소드</string>
+    <string name="new_empty_title">아직 에피소드가 없습니다</string>
+    <string name="new_empty_body">팟캐스트를 구독한 후 아래로 당겨 새로고침하세요</string>
+    <string name="age_today">오늘</string>
+    <string name="age_this_week">이번 주</string>
+    <string name="age_earlier">이전</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">다운로드</string>
+    <string name="downloads_sort_by_date">날짜순</string>
+    <string name="downloads_sort_by_podcast">팟캐스트별</string>
+    <string name="downloads_empty_title">다운로드한 항목이 없습니다</string>
+    <string name="downloads_empty_body">에피소드 메뉴에서 다운로드하면 오프라인으로 들을 수 있습니다</string>
+    <plurals name="downloads_count">
+        <item quantity="other">%1$d개 다운로드됨</item>
+    </plurals>
+
+    <!-- Podcast screen -->
+    <!-- %1$s is the podcast's title -->
+    <string name="unsubscribe_confirm_title">%1$s 구독을 해지하시겠습니까?</string>
+    <string name="unsubscribe_confirm_body">이 팟캐스트의 에피소드, 재생 위치, 다운로드한 파일이 모두 삭제됩니다.</string>
+
+    <!-- Player -->
+    <string name="player_close">플레이어 닫기</string>
+    <string name="player_back_10">10초 뒤로</string>
+    <string name="player_forward_30">30초 앞으로</string>
+    <string name="player_episode_details">에피소드 세부정보</string>
+
+    <!-- Media notification -->
+    <string name="notification_channel_name">재생</string>
+    <string name="notification_channel_description">팟캐스트 재생 컨트롤</string>
+    <string name="notification_rewind">10초 되감기</string>
+    <string name="notification_forward">30초 빨리감기</string>
+
+    <!-- Battery prompt -->
+    <string name="battery_title">백그라운드 재생 유지</string>
+    <string name="battery_body">일부 휴대전화에서는 최근 앱 목록에서 앱을 밀어서 닫으면 오디오가 중지됩니다. 백그라운드에서 에피소드를 계속 재생하려면 bunnypod 앱이 배터리 제한 없이 실행되도록 허용하세요. ‘백그라운드 활동 허용’을 찾거나 bunnypod 앱을 ‘최적화하지 않음’으로 설정하세요.</string>
+    <string name="battery_open_settings">설정 열기</string>
+    <string name="battery_not_now">나중에</string>
+
+    <!-- Failure messages. %1$s is the reason, one of the error_ strings below -->
+    <string name="failed_subscribe">구독하지 못했습니다: %1$s</string>
+    <string name="failed_refresh">새로고침하지 못했습니다: %1$s</string>
+    <string name="failed_download">다운로드하지 못했습니다: %1$s</string>
+
+    <string name="error_no_connection">인터넷에 연결되어 있지 않습니다</string>
+    <string name="error_timeout">서버가 응답하는 데 시간이 너무 오래 걸렸습니다</string>
+    <string name="error_not_a_feed">팟캐스트 피드가 아닌 것 같습니다</string>
+    <string name="error_generic">문제가 발생했습니다</string>
+    <string name="error_feed_empty">피드의 응답이 비어 있습니다</string>
+    <string name="error_feed_too_large">피드가 너무 큽니다</string>
+    <!-- %1$d is the HTTP status code, such as 404 -->
+    <string name="error_http">서버 응답: HTTP %1$d</string>
+    <string name="error_search_unavailable">지금은 검색을 사용할 수 없습니다</string>
+    <string name="error_episode_not_found">에피소드를 찾을 수 없습니다</string>
+    <string name="error_episode_no_audio">에피소드에 오디오가 없습니다</string>
+    <string name="error_empty_response">응답이 비어 있습니다</string>
+    <string name="error_not_audio">서버가 오디오를 반환하지 않았습니다</string>
+    <string name="error_download_too_large">에피소드가 너무 커서 다운로드할 수 없습니다</string>
+    <string name="error_download_save">다운로드를 저장하지 못했습니다</string>
+
+    <string name="playback_error_no_connection">연결되어 있지 않아 이 에피소드를 재생하지 못했습니다</string>
+    <string name="playback_error_unavailable">이 에피소드의 오디오를 사용할 수 없습니다</string>
+    <string name="playback_error_generic">이 에피소드를 재생하지 못했습니다</string>
+</resources>

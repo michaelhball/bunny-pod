@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tabs -->
+    <string name="tab_search">搜尋</string>
+    <string name="tab_new">最新</string>
+    <string name="tab_downloads">下載</string>
+    <string name="tab_library">資料庫</string>
+
+    <!-- Actions shared by several screens -->
+    <string name="action_play">播放</string>
+    <string name="action_resume">繼續播放</string>
+    <string name="action_pause">暫停</string>
+    <string name="action_download">下載</string>
+    <string name="action_delete_download">刪除下載項目</string>
+    <string name="action_mark_played">標示為已播放</string>
+    <string name="action_mark_unplayed">標示為未播放</string>
+    <string name="action_unsubscribe">退訂</string>
+    <string name="action_add">新增</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_back">返回</string>
+    <string name="action_close">關閉</string>
+    <string name="action_more">更多</string>
+
+    <!-- Episode rows -->
+    <string name="episode_played">✓ 已播放</string>
+    <string name="episode_downloaded">已下載</string>
+    <string name="episode_downloading">下載中…</string>
+    <string name="episode_options">單集選項</string>
+    <!-- %1$s is the time left, such as 12:34 -->
+    <string name="episode_time_remaining">剩餘 %1$s</string>
+    <!-- Short episode length: hours and minutes, or minutes alone -->
+    <string name="duration_hours_minutes">%1$d 小時 %2$d 分</string>
+    <string name="duration_minutes">%1$d 分鐘</string>
+    <!-- Episode length on the episode details sheet -->
+    <string name="duration_long_hours_minutes">%1$d 小時 %2$d 分鐘</string>
+    <string name="duration_long_minutes">%1$d 分鐘</string>
+
+    <!-- Library -->
+    <string name="library_empty_title">尚無 Podcast</string>
+    <string name="library_empty_body">在「搜尋」分頁尋找並訂閱 Podcast</string>
+
+    <!-- Search -->
+    <string name="search_title">搜尋 Podcast</string>
+    <string name="search_add_by_url">透過網址新增</string>
+    <string name="search_placeholder">搜尋 Podcast…</string>
+    <!-- %1$s is the reason the search failed -->
+    <string name="search_error">錯誤：%1$s</string>
+    <string name="search_subscribed">已訂閱</string>
+    <string name="search_subscribe">訂閱</string>
+
+    <!-- Add a podcast by its feed address -->
+    <string name="add_feed_title">透過 RSS 網址新增</string>
+    <string name="add_feed_body">適用於搜尋不到的 Podcast，例如私人或會員專屬的 Feed。</string>
+    <string name="add_feed_invalid">這不是有效的網址</string>
+
+    <!-- New episodes -->
+    <string name="new_title">最新單集</string>
+    <string name="new_empty_title">尚無單集</string>
+    <string name="new_empty_body">訂閱 Podcast 後，下拉即可重新整理</string>
+    <string name="age_today">今天</string>
+    <string name="age_this_week">本週</string>
+    <string name="age_earlier">更早</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">下載項目</string>
+    <string name="downloads_sort_by_date">依日期</string>
+    <string name="downloads_sort_by_podcast">依 Podcast</string>
+    <string name="downloads_empty_title">沒有下載項目</string>
+    <string name="downloads_empty_body">從單集選單下載單集，即可離線收聽</string>
+    <plurals name="downloads_count">
+        <item quantity="other">已下載 %1$d 集</item>
+    </plurals>
+
+    <!-- Podcast screen -->
+    <!-- %1$s is the podcast's title -->
+    <string name="unsubscribe_confirm_title">要退訂「%1$s」嗎？</string>
+    <string name="unsubscribe_confirm_body">這會移除該 Podcast 的單集、你的收聽進度和所有下載項目。</string>
+
+    <!-- Player -->
+    <string name="player_close">關閉播放器</string>
+    <string name="player_back_10">倒轉 10 秒</string>
+    <string name="player_forward_30">快轉 30 秒</string>
+    <string name="player_episode_details">單集詳細資料</string>
+
+    <!-- Media notification -->
+    <string name="notification_channel_name">播放</string>
+    <string name="notification_channel_description">Podcast 播放控制項</string>
+    <string name="notification_rewind">倒轉 10 秒</string>
+    <string name="notification_forward">快轉 30 秒</string>
+
+    <!-- Battery prompt -->
+    <string name="battery_title">保持背景播放</string>
+    <string name="battery_body">部分手機會在你從最近使用的應用程式清單滑掉應用程式後停止播放音訊。如要讓單集在背景繼續播放，請允許 bunnypod 不受電池限制執行：找到「允許背景活動」，或將 bunnypod 設為「不要最佳化」。</string>
+    <string name="battery_open_settings">開啟設定</string>
+    <string name="battery_not_now">暫時不要</string>
+
+    <!-- Failure messages. %1$s is the reason, one of the error_ strings below -->
+    <string name="failed_subscribe">訂閱失敗：%1$s</string>
+    <string name="failed_refresh">重新整理失敗：%1$s</string>
+    <string name="failed_download">下載失敗：%1$s</string>
+
+    <string name="error_no_connection">沒有網路連線</string>
+    <string name="error_timeout">伺服器回應逾時</string>
+    <string name="error_not_a_feed">這似乎不是 Podcast 的 Feed</string>
+    <string name="error_generic">發生問題</string>
+    <string name="error_feed_empty">Feed 傳回空白回應</string>
+    <string name="error_feed_too_large">這個 Feed 太大</string>
+    <!-- %1$d is the HTTP status code, such as 404 -->
+    <string name="error_http">伺服器傳回 HTTP %1$d</string>
+    <string name="error_search_unavailable">目前無法使用搜尋功能</string>
+    <string name="error_episode_not_found">找不到單集</string>
+    <string name="error_episode_no_audio">單集沒有音訊</string>
+    <string name="error_empty_response">空白回應</string>
+    <string name="error_not_audio">伺服器未傳回音訊</string>
+    <string name="error_download_too_large">這個單集太大，無法下載</string>
+    <string name="error_download_save">無法儲存下載項目</string>
+
+    <string name="playback_error_no_connection">沒有網路連線，無法播放這個單集</string>
+    <string name="playback_error_unavailable">這個單集的音訊無法使用</string>
+    <string name="playback_error_generic">無法播放這個單集</string>
+</resources>

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tabs -->
+    <string name="tab_search">Ara</string>
+    <string name="tab_new">Yeni</string>
+    <string name="tab_downloads">İndirmeler</string>
+    <string name="tab_library">Kitaplık</string>
+
+    <!-- Actions shared by several screens -->
+    <string name="action_play">Oynat</string>
+    <string name="action_resume">Devam et</string>
+    <string name="action_pause">Duraklat</string>
+    <string name="action_download">İndir</string>
+    <string name="action_delete_download">İndirmeyi sil</string>
+    <string name="action_mark_played">Oynatıldı olarak işaretle</string>
+    <string name="action_mark_unplayed">Oynatılmadı olarak işaretle</string>
+    <string name="action_unsubscribe">Abonelikten çık</string>
+    <string name="action_add">Ekle</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_back">Geri</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_more">Daha fazla</string>
+
+    <!-- Episode rows -->
+    <string name="episode_played">✓ Oynatıldı</string>
+    <string name="episode_downloaded">İndirildi</string>
+    <string name="episode_downloading">İndiriliyor…</string>
+    <string name="episode_options">Bölüm seçenekleri</string>
+    <!-- %1$s is the time left, such as 12:34 -->
+    <string name="episode_time_remaining">%1$s kaldı</string>
+    <!-- Short episode length: hours and minutes, or minutes alone -->
+    <string name="duration_hours_minutes">%1$d sa %2$d dk</string>
+    <string name="duration_minutes">%1$d dk</string>
+    <!-- Episode length on the episode details sheet -->
+    <string name="duration_long_hours_minutes">%1$d sa %2$d dk</string>
+    <string name="duration_long_minutes">%1$d dk</string>
+
+    <!-- Library -->
+    <string name="library_empty_title">Henüz podcast yok</string>
+    <string name="library_empty_body">Podcast bulup abone olmak için “Ara” sekmesini kullanın</string>
+
+    <!-- Search -->
+    <string name="search_title">Podcast ara</string>
+    <string name="search_add_by_url">URL ile ekle</string>
+    <string name="search_placeholder">Podcast ara…</string>
+    <!-- %1$s is the reason the search failed -->
+    <string name="search_error">Hata: %1$s</string>
+    <string name="search_subscribed">Abone olundu</string>
+    <string name="search_subscribe">Abone ol</string>
+
+    <!-- Add a podcast by its feed address -->
+    <string name="add_feed_title">RSS URL\'si ile ekle</string>
+    <string name="add_feed_body">Özel veya yalnızca üyelere açık akışlar gibi aramada bulunmayan programlar için.</string>
+    <string name="add_feed_invalid">Bu geçerli bir web adresi değil</string>
+
+    <!-- New episodes -->
+    <string name="new_title">Yeni bölümler</string>
+    <string name="new_empty_title">Henüz bölüm yok</string>
+    <string name="new_empty_body">Podcast\'lere abone olun ve yenilemek için aşağı çekin</string>
+    <string name="age_today">Bugün</string>
+    <string name="age_this_week">Bu hafta</string>
+    <string name="age_earlier">Daha önce</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">İndirilenler</string>
+    <string name="downloads_sort_by_date">Tarihe göre</string>
+    <string name="downloads_sort_by_podcast">Podcast\'e göre</string>
+    <string name="downloads_empty_title">İndirilen bölüm yok</string>
+    <string name="downloads_empty_body">Çevrimdışı dinlemek için bölümleri bölüm menüsünden indirin</string>
+    <plurals name="downloads_count">
+        <item quantity="one">%1$d bölüm indirildi</item>
+        <item quantity="other">%1$d bölüm indirildi</item>
+    </plurals>
+
+    <!-- Podcast screen -->
+    <!-- %1$s is the podcast's title -->
+    <string name="unsubscribe_confirm_title">%1$s aboneliğinden çıkılsın mı?</string>
+    <string name="unsubscribe_confirm_body">Bu işlem podcast\'in bölümlerini, dinleme ilerlemenizi ve tüm indirilenleri kaldırır.</string>
+
+    <!-- Player -->
+    <string name="player_close">Oynatıcıyı kapat</string>
+    <string name="player_back_10">10 sn geri</string>
+    <string name="player_forward_30">30 sn ileri</string>
+    <string name="player_episode_details">Bölüm ayrıntıları</string>
+
+    <!-- Media notification -->
+    <string name="notification_channel_name">Oynatma</string>
+    <string name="notification_channel_description">Podcast oynatma kontrolleri</string>
+    <string name="notification_rewind">10 saniye geri sar</string>
+    <string name="notification_forward">30 saniye ileri sar</string>
+
+    <!-- Battery prompt -->
+    <string name="battery_title">Oynatmayı arka planda sürdürün</string>
+    <string name="battery_body">Bazı telefonlar, uygulamayı son uygulamalar listesinden kaydırıp kapattığınızda sesi durdurur. Bölümlerin arka planda çalmaya devam etmesi için bunnypod uygulamasının pil kısıtlamaları olmadan çalışmasına izin verin: “Arka plan etkinliğine izin ver” seçeneğini arayın veya bunnypod için “Optimize etme” ayarını seçin.</string>
+    <string name="battery_open_settings">Ayarları aç</string>
+    <string name="battery_not_now">Şimdi değil</string>
+
+    <!-- Failure messages. %1$s is the reason, one of the error_ strings below -->
+    <string name="failed_subscribe">Abone olunamadı: %1$s</string>
+    <string name="failed_refresh">Yenilenemedi: %1$s</string>
+    <string name="failed_download">İndirilemedi: %1$s</string>
+
+    <string name="error_no_connection">İnternet bağlantısı yok</string>
+    <string name="error_timeout">Sunucunun yanıt vermesi çok uzun sürdü</string>
+    <string name="error_not_a_feed">Bu bir podcast akışına benzemiyor</string>
+    <string name="error_generic">Bir sorun oluştu</string>
+    <string name="error_feed_empty">Akış boş yanıt döndürdü</string>
+    <string name="error_feed_too_large">Bu akış çok büyük</string>
+    <!-- %1$d is the HTTP status code, such as 404 -->
+    <string name="error_http">Sunucu HTTP %1$d yanıtı döndürdü</string>
+    <string name="error_search_unavailable">Arama şu anda kullanılamıyor</string>
+    <string name="error_episode_not_found">Bölüm bulunamadı</string>
+    <string name="error_episode_no_audio">Bölümde ses yok</string>
+    <string name="error_empty_response">Boş yanıt</string>
+    <string name="error_not_audio">Sunucu ses dosyası döndürmedi</string>
+    <string name="error_download_too_large">Bu bölüm indirilemeyecek kadar büyük</string>
+    <string name="error_download_save">İndirilen dosya kaydedilemedi</string>
+
+    <string name="playback_error_no_connection">Bağlantı yok: bu bölüm oynatılamadı</string>
+    <string name="playback_error_unavailable">Bu bölümün sesi kullanılamıyor</string>
+    <string name="playback_error_generic">Bu bölüm oynatılamadı</string>
+</resources>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tabs -->
+    <string name="tab_search">Cari</string>
+    <string name="tab_new">Baru</string>
+    <string name="tab_downloads">Download</string>
+    <string name="tab_library">Koleksi</string>
+
+    <!-- Actions shared by several screens -->
+    <string name="action_play">Putar</string>
+    <string name="action_resume">Lanjutkan</string>
+    <string name="action_pause">Jeda</string>
+    <string name="action_download">Download</string>
+    <string name="action_delete_download">Hapus download</string>
+    <string name="action_mark_played">Tandai sudah diputar</string>
+    <string name="action_mark_unplayed">Tandai belum diputar</string>
+    <string name="action_unsubscribe">Berhenti berlangganan</string>
+    <string name="action_add">Tambahkan</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_back">Kembali</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_more">Lainnya</string>
+
+    <!-- Episode rows -->
+    <string name="episode_played">✓ Sudah diputar</string>
+    <string name="episode_downloaded">Didownload</string>
+    <string name="episode_downloading">Mendownload…</string>
+    <string name="episode_options">Opsi episode</string>
+    <!-- %1$s is the time left, such as 12:34 -->
+    <string name="episode_time_remaining">Sisa %1$s</string>
+    <!-- Short episode length: hours and minutes, or minutes alone -->
+    <string name="duration_hours_minutes">%1$d j %2$d mnt</string>
+    <string name="duration_minutes">%1$d mnt</string>
+    <!-- Episode length on the episode details sheet -->
+    <string name="duration_long_hours_minutes">%1$d j %2$d mnt</string>
+    <string name="duration_long_minutes">%1$d mnt</string>
+
+    <!-- Library -->
+    <string name="library_empty_title">Belum ada podcast</string>
+    <string name="library_empty_body">Buka tab “Cari” untuk menemukan podcast dan berlangganan</string>
+
+    <!-- Search -->
+    <string name="search_title">Cari podcast</string>
+    <string name="search_add_by_url">Tambahkan dengan URL</string>
+    <string name="search_placeholder">Cari podcast…</string>
+    <!-- %1$s is the reason the search failed -->
+    <string name="search_error">Error: %1$s</string>
+    <string name="search_subscribed">Dilanggan</string>
+    <string name="search_subscribe">Berlangganan</string>
+
+    <!-- Add a podcast by its feed address -->
+    <string name="add_feed_title">Tambahkan dengan URL RSS</string>
+    <string name="add_feed_body">Untuk podcast yang tidak muncul di pencarian, misalnya feed pribadi atau khusus anggota.</string>
+    <string name="add_feed_invalid">Itu bukan alamat web yang valid</string>
+
+    <!-- New episodes -->
+    <string name="new_title">Episode baru</string>
+    <string name="new_empty_title">Belum ada episode</string>
+    <string name="new_empty_body">Berlangganan podcast, lalu tarik ke bawah untuk memuat ulang</string>
+    <string name="age_today">Hari ini</string>
+    <string name="age_this_week">Minggu ini</string>
+    <string name="age_earlier">Sebelumnya</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">Download</string>
+    <string name="downloads_sort_by_date">Menurut tanggal</string>
+    <string name="downloads_sort_by_podcast">Menurut podcast</string>
+    <string name="downloads_empty_title">Tidak ada download</string>
+    <string name="downloads_empty_body">Download episode dari menu episode untuk didengarkan secara offline</string>
+    <plurals name="downloads_count">
+        <item quantity="other">%1$d didownload</item>
+    </plurals>
+
+    <!-- Podcast screen -->
+    <!-- %1$s is the podcast's title -->
+    <string name="unsubscribe_confirm_title">Berhenti berlangganan %1$s?</string>
+    <string name="unsubscribe_confirm_body">Tindakan ini menghapus episodenya, progres mendengarkanmu, dan semua download.</string>
+
+    <!-- Player -->
+    <string name="player_close">Tutup pemutar</string>
+    <string name="player_back_10">Mundur 10 detik</string>
+    <string name="player_forward_30">Maju 30 detik</string>
+    <string name="player_episode_details">Detail episode</string>
+
+    <!-- Media notification -->
+    <string name="notification_channel_name">Pemutaran</string>
+    <string name="notification_channel_description">Kontrol pemutaran podcast</string>
+    <string name="notification_rewind">Mundur 10 detik</string>
+    <string name="notification_forward">Maju 30 detik</string>
+
+    <!-- Battery prompt -->
+    <string name="battery_title">Agar pemutaran tidak terhenti</string>
+    <string name="battery_body">Beberapa ponsel menghentikan audio saat kamu menggeser aplikasi dari daftar aplikasi terbaru. Agar episode tetap diputar di latar belakang, izinkan bunnypod berjalan tanpa pembatasan baterai: cari “Izinkan aktivitas latar belakang” atau setel bunnypod ke “Jangan optimalkan”.</string>
+    <string name="battery_open_settings">Buka setelan</string>
+    <string name="battery_not_now">Lain kali</string>
+
+    <!-- Failure messages. %1$s is the reason, one of the error_ strings below -->
+    <string name="failed_subscribe">Gagal berlangganan: %1$s</string>
+    <string name="failed_refresh">Gagal memuat ulang: %1$s</string>
+    <string name="failed_download">Gagal mendownload: %1$s</string>
+
+    <string name="error_no_connection">Tidak ada koneksi internet</string>
+    <string name="error_timeout">Server terlalu lama merespons</string>
+    <string name="error_not_a_feed">Sepertinya itu bukan feed podcast</string>
+    <string name="error_generic">Terjadi kesalahan</string>
+    <string name="error_feed_empty">Respons dari feed kosong</string>
+    <string name="error_feed_too_large">Feed ini terlalu besar</string>
+    <!-- %1$d is the HTTP status code, such as 404 -->
+    <string name="error_http">Server membalas dengan HTTP %1$d</string>
+    <string name="error_search_unavailable">Pencarian sedang tidak tersedia</string>
+    <string name="error_episode_not_found">Episode tidak ditemukan</string>
+    <string name="error_episode_no_audio">Episode tidak memiliki audio</string>
+    <string name="error_empty_response">Respons kosong</string>
+    <string name="error_not_audio">Server tidak mengirimkan audio</string>
+    <string name="error_download_too_large">Episode ini terlalu besar untuk didownload</string>
+    <string name="error_download_save">Download tidak dapat disimpan</string>
+
+    <string name="playback_error_no_connection">Tidak ada koneksi, episode ini tidak dapat diputar</string>
+    <string name="playback_error_unavailable">Audio episode ini tidak tersedia</string>
+    <string name="playback_error_generic">Episode ini tidak dapat diputar</string>
+</resources>

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tabs -->
+    <string name="tab_search">Tìm kiếm</string>
+    <string name="tab_new">Mới</string>
+    <string name="tab_downloads">Tải xuống</string>
+    <string name="tab_library">Thư viện</string>
+
+    <!-- Actions shared by several screens -->
+    <string name="action_play">Phát</string>
+    <string name="action_resume">Tiếp tục</string>
+    <string name="action_pause">Tạm dừng</string>
+    <string name="action_download">Tải xuống</string>
+    <string name="action_delete_download">Xoá bản tải xuống</string>
+    <string name="action_mark_played">Đánh dấu là đã nghe</string>
+    <string name="action_mark_unplayed">Đánh dấu là chưa nghe</string>
+    <string name="action_unsubscribe">Bỏ theo dõi</string>
+    <string name="action_add">Thêm</string>
+    <string name="action_cancel">Huỷ</string>
+    <string name="action_back">Quay lại</string>
+    <string name="action_close">Đóng</string>
+    <string name="action_more">Tuỳ chọn khác</string>
+
+    <!-- Episode rows -->
+    <string name="episode_played">✓ Đã nghe</string>
+    <string name="episode_downloaded">Đã tải xuống</string>
+    <string name="episode_downloading">Đang tải xuống…</string>
+    <string name="episode_options">Tuỳ chọn cho tập</string>
+    <!-- %1$s is the time left, such as 12:34 -->
+    <string name="episode_time_remaining">Còn %1$s</string>
+    <!-- Short episode length: hours and minutes, or minutes alone -->
+    <string name="duration_hours_minutes">%1$d giờ %2$d phút</string>
+    <string name="duration_minutes">%1$d phút</string>
+    <!-- Episode length on the episode details sheet -->
+    <string name="duration_long_hours_minutes">%1$d giờ %2$d phút</string>
+    <string name="duration_long_minutes">%1$d phút</string>
+
+    <!-- Library -->
+    <string name="library_empty_title">Chưa có podcast nào</string>
+    <string name="library_empty_body">Dùng thẻ “Tìm kiếm” để tìm và theo dõi podcast</string>
+
+    <!-- Search -->
+    <string name="search_title">Tìm podcast</string>
+    <string name="search_add_by_url">Thêm bằng URL</string>
+    <string name="search_placeholder">Tìm podcast…</string>
+    <!-- %1$s is the reason the search failed -->
+    <string name="search_error">Lỗi: %1$s</string>
+    <string name="search_subscribed">Đang theo dõi</string>
+    <string name="search_subscribe">Theo dõi</string>
+
+    <!-- Add a podcast by its feed address -->
+    <string name="add_feed_title">Thêm bằng URL RSS</string>
+    <string name="add_feed_body">Dành cho các chương trình không có trong kết quả tìm kiếm, chẳng hạn như nguồn cấp riêng tư hoặc chỉ dành cho thành viên.</string>
+    <string name="add_feed_invalid">Đây không phải là địa chỉ web hợp lệ</string>
+
+    <!-- New episodes -->
+    <string name="new_title">Tập mới</string>
+    <string name="new_empty_title">Chưa có tập nào</string>
+    <string name="new_empty_body">Theo dõi podcast rồi kéo xuống để làm mới</string>
+    <string name="age_today">Hôm nay</string>
+    <string name="age_this_week">Tuần này</string>
+    <string name="age_earlier">Trước đó</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">Nội dung tải xuống</string>
+    <string name="downloads_sort_by_date">Theo ngày</string>
+    <string name="downloads_sort_by_podcast">Theo podcast</string>
+    <string name="downloads_empty_title">Chưa có nội dung tải xuống</string>
+    <string name="downloads_empty_body">Tải các tập xuống từ trình đơn của tập để nghe khi không có mạng</string>
+    <plurals name="downloads_count">
+        <item quantity="other">Đã tải xuống %1$d tập</item>
+    </plurals>
+
+    <!-- Podcast screen -->
+    <!-- %1$s is the podcast's title -->
+    <string name="unsubscribe_confirm_title">Bỏ theo dõi %1$s?</string>
+    <string name="unsubscribe_confirm_body">Thao tác này sẽ xoá các tập, tiến trình nghe của bạn và mọi nội dung tải xuống của podcast này.</string>
+
+    <!-- Player -->
+    <string name="player_close">Đóng trình phát</string>
+    <string name="player_back_10">Tua lại 10 giây</string>
+    <string name="player_forward_30">Tua đi 30 giây</string>
+    <string name="player_episode_details">Chi tiết tập</string>
+
+    <!-- Media notification -->
+    <string name="notification_channel_name">Phát</string>
+    <string name="notification_channel_description">Các nút điều khiển phát podcast</string>
+    <string name="notification_rewind">Tua lại 10 giây</string>
+    <string name="notification_forward">Tua đi 30 giây</string>
+
+    <!-- Battery prompt -->
+    <string name="battery_title">Duy trì phát trong nền</string>
+    <string name="battery_body">Một số điện thoại dừng âm thanh khi bạn vuốt ứng dụng khỏi danh sách ứng dụng gần đây. Để các tập tiếp tục phát trong nền, hãy cho phép bunnypod chạy mà không bị hạn chế về pin: tìm mục “Cho phép hoạt động trong nền” hoặc đặt bunnypod thành “Không tối ưu hoá”.</string>
+    <string name="battery_open_settings">Mở phần cài đặt</string>
+    <string name="battery_not_now">Để sau</string>
+
+    <!-- Failure messages. %1$s is the reason, one of the error_ strings below -->
+    <string name="failed_subscribe">Không theo dõi được: %1$s</string>
+    <string name="failed_refresh">Không làm mới được: %1$s</string>
+    <string name="failed_download">Không tải xuống được: %1$s</string>
+
+    <string name="error_no_connection">Không có kết nối Internet</string>
+    <string name="error_timeout">Máy chủ phản hồi quá lâu</string>
+    <string name="error_not_a_feed">Đây có vẻ không phải là nguồn cấp podcast</string>
+    <string name="error_generic">Đã xảy ra lỗi</string>
+    <string name="error_feed_empty">Nguồn cấp trả về phản hồi trống</string>
+    <string name="error_feed_too_large">Nguồn cấp này quá lớn</string>
+    <!-- %1$d is the HTTP status code, such as 404 -->
+    <string name="error_http">Máy chủ trả về HTTP %1$d</string>
+    <string name="error_search_unavailable">Hiện không tìm kiếm được</string>
+    <string name="error_episode_not_found">Không tìm thấy tập</string>
+    <string name="error_episode_no_audio">Tập này không có âm thanh</string>
+    <string name="error_empty_response">Phản hồi trống</string>
+    <string name="error_not_audio">Máy chủ không trả về âm thanh</string>
+    <string name="error_download_too_large">Tập này quá lớn nên không tải xuống được</string>
+    <string name="error_download_save">Không lưu được nội dung tải xuống</string>
+
+    <string name="playback_error_no_connection">Không có kết nối: không phát được tập này</string>
+    <string name="playback_error_unavailable">Âm thanh của tập này hiện không có sẵn</string>
+    <string name="playback_error_generic">Không phát được tập này</string>
+</resources>

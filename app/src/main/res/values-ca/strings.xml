@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tabs -->
+    <string name="tab_search">Cerca</string>
+    <string name="tab_new">Novetats</string>
+    <string name="tab_downloads">Baixades</string>
+    <string name="tab_library">Biblioteca</string>
+
+    <!-- Actions shared by several screens -->
+    <string name="action_play">Reprodueix</string>
+    <string name="action_resume">Reprèn</string>
+    <string name="action_pause">Posa en pausa</string>
+    <string name="action_download">Baixa</string>
+    <string name="action_delete_download">Suprimeix la baixada</string>
+    <string name="action_mark_played">Marca com a escoltat</string>
+    <string name="action_mark_unplayed">Marca com a no escoltat</string>
+    <string name="action_unsubscribe">Anul·la la subscripció</string>
+    <string name="action_add">Afegeix</string>
+    <string name="action_cancel">Cancel·la</string>
+    <string name="action_back">Enrere</string>
+    <string name="action_close">Tanca</string>
+    <string name="action_more">Més</string>
+
+    <!-- Episode rows -->
+    <string name="episode_played">✓ Escoltat</string>
+    <string name="episode_downloaded">Baixat</string>
+    <string name="episode_downloading">S\'està baixant…</string>
+    <string name="episode_options">Opcions de l\'episodi</string>
+    <!-- %1$s is the time left, such as 12:34 -->
+    <string name="episode_time_remaining">Queden %1$s</string>
+    <!-- Short episode length: hours and minutes, or minutes alone -->
+    <string name="duration_hours_minutes">%1$d h %2$d min</string>
+    <string name="duration_minutes">%1$d min</string>
+    <!-- Episode length on the episode details sheet -->
+    <string name="duration_long_hours_minutes">%1$d h %2$d min</string>
+    <string name="duration_long_minutes">%1$d min</string>
+
+    <!-- Library -->
+    <string name="library_empty_title">Encara no hi ha cap podcast</string>
+    <string name="library_empty_body">Fes servir la pestanya «Cerca» per trobar podcasts i subscriure-t\'hi</string>
+
+    <!-- Search -->
+    <string name="search_title">Cerca podcasts</string>
+    <string name="search_add_by_url">Afegeix per URL</string>
+    <string name="search_placeholder">Cerca podcasts…</string>
+    <!-- %1$s is the reason the search failed -->
+    <string name="search_error">Error: %1$s</string>
+    <string name="search_subscribed">Subscrit</string>
+    <string name="search_subscribe">Subscriu-m\'hi</string>
+
+    <!-- Add a podcast by its feed address -->
+    <string name="add_feed_title">Afegeix per URL d\'RSS</string>
+    <string name="add_feed_body">Per a podcasts que no surten a la cerca, com ara canals privats o només per a membres.</string>
+    <string name="add_feed_invalid">Això no és una adreça web vàlida</string>
+
+    <!-- New episodes -->
+    <string name="new_title">Episodis nous</string>
+    <string name="new_empty_title">Encara no hi ha cap episodi</string>
+    <string name="new_empty_body">Subscriu-te a podcasts i llisca cap avall per actualitzar</string>
+    <string name="age_today">Avui</string>
+    <string name="age_this_week">Aquesta setmana</string>
+    <string name="age_earlier">Abans</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">Baixades</string>
+    <string name="downloads_sort_by_date">Per data</string>
+    <string name="downloads_sort_by_podcast">Per podcast</string>
+    <string name="downloads_empty_title">No hi ha cap baixada</string>
+    <string name="downloads_empty_body">Baixa episodis des del menú de l\'episodi per escoltar-los sense connexió</string>
+    <plurals name="downloads_count">
+        <item quantity="one">%1$d baixat</item>
+        <item quantity="many">%1$d baixats</item>
+        <item quantity="other">%1$d baixats</item>
+    </plurals>
+
+    <!-- Podcast screen -->
+    <!-- %1$s is the podcast's title -->
+    <string name="unsubscribe_confirm_title">Vols anul·lar la subscripció a %1$s?</string>
+    <string name="unsubscribe_confirm_body">S\'eliminaran els episodis, el teu progrés d\'escolta i totes les baixades.</string>
+
+    <!-- Player -->
+    <string name="player_close">Tanca el reproductor</string>
+    <string name="player_back_10">Retrocedeix 10 segons</string>
+    <string name="player_forward_30">Avança 30 segons</string>
+    <string name="player_episode_details">Detalls de l\'episodi</string>
+
+    <!-- Media notification -->
+    <string name="notification_channel_name">Reproducció</string>
+    <string name="notification_channel_description">Controls de reproducció de podcasts</string>
+    <string name="notification_rewind">Rebobina 10 segons</string>
+    <string name="notification_forward">Avança 30 segons</string>
+
+    <!-- Battery prompt -->
+    <string name="battery_title">Mantén la reproducció activa</string>
+    <string name="battery_body">Alguns telèfons aturen l\'àudio quan llisques l\'aplicació fora de les aplicacions recents. Perquè els episodis continuïn sonant en segon pla, permet que bunnypod funcioni sense restriccions de bateria: cerca «Permet l\'activitat en segon pla» o configura bunnypod com a «No optimitzis».</string>
+    <string name="battery_open_settings">Obre la configuració</string>
+    <string name="battery_not_now">Ara no</string>
+
+    <!-- Failure messages. %1$s is the reason, one of the error_ strings below -->
+    <string name="failed_subscribe">No s\'ha pogut fer la subscripció: %1$s</string>
+    <string name="failed_refresh">No s\'ha pogut actualitzar: %1$s</string>
+    <string name="failed_download">La baixada ha fallat: %1$s</string>
+
+    <string name="error_no_connection">No hi ha connexió a Internet</string>
+    <string name="error_timeout">El servidor ha trigat massa a respondre</string>
+    <string name="error_not_a_feed">Això no sembla un canal de podcast</string>
+    <string name="error_generic">S\'ha produït un error</string>
+    <string name="error_feed_empty">El canal ha tornat una resposta buida</string>
+    <string name="error_feed_too_large">Aquest canal és massa gran</string>
+    <!-- %1$d is the HTTP status code, such as 404 -->
+    <string name="error_http">El servidor ha tornat HTTP %1$d</string>
+    <string name="error_search_unavailable">La cerca no està disponible ara mateix</string>
+    <string name="error_episode_not_found">No s\'ha trobat l\'episodi</string>
+    <string name="error_episode_no_audio">L\'episodi no té àudio</string>
+    <string name="error_empty_response">Resposta buida</string>
+    <string name="error_not_audio">El servidor no ha tornat àudio</string>
+    <string name="error_download_too_large">Aquest episodi és massa gran per baixar-lo</string>
+    <string name="error_download_save">No s\'ha pogut desar la baixada</string>
+
+    <string name="playback_error_no_connection">Sense connexió: no s\'ha pogut reproduir l\'episodi</string>
+    <string name="playback_error_unavailable">L\'àudio d\'aquest episodi no està disponible</string>
+    <string name="playback_error_generic">No s\'ha pogut reproduir l\'episodi</string>
+</resources>

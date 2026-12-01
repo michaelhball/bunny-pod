@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tabs -->
+    <string name="tab_search">Αναζήτηση</string>
+    <string name="tab_new">Νέα</string>
+    <string name="tab_downloads">Λήψεις</string>
+    <string name="tab_library">Βιβλιοθήκη</string>
+
+    <!-- Actions shared by several screens -->
+    <string name="action_play">Αναπαραγωγή</string>
+    <string name="action_resume">Συνέχιση</string>
+    <string name="action_pause">Παύση</string>
+    <string name="action_download">Λήψη</string>
+    <string name="action_delete_download">Διαγραφή λήψης</string>
+    <string name="action_mark_played">Σήμανση ως ακουσμένου</string>
+    <string name="action_mark_unplayed">Σήμανση ως μη ακουσμένου</string>
+    <string name="action_unsubscribe">Κατάργηση εγγραφής</string>
+    <string name="action_add">Προσθήκη</string>
+    <string name="action_cancel">Ακύρωση</string>
+    <string name="action_back">Πίσω</string>
+    <string name="action_close">Κλείσιμο</string>
+    <string name="action_more">Περισσότερα</string>
+
+    <!-- Episode rows -->
+    <string name="episode_played">✓ Ακούστηκε</string>
+    <string name="episode_downloaded">Έγινε λήψη</string>
+    <string name="episode_downloading">Γίνεται λήψη…</string>
+    <string name="episode_options">Επιλογές επεισοδίου</string>
+    <!-- %1$s is the time left, such as 12:34 -->
+    <string name="episode_time_remaining">Απομένουν %1$s</string>
+    <!-- Short episode length: hours and minutes, or minutes alone -->
+    <string name="duration_hours_minutes">%1$d ώ. %2$d λ.</string>
+    <string name="duration_minutes">%1$d λ.</string>
+    <!-- Episode length on the episode details sheet -->
+    <string name="duration_long_hours_minutes">%1$d ώ. %2$d λεπ.</string>
+    <string name="duration_long_minutes">%1$d λεπ.</string>
+
+    <!-- Library -->
+    <string name="library_empty_title">Δεν υπάρχουν podcast ακόμη</string>
+    <string name="library_empty_body">Στην καρτέλα «Αναζήτηση» μπορείτε να βρείτε podcast και να εγγραφείτε σε αυτά</string>
+
+    <!-- Search -->
+    <string name="search_title">Αναζήτηση podcast</string>
+    <string name="search_add_by_url">Προσθήκη με URL</string>
+    <string name="search_placeholder">Αναζήτηση podcast…</string>
+    <!-- %1$s is the reason the search failed -->
+    <string name="search_error">Σφάλμα: %1$s</string>
+    <string name="search_subscribed">Έχετε εγγραφεί</string>
+    <string name="search_subscribe">Εγγραφή</string>
+
+    <!-- Add a podcast by its feed address -->
+    <string name="add_feed_title">Προσθήκη με URL RSS</string>
+    <string name="add_feed_body">Για εκπομπές που δεν εμφανίζονται στην αναζήτηση, όπως ιδιωτικές ροές ή ροές μόνο για μέλη.</string>
+    <string name="add_feed_invalid">Αυτή δεν είναι έγκυρη διεύθυνση ιστού</string>
+
+    <!-- New episodes -->
+    <string name="new_title">Νέα επεισόδια</string>
+    <string name="new_empty_title">Δεν υπάρχουν επεισόδια ακόμη</string>
+    <string name="new_empty_body">Εγγραφείτε σε podcast και σύρετε προς τα κάτω για ανανέωση</string>
+    <string name="age_today">Σήμερα</string>
+    <string name="age_this_week">Αυτή την εβδομάδα</string>
+    <string name="age_earlier">Παλαιότερα</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">Λήψεις</string>
+    <string name="downloads_sort_by_date">Κατά ημερομηνία</string>
+    <string name="downloads_sort_by_podcast">Κατά podcast</string>
+    <string name="downloads_empty_title">Δεν υπάρχουν λήψεις</string>
+    <string name="downloads_empty_body">Κάντε λήψη επεισοδίων από το μενού του επεισοδίου για ακρόαση εκτός σύνδεσης</string>
+    <plurals name="downloads_count">
+        <item quantity="one">%1$d λήψη</item>
+        <item quantity="other">%1$d λήψεις</item>
+    </plurals>
+
+    <!-- Podcast screen -->
+    <!-- %1$s is the podcast's title -->
+    <string name="unsubscribe_confirm_title">Κατάργηση εγγραφής από το podcast %1$s;</string>
+    <string name="unsubscribe_confirm_body">Θα αφαιρεθούν τα επεισόδιά του, η πρόοδος ακρόασης και όλες οι λήψεις.</string>
+
+    <!-- Player -->
+    <string name="player_close">Κλείσιμο προγράμματος αναπαραγωγής</string>
+    <string name="player_back_10">10 δευτ. πίσω</string>
+    <string name="player_forward_30">30 δευτ. μπροστά</string>
+    <string name="player_episode_details">Λεπτομέρειες επεισοδίου</string>
+
+    <!-- Media notification -->
+    <string name="notification_channel_name">Αναπαραγωγή</string>
+    <string name="notification_channel_description">Στοιχεία ελέγχου αναπαραγωγής podcast</string>
+    <string name="notification_rewind">10 δευτερόλεπτα πίσω</string>
+    <string name="notification_forward">30 δευτερόλεπτα μπροστά</string>
+
+    <!-- Battery prompt -->
+    <string name="battery_title">Αναπαραγωγή χωρίς διακοπές</string>
+    <string name="battery_body">Ορισμένα τηλέφωνα διακόπτουν τον ήχο όταν σύρετε την εφαρμογή έξω από τις πρόσφατες εφαρμογές. Για να συνεχίζεται η αναπαραγωγή των επεισοδίων στο παρασκήνιο, επιτρέψτε στο bunnypod να λειτουργεί χωρίς περιορισμούς μπαταρίας: αναζητήστε την επιλογή «Να επιτρέπεται η δραστηριότητα στο παρασκήνιο» ή ορίστε για το bunnypod την επιλογή «Να μην γίνεται βελτιστοποίηση».</string>
+    <string name="battery_open_settings">Άνοιγμα ρυθμίσεων</string>
+    <string name="battery_not_now">Όχι τώρα</string>
+
+    <!-- Failure messages. %1$s is the reason, one of the error_ strings below -->
+    <string name="failed_subscribe">Η εγγραφή απέτυχε: %1$s</string>
+    <string name="failed_refresh">Η ανανέωση απέτυχε: %1$s</string>
+    <string name="failed_download">Η λήψη απέτυχε: %1$s</string>
+
+    <string name="error_no_connection">Δεν υπάρχει σύνδεση στο διαδίκτυο</string>
+    <string name="error_timeout">Ο διακομιστής άργησε πολύ να απαντήσει</string>
+    <string name="error_not_a_feed">Αυτό δεν μοιάζει με ροή podcast</string>
+    <string name="error_generic">Κάτι πήγε στραβά</string>
+    <string name="error_feed_empty">Η ροή επέστρεψε κενή απάντηση</string>
+    <string name="error_feed_too_large">Αυτή η ροή είναι πολύ μεγάλη</string>
+    <!-- %1$d is the HTTP status code, such as 404 -->
+    <string name="error_http">Ο διακομιστής επέστρεψε HTTP %1$d</string>
+    <string name="error_search_unavailable">Η αναζήτηση δεν είναι διαθέσιμη αυτήν τη στιγμή</string>
+    <string name="error_episode_not_found">Το επεισόδιο δεν βρέθηκε</string>
+    <string name="error_episode_no_audio">Το επεισόδιο δεν έχει ήχο</string>
+    <string name="error_empty_response">Κενή απάντηση</string>
+    <string name="error_not_audio">Ο διακομιστής δεν επέστρεψε ήχο</string>
+    <string name="error_download_too_large">Αυτό το επεισόδιο είναι πολύ μεγάλο για λήψη</string>
+    <string name="error_download_save">Δεν ήταν δυνατή η αποθήκευση της λήψης</string>
+
+    <string name="playback_error_no_connection">Δεν υπάρχει σύνδεση: δεν ήταν δυνατή η αναπαραγωγή του επεισοδίου</string>
+    <string name="playback_error_unavailable">Ο ήχος αυτού του επεισοδίου δεν είναι διαθέσιμος</string>
+    <string name="playback_error_generic">Δεν ήταν δυνατή η αναπαραγωγή του επεισοδίου</string>
+</resources>

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tabs -->
+    <string name="tab_search">Zoeken</string>
+    <string name="tab_new">Nieuw</string>
+    <string name="tab_downloads">Downloads</string>
+    <string name="tab_library">Bibliotheek</string>
+
+    <!-- Actions shared by several screens -->
+    <string name="action_play">Afspelen</string>
+    <string name="action_resume">Hervatten</string>
+    <string name="action_pause">Pauzeren</string>
+    <string name="action_download">Downloaden</string>
+    <string name="action_delete_download">Download verwijderen</string>
+    <string name="action_mark_played">Markeren als afgespeeld</string>
+    <string name="action_mark_unplayed">Markeren als niet afgespeeld</string>
+    <string name="action_unsubscribe">Abonnement opzeggen</string>
+    <string name="action_add">Toevoegen</string>
+    <string name="action_cancel">Annuleren</string>
+    <string name="action_back">Terug</string>
+    <string name="action_close">Sluiten</string>
+    <string name="action_more">Meer</string>
+
+    <!-- Episode rows -->
+    <string name="episode_played">✓ Afgespeeld</string>
+    <string name="episode_downloaded">Gedownload</string>
+    <string name="episode_downloading">Downloaden…</string>
+    <string name="episode_options">Opties voor aflevering</string>
+    <!-- %1$s is the time left, such as 12:34 -->
+    <string name="episode_time_remaining">Nog %1$s</string>
+    <!-- Short episode length: hours and minutes, or minutes alone -->
+    <string name="duration_hours_minutes">%1$d u %2$d min</string>
+    <string name="duration_minutes">%1$d min</string>
+    <!-- Episode length on the episode details sheet -->
+    <string name="duration_long_hours_minutes">%1$d u %2$d min</string>
+    <string name="duration_long_minutes">%1$d min</string>
+
+    <!-- Library -->
+    <string name="library_empty_title">Nog geen podcasts</string>
+    <string name="library_empty_body">Ga naar het tabblad “Zoeken” om podcasts te vinden en je erop te abonneren</string>
+
+    <!-- Search -->
+    <string name="search_title">Podcasts zoeken</string>
+    <string name="search_add_by_url">Toevoegen via URL</string>
+    <string name="search_placeholder">Zoeken naar podcasts…</string>
+    <!-- %1$s is the reason the search failed -->
+    <string name="search_error">Fout: %1$s</string>
+    <string name="search_subscribed">Geabonneerd</string>
+    <string name="search_subscribe">Abonneren</string>
+
+    <!-- Add a podcast by its feed address -->
+    <string name="add_feed_title">Toevoegen via RSS-URL</string>
+    <string name="add_feed_body">Voor podcasts die niet in de zoekresultaten staan, zoals privéfeeds of feeds die alleen voor leden zijn.</string>
+    <string name="add_feed_invalid">Dat is geen geldig webadres</string>
+
+    <!-- New episodes -->
+    <string name="new_title">Nieuwe afleveringen</string>
+    <string name="new_empty_title">Nog geen afleveringen</string>
+    <string name="new_empty_body">Abonneer je op podcasts en trek omlaag om te vernieuwen</string>
+    <string name="age_today">Vandaag</string>
+    <string name="age_this_week">Deze week</string>
+    <string name="age_earlier">Eerder</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">Downloads</string>
+    <string name="downloads_sort_by_date">Op datum</string>
+    <string name="downloads_sort_by_podcast">Op podcast</string>
+    <string name="downloads_empty_title">Geen downloads</string>
+    <string name="downloads_empty_body">Download afleveringen via het menu van de aflevering om ze offline te beluisteren</string>
+    <plurals name="downloads_count">
+        <item quantity="one">%1$d gedownload</item>
+        <item quantity="other">%1$d gedownload</item>
+    </plurals>
+
+    <!-- Podcast screen -->
+    <!-- %1$s is the podcast's title -->
+    <string name="unsubscribe_confirm_title">Abonnement op %1$s opzeggen?</string>
+    <string name="unsubscribe_confirm_body">Hiermee worden de afleveringen, je luistervoortgang en alle downloads verwijderd.</string>
+
+    <!-- Player -->
+    <string name="player_close">Speler sluiten</string>
+    <string name="player_back_10">10 seconden terug</string>
+    <string name="player_forward_30">30 seconden vooruit</string>
+    <string name="player_episode_details">Details van aflevering</string>
+
+    <!-- Media notification -->
+    <string name="notification_channel_name">Afspelen</string>
+    <string name="notification_channel_description">Bediening voor het afspelen van podcasts</string>
+    <string name="notification_rewind">10 seconden terugspoelen</string>
+    <string name="notification_forward">30 seconden vooruitspoelen</string>
+
+    <!-- Battery prompt -->
+    <string name="battery_title">Afspelen laten doorgaan</string>
+    <string name="battery_body">Sommige telefoons stoppen de audio wanneer je de app uit de recente apps veegt. Wil je dat afleveringen op de achtergrond blijven spelen, sta bunnypod dan toe om zonder batterijbeperkingen te werken: zoek naar “Achtergrondactiviteit toestaan” of stel bunnypod in op “Niet optimaliseren”.</string>
+    <string name="battery_open_settings">Instellingen openen</string>
+    <string name="battery_not_now">Niet nu</string>
+
+    <!-- Failure messages. %1$s is the reason, one of the error_ strings below -->
+    <string name="failed_subscribe">Abonneren mislukt: %1$s</string>
+    <string name="failed_refresh">Vernieuwen mislukt: %1$s</string>
+    <string name="failed_download">Downloaden mislukt: %1$s</string>
+
+    <string name="error_no_connection">Geen internetverbinding</string>
+    <string name="error_timeout">De server deed er te lang over om te reageren</string>
+    <string name="error_not_a_feed">Dit lijkt geen podcastfeed te zijn</string>
+    <string name="error_generic">Er is iets misgegaan</string>
+    <string name="error_feed_empty">De feed gaf een leeg antwoord</string>
+    <string name="error_feed_too_large">Deze feed is te groot</string>
+    <!-- %1$d is the HTTP status code, such as 404 -->
+    <string name="error_http">De server antwoordde met HTTP %1$d</string>
+    <string name="error_search_unavailable">Zoeken is op dit moment niet beschikbaar</string>
+    <string name="error_episode_not_found">Aflevering niet gevonden</string>
+    <string name="error_episode_no_audio">De aflevering bevat geen audio</string>
+    <string name="error_empty_response">Leeg antwoord</string>
+    <string name="error_not_audio">De server stuurde geen audio</string>
+    <string name="error_download_too_large">Deze aflevering is te groot om te downloaden</string>
+    <string name="error_download_save">De download kon niet worden opgeslagen</string>
+
+    <string name="playback_error_no_connection">Geen verbinding: de aflevering kon niet worden afgespeeld</string>
+    <string name="playback_error_unavailable">De audio van deze aflevering is niet beschikbaar</string>
+    <string name="playback_error_generic">De aflevering kon niet worden afgespeeld</string>
+</resources>

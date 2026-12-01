@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tabs -->
+    <string name="tab_search">検索</string>
+    <string name="tab_new">新着</string>
+    <string name="tab_downloads">ダウンロード</string>
+    <string name="tab_library">ライブラリ</string>
+
+    <!-- Actions shared by several screens -->
+    <string name="action_play">再生</string>
+    <string name="action_resume">再開</string>
+    <string name="action_pause">一時停止</string>
+    <string name="action_download">ダウンロード</string>
+    <string name="action_delete_download">ダウンロードを削除</string>
+    <string name="action_mark_played">再生済みにする</string>
+    <string name="action_mark_unplayed">未再生にする</string>
+    <string name="action_unsubscribe">登録解除</string>
+    <string name="action_add">追加</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_back">戻る</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_more">その他</string>
+
+    <!-- Episode rows -->
+    <string name="episode_played">✓ 再生済み</string>
+    <string name="episode_downloaded">ダウンロード済み</string>
+    <string name="episode_downloading">ダウンロード中…</string>
+    <string name="episode_options">エピソードのオプション</string>
+    <!-- %1$s is the time left, such as 12:34 -->
+    <string name="episode_time_remaining">残り %1$s</string>
+    <!-- Short episode length: hours and minutes, or minutes alone -->
+    <string name="duration_hours_minutes">%1$d時間%2$d分</string>
+    <string name="duration_minutes">%1$d分</string>
+    <!-- Episode length on the episode details sheet -->
+    <string name="duration_long_hours_minutes">%1$d時間%2$d分</string>
+    <string name="duration_long_minutes">%1$d分</string>
+
+    <!-- Library -->
+    <string name="library_empty_title">ポッドキャストはまだありません</string>
+    <string name="library_empty_body">「検索」タブでポッドキャストを探して登録しましょう</string>
+
+    <!-- Search -->
+    <string name="search_title">ポッドキャストを検索</string>
+    <string name="search_add_by_url">URLで追加</string>
+    <string name="search_placeholder">ポッドキャストを検索…</string>
+    <!-- %1$s is the reason the search failed -->
+    <string name="search_error">エラー: %1$s</string>
+    <string name="search_subscribed">登録済み</string>
+    <string name="search_subscribe">登録</string>
+
+    <!-- Add a podcast by its feed address -->
+    <string name="add_feed_title">RSSのURLで追加</string>
+    <string name="add_feed_body">非公開フィードや会員限定フィードなど、検索で見つからない番組を追加できます。</string>
+    <string name="add_feed_invalid">有効なウェブアドレスではありません</string>
+
+    <!-- New episodes -->
+    <string name="new_title">新着エピソード</string>
+    <string name="new_empty_title">エピソードはまだありません</string>
+    <string name="new_empty_body">ポッドキャストを登録して、下にスワイプして更新してください</string>
+    <string name="age_today">今日</string>
+    <string name="age_this_week">今週</string>
+    <string name="age_earlier">それ以前</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">ダウンロード</string>
+    <string name="downloads_sort_by_date">日付順</string>
+    <string name="downloads_sort_by_podcast">ポッドキャスト別</string>
+    <string name="downloads_empty_title">ダウンロードはありません</string>
+    <string name="downloads_empty_body">エピソードのメニューからダウンロードすると、オフラインで聴けます</string>
+    <plurals name="downloads_count">
+        <item quantity="other">%1$d件ダウンロード済み</item>
+    </plurals>
+
+    <!-- Podcast screen -->
+    <!-- %1$s is the podcast's title -->
+    <string name="unsubscribe_confirm_title">「%1$s」の登録を解除しますか？</string>
+    <string name="unsubscribe_confirm_body">このポッドキャストのエピソード、再生位置、ダウンロードしたファイルが削除されます。</string>
+
+    <!-- Player -->
+    <string name="player_close">プレーヤーを閉じる</string>
+    <string name="player_back_10">10秒戻る</string>
+    <string name="player_forward_30">30秒進む</string>
+    <string name="player_episode_details">エピソードの詳細</string>
+
+    <!-- Media notification -->
+    <string name="notification_channel_name">再生</string>
+    <string name="notification_channel_description">ポッドキャストの再生コントロール</string>
+    <string name="notification_rewind">10秒戻る</string>
+    <string name="notification_forward">30秒進む</string>
+
+    <!-- Battery prompt -->
+    <string name="battery_title">再生が止まらないようにする</string>
+    <string name="battery_body">一部のスマートフォンでは、最近使ったアプリの一覧からアプリをスワイプして消すと音声が止まります。バックグラウンドでエピソードを再生し続けるには、bunnypodが電池の制限なしで動作できるようにしてください。「バックグラウンドでの使用を許可」を探すか、bunnypodを「最適化しない」に設定します。</string>
+    <string name="battery_open_settings">設定を開く</string>
+    <string name="battery_not_now">後で</string>
+
+    <!-- Failure messages. %1$s is the reason, one of the error_ strings below -->
+    <string name="failed_subscribe">登録できませんでした: %1$s</string>
+    <string name="failed_refresh">更新できませんでした: %1$s</string>
+    <string name="failed_download">ダウンロードできませんでした: %1$s</string>
+
+    <string name="error_no_connection">インターネットに接続されていません</string>
+    <string name="error_timeout">サーバーの応答に時間がかかりすぎました</string>
+    <string name="error_not_a_feed">ポッドキャストのフィードではないようです</string>
+    <string name="error_generic">問題が発生しました</string>
+    <string name="error_feed_empty">フィードの応答が空でした</string>
+    <string name="error_feed_too_large">このフィードは大きすぎます</string>
+    <!-- %1$d is the HTTP status code, such as 404 -->
+    <string name="error_http">サーバーがHTTP %1$dを返しました</string>
+    <string name="error_search_unavailable">現在、検索を利用できません</string>
+    <string name="error_episode_not_found">エピソードが見つかりません</string>
+    <string name="error_episode_no_audio">エピソードに音声がありません</string>
+    <string name="error_empty_response">応答が空でした</string>
+    <string name="error_not_audio">サーバーが音声を返しませんでした</string>
+    <string name="error_download_too_large">このエピソードは大きすぎてダウンロードできません</string>
+    <string name="error_download_save">ダウンロードを保存できませんでした</string>
+
+    <string name="playback_error_no_connection">接続がないため、このエピソードを再生できませんでした</string>
+    <string name="playback_error_unavailable">このエピソードの音声は利用できません</string>
+    <string name="playback_error_generic">このエピソードを再生できませんでした</string>
+</resources>

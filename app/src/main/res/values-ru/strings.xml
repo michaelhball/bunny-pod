@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tabs -->
+    <string name="tab_search">Поиск</string>
+    <string name="tab_new">Новое</string>
+    <string name="tab_downloads">Загрузки</string>
+    <string name="tab_library">Медиатека</string>
+
+    <!-- Actions shared by several screens -->
+    <string name="action_play">Воспроизвести</string>
+    <string name="action_resume">Продолжить</string>
+    <string name="action_pause">Пауза</string>
+    <string name="action_download">Скачать</string>
+    <string name="action_delete_download">Удалить загрузку</string>
+    <string name="action_mark_played">Отметить как прослушанный</string>
+    <string name="action_mark_unplayed">Отметить как непрослушанный</string>
+    <string name="action_unsubscribe">Отписаться</string>
+    <string name="action_add">Добавить</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_back">Назад</string>
+    <string name="action_close">Закрыть</string>
+    <string name="action_more">Ещё</string>
+
+    <!-- Episode rows -->
+    <string name="episode_played">✓ Прослушано</string>
+    <string name="episode_downloaded">Скачано</string>
+    <string name="episode_downloading">Скачивается…</string>
+    <string name="episode_options">Параметры выпуска</string>
+    <!-- %1$s is the time left, such as 12:34 -->
+    <string name="episode_time_remaining">Осталось %1$s</string>
+    <!-- Short episode length: hours and minutes, or minutes alone -->
+    <string name="duration_hours_minutes">%1$d ч %2$d мин</string>
+    <string name="duration_minutes">%1$d мин</string>
+    <!-- Episode length on the episode details sheet -->
+    <string name="duration_long_hours_minutes">%1$d ч %2$d мин</string>
+    <string name="duration_long_minutes">%1$d мин</string>
+
+    <!-- Library -->
+    <string name="library_empty_title">Пока нет подкастов</string>
+    <string name="library_empty_body">Найдите подкасты на вкладке «Поиск» и подпишитесь на них</string>
+
+    <!-- Search -->
+    <string name="search_title">Поиск подкастов</string>
+    <string name="search_add_by_url">Добавить по ссылке</string>
+    <string name="search_placeholder">Искать подкасты…</string>
+    <!-- %1$s is the reason the search failed -->
+    <string name="search_error">Ошибка: %1$s</string>
+    <string name="search_subscribed">Вы подписаны</string>
+    <string name="search_subscribe">Подписаться</string>
+
+    <!-- Add a podcast by its feed address -->
+    <string name="add_feed_title">Добавить по RSS-ссылке</string>
+    <string name="add_feed_body">Для подкастов, которых нет в поиске, например закрытых лент или лент только для участников.</string>
+    <string name="add_feed_invalid">Это недействительный веб-адрес</string>
+
+    <!-- New episodes -->
+    <string name="new_title">Новые выпуски</string>
+    <string name="new_empty_title">Пока нет выпусков</string>
+    <string name="new_empty_body">Подпишитесь на подкасты и потяните вниз, чтобы обновить</string>
+    <string name="age_today">Сегодня</string>
+    <string name="age_this_week">На этой неделе</string>
+    <string name="age_earlier">Ранее</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">Загрузки</string>
+    <string name="downloads_sort_by_date">По дате</string>
+    <string name="downloads_sort_by_podcast">По подкастам</string>
+    <string name="downloads_empty_title">Нет загрузок</string>
+    <string name="downloads_empty_body">Скачивайте выпуски через меню выпуска, чтобы слушать их офлайн</string>
+    <plurals name="downloads_count">
+        <item quantity="one">Скачано: %1$d</item>
+        <item quantity="few">Скачано: %1$d</item>
+        <item quantity="many">Скачано: %1$d</item>
+        <item quantity="other">Скачано: %1$d</item>
+    </plurals>
+
+    <!-- Podcast screen -->
+    <!-- %1$s is the podcast's title -->
+    <string name="unsubscribe_confirm_title">Отписаться от «%1$s»?</string>
+    <string name="unsubscribe_confirm_body">Выпуски подкаста, ваш прогресс прослушивания и все загрузки будут удалены.</string>
+
+    <!-- Player -->
+    <string name="player_close">Закрыть плеер</string>
+    <string name="player_back_10">На 10 секунд назад</string>
+    <string name="player_forward_30">На 30 секунд вперёд</string>
+    <string name="player_episode_details">Сведения о выпуске</string>
+
+    <!-- Media notification -->
+    <string name="notification_channel_name">Воспроизведение</string>
+    <string name="notification_channel_description">Управление воспроизведением подкастов</string>
+    <string name="notification_rewind">Перемотать на 10 секунд назад</string>
+    <string name="notification_forward">Перемотать на 30 секунд вперёд</string>
+
+    <!-- Battery prompt -->
+    <string name="battery_title">Чтобы воспроизведение не прерывалось</string>
+    <string name="battery_body">Некоторые телефоны останавливают звук, когда вы смахиваете приложение из списка недавних. Чтобы выпуски продолжали играть в фоновом режиме, разрешите bunnypod работать без ограничений батареи: найдите параметр «Разрешить работу в фоновом режиме» или выберите для bunnypod вариант «Не экономить».</string>
+    <string name="battery_open_settings">Открыть настройки</string>
+    <string name="battery_not_now">Не сейчас</string>
+
+    <!-- Failure messages. %1$s is the reason, one of the error_ strings below -->
+    <string name="failed_subscribe">Не удалось подписаться: %1$s</string>
+    <string name="failed_refresh">Не удалось обновить: %1$s</string>
+    <string name="failed_download">Не удалось скачать: %1$s</string>
+
+    <string name="error_no_connection">Нет подключения к интернету</string>
+    <string name="error_timeout">Сервер слишком долго не отвечает</string>
+    <string name="error_not_a_feed">Это не похоже на ленту подкаста</string>
+    <string name="error_generic">Что-то пошло не так</string>
+    <string name="error_feed_empty">Лента вернула пустой ответ</string>
+    <string name="error_feed_too_large">Эта лента слишком большая</string>
+    <!-- %1$d is the HTTP status code, such as 404 -->
+    <string name="error_http">Сервер вернул HTTP %1$d</string>
+    <string name="error_search_unavailable">Поиск сейчас недоступен</string>
+    <string name="error_episode_not_found">Выпуск не найден</string>
+    <string name="error_episode_no_audio">В выпуске нет аудио</string>
+    <string name="error_empty_response">Пустой ответ</string>
+    <string name="error_not_audio">Сервер вернул не аудио</string>
+    <string name="error_download_too_large">Этот выпуск слишком большой для скачивания</string>
+    <string name="error_download_save">Не удалось сохранить загрузку</string>
+
+    <string name="playback_error_no_connection">Нет подключения: не удалось воспроизвести выпуск</string>
+    <string name="playback_error_unavailable">Аудио этого выпуска недоступно</string>
+    <string name="playback_error_generic">Не удалось воспроизвести выпуск</string>
+</resources>

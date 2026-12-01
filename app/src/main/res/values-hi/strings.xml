@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tabs -->
+    <string name="tab_search">खोजें</string>
+    <string name="tab_new">नया</string>
+    <string name="tab_downloads">डाउनलोड</string>
+    <string name="tab_library">लाइब्रेरी</string>
+
+    <!-- Actions shared by several screens -->
+    <string name="action_play">चलाएं</string>
+    <string name="action_resume">जारी रखें</string>
+    <string name="action_pause">रोकें</string>
+    <string name="action_download">डाउनलोड करें</string>
+    <string name="action_delete_download">डाउनलोड मिटाएं</string>
+    <string name="action_mark_played">“सुना गया” के तौर पर मार्क करें</string>
+    <string name="action_mark_unplayed">“नहीं सुना गया” के तौर पर मार्क करें</string>
+    <string name="action_unsubscribe">अनसब्सक्राइब करें</string>
+    <string name="action_add">जोड़ें</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_back">वापस जाएं</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_more">ज़्यादा</string>
+
+    <!-- Episode rows -->
+    <string name="episode_played">✓ सुना गया</string>
+    <string name="episode_downloaded">डाउनलोड हो गया</string>
+    <string name="episode_downloading">डाउनलोड हो रहा है…</string>
+    <string name="episode_options">एपिसोड के विकल्प</string>
+    <!-- %1$s is the time left, such as 12:34 -->
+    <string name="episode_time_remaining">%1$s बाकी</string>
+    <!-- Short episode length: hours and minutes, or minutes alone -->
+    <string name="duration_hours_minutes">%1$d घं॰ %2$d मि॰</string>
+    <string name="duration_minutes">%1$d मि॰</string>
+    <!-- Episode length on the episode details sheet -->
+    <string name="duration_long_hours_minutes">%1$d घं॰ %2$d मिनट</string>
+    <string name="duration_long_minutes">%1$d मिनट</string>
+
+    <!-- Library -->
+    <string name="library_empty_title">अभी कोई पॉडकास्ट नहीं है</string>
+    <string name="library_empty_body">पॉडकास्ट ढूंढने और सब्सक्राइब करने के लिए “खोजें” टैब का इस्तेमाल करें</string>
+
+    <!-- Search -->
+    <string name="search_title">पॉडकास्ट खोजें</string>
+    <string name="search_add_by_url">URL से जोड़ें</string>
+    <string name="search_placeholder">पॉडकास्ट खोजें…</string>
+    <!-- %1$s is the reason the search failed -->
+    <string name="search_error">गड़बड़ी: %1$s</string>
+    <string name="search_subscribed">सब्सक्राइब किया गया</string>
+    <string name="search_subscribe">सब्सक्राइब करें</string>
+
+    <!-- Add a podcast by its feed address -->
+    <string name="add_feed_title">RSS URL से जोड़ें</string>
+    <string name="add_feed_body">उन शो के लिए जो खोज में नहीं मिलते, जैसे निजी फ़ीड या सिर्फ़ सदस्यों के लिए बने फ़ीड.</string>
+    <string name="add_feed_invalid">यह मान्य वेब पता नहीं है</string>
+
+    <!-- New episodes -->
+    <string name="new_title">नए एपिसोड</string>
+    <string name="new_empty_title">अभी कोई एपिसोड नहीं है</string>
+    <string name="new_empty_body">पॉडकास्ट सब्सक्राइब करें और रीफ़्रेश करने के लिए नीचे खींचें</string>
+    <string name="age_today">आज</string>
+    <string name="age_this_week">इस हफ़्ते</string>
+    <string name="age_earlier">इससे पहले</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">डाउनलोड</string>
+    <string name="downloads_sort_by_date">तारीख के हिसाब से</string>
+    <string name="downloads_sort_by_podcast">पॉडकास्ट के हिसाब से</string>
+    <string name="downloads_empty_title">कोई डाउनलोड नहीं है</string>
+    <string name="downloads_empty_body">ऑफ़लाइन सुनने के लिए, एपिसोड के मेन्यू से एपिसोड डाउनलोड करें</string>
+    <plurals name="downloads_count">
+        <item quantity="one">%1$d एपिसोड डाउनलोड किया गया</item>
+        <item quantity="other">%1$d एपिसोड डाउनलोड किए गए</item>
+    </plurals>
+
+    <!-- Podcast screen -->
+    <!-- %1$s is the podcast's title -->
+    <string name="unsubscribe_confirm_title">%1$s से अनसब्सक्राइब करें?</string>
+    <string name="unsubscribe_confirm_body">ऐसा करने पर इसके एपिसोड, आपकी सुनने की प्रोग्रेस और सभी डाउनलोड हट जाएंगे.</string>
+
+    <!-- Player -->
+    <string name="player_close">प्लेयर बंद करें</string>
+    <string name="player_back_10">10 सेकंड पीछे जाएं</string>
+    <string name="player_forward_30">30 सेकंड आगे जाएं</string>
+    <string name="player_episode_details">एपिसोड की जानकारी</string>
+
+    <!-- Media notification -->
+    <string name="notification_channel_name">प्लेबैक</string>
+    <string name="notification_channel_description">पॉडकास्ट प्लेबैक के कंट्रोल</string>
+    <string name="notification_rewind">10 सेकंड पीछे जाएं</string>
+    <string name="notification_forward">30 सेकंड आगे जाएं</string>
+
+    <!-- Battery prompt -->
+    <string name="battery_title">प्लेबैक चालू रखें</string>
+    <string name="battery_body">कुछ फ़ोन पर, हाल ही में इस्तेमाल किए गए ऐप्लिकेशन की सूची से ऐप्लिकेशन को स्वाइप करके हटाने पर ऑडियो बंद हो जाता है. एपिसोड को बैकग्राउंड में चलते रहने देने के लिए, bunnypod को बैटरी की पाबंदियों के बिना चलने की अनुमति दें: “बैकग्राउंड में गतिविधि की अनुमति दें” ढूंढें या bunnypod को “ऑप्टिमाइज़ न करें” पर सेट करें.</string>
+    <string name="battery_open_settings">सेटिंग खोलें</string>
+    <string name="battery_not_now">अभी नहीं</string>
+
+    <!-- Failure messages. %1$s is the reason, one of the error_ strings below -->
+    <string name="failed_subscribe">सब्सक्राइब नहीं किया जा सका: %1$s</string>
+    <string name="failed_refresh">रीफ़्रेश नहीं किया जा सका: %1$s</string>
+    <string name="failed_download">डाउनलोड नहीं हो सका: %1$s</string>
+
+    <string name="error_no_connection">इंटरनेट कनेक्शन नहीं है</string>
+    <string name="error_timeout">सर्वर ने जवाब देने में बहुत ज़्यादा समय लिया</string>
+    <string name="error_not_a_feed">यह पॉडकास्ट फ़ीड जैसा नहीं लगता</string>
+    <string name="error_generic">कोई गड़बड़ी हुई</string>
+    <string name="error_feed_empty">फ़ीड से खाली जवाब मिला</string>
+    <string name="error_feed_too_large">यह फ़ीड बहुत बड़ा है</string>
+    <!-- %1$d is the HTTP status code, such as 404 -->
+    <string name="error_http">सर्वर ने HTTP %1$d भेजा</string>
+    <string name="error_search_unavailable">खोज की सुविधा अभी उपलब्ध नहीं है</string>
+    <string name="error_episode_not_found">एपिसोड नहीं मिला</string>
+    <string name="error_episode_no_audio">एपिसोड में ऑडियो नहीं है</string>
+    <string name="error_empty_response">खाली जवाब मिला</string>
+    <string name="error_not_audio">सर्वर ने ऑडियो नहीं भेजा</string>
+    <string name="error_download_too_large">यह एपिसोड डाउनलोड करने के लिए बहुत बड़ा है</string>
+    <string name="error_download_save">डाउनलोड सेव नहीं किया जा सका</string>
+
+    <string name="playback_error_no_connection">कनेक्शन नहीं है: यह एपिसोड नहीं चलाया जा सका</string>
+    <string name="playback_error_unavailable">इस एपिसोड का ऑडियो उपलब्ध नहीं है</string>
+    <string name="playback_error_generic">यह एपिसोड नहीं चलाया जा सका</string>
+</resources>

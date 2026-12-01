@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tabs -->
+    <string name="tab_search">Keresés</string>
+    <string name="tab_new">Új</string>
+    <string name="tab_downloads">Letöltések</string>
+    <string name="tab_library">Könyvtár</string>
+
+    <!-- Actions shared by several screens -->
+    <string name="action_play">Lejátszás</string>
+    <string name="action_resume">Folytatás</string>
+    <string name="action_pause">Szünet</string>
+    <string name="action_download">Letöltés</string>
+    <string name="action_delete_download">Letöltés törlése</string>
+    <string name="action_mark_played">Megjelölés lejátszottként</string>
+    <string name="action_mark_unplayed">Megjelölés nem lejátszottként</string>
+    <string name="action_unsubscribe">Leiratkozás</string>
+    <string name="action_add">Hozzáadás</string>
+    <string name="action_cancel">Mégse</string>
+    <string name="action_back">Vissza</string>
+    <string name="action_close">Bezárás</string>
+    <string name="action_more">Továbbiak</string>
+
+    <!-- Episode rows -->
+    <string name="episode_played">✓ Lejátszva</string>
+    <string name="episode_downloaded">Letöltve</string>
+    <string name="episode_downloading">Letöltés…</string>
+    <string name="episode_options">Epizód lehetőségei</string>
+    <!-- %1$s is the time left, such as 12:34 -->
+    <string name="episode_time_remaining">%1$s van hátra</string>
+    <!-- Short episode length: hours and minutes, or minutes alone -->
+    <string name="duration_hours_minutes">%1$d ó %2$d p</string>
+    <string name="duration_minutes">%1$d p</string>
+    <!-- Episode length on the episode details sheet -->
+    <string name="duration_long_hours_minutes">%1$d ó %2$d perc</string>
+    <string name="duration_long_minutes">%1$d perc</string>
+
+    <!-- Library -->
+    <string name="library_empty_title">Még nincsenek podcastok</string>
+    <string name="library_empty_body">A „Keresés” lapon kereshetsz podcastokat, és feliratkozhatsz rájuk</string>
+
+    <!-- Search -->
+    <string name="search_title">Podcastok keresése</string>
+    <string name="search_add_by_url">Hozzáadás URL-lel</string>
+    <string name="search_placeholder">Podcastok keresése…</string>
+    <!-- %1$s is the reason the search failed -->
+    <string name="search_error">Hiba: %1$s</string>
+    <string name="search_subscribed">Feliratkozva</string>
+    <string name="search_subscribe">Feliratkozás</string>
+
+    <!-- Add a podcast by its feed address -->
+    <string name="add_feed_title">Hozzáadás RSS-URL-lel</string>
+    <string name="add_feed_body">Olyan műsorokhoz, amelyek nem szerepelnek a keresésben, például privát vagy csak tagoknak szóló hírcsatornákhoz.</string>
+    <string name="add_feed_invalid">Ez nem érvényes webcím</string>
+
+    <!-- New episodes -->
+    <string name="new_title">Új epizódok</string>
+    <string name="new_empty_title">Még nincsenek epizódok</string>
+    <string name="new_empty_body">Iratkozz fel podcastokra, majd húzd lefelé a frissítéshez</string>
+    <string name="age_today">Ma</string>
+    <string name="age_this_week">Ezen a héten</string>
+    <string name="age_earlier">Korábban</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">Letöltések</string>
+    <string name="downloads_sort_by_date">Dátum szerint</string>
+    <string name="downloads_sort_by_podcast">Podcast szerint</string>
+    <string name="downloads_empty_title">Nincsenek letöltések</string>
+    <string name="downloads_empty_body">Tölts le epizódokat az epizód menüjéből, hogy offline is hallgathasd őket</string>
+    <plurals name="downloads_count">
+        <item quantity="one">%1$d letöltve</item>
+        <item quantity="other">%1$d letöltve</item>
+    </plurals>
+
+    <!-- Podcast screen -->
+    <!-- %1$s is the podcast's title -->
+    <string name="unsubscribe_confirm_title">Leiratkozol erről: %1$s?</string>
+    <string name="unsubscribe_confirm_body">Ezzel törlődnek az epizódjai, a hallgatási előrehaladásod és minden letöltés.</string>
+
+    <!-- Player -->
+    <string name="player_close">Lejátszó bezárása</string>
+    <string name="player_back_10">10 mp vissza</string>
+    <string name="player_forward_30">30 mp előre</string>
+    <string name="player_episode_details">Epizód részletei</string>
+
+    <!-- Media notification -->
+    <string name="notification_channel_name">Lejátszás</string>
+    <string name="notification_channel_description">Podcastlejátszás vezérlői</string>
+    <string name="notification_rewind">10 másodperc vissza</string>
+    <string name="notification_forward">30 másodperc előre</string>
+
+    <!-- Battery prompt -->
+    <string name="battery_title">Ne álljon le a lejátszás</string>
+    <string name="battery_body">Egyes telefonok leállítják a hangot, ha kihúzod az alkalmazást a legutóbbi alkalmazások közül. Ahhoz, hogy az epizódok a háttérben is tovább szóljanak, engedélyezd, hogy a bunnypod akkumulátorkorlátozások nélkül fusson: keresd a „Háttértevékenység engedélyezése” lehetőséget, vagy válaszd a bunnypod alkalmazásnál a „Ne optimalizálja” beállítást.</string>
+    <string name="battery_open_settings">Beállítások megnyitása</string>
+    <string name="battery_not_now">Most nem</string>
+
+    <!-- Failure messages. %1$s is the reason, one of the error_ strings below -->
+    <string name="failed_subscribe">Nem sikerült feliratkozni: %1$s</string>
+    <string name="failed_refresh">Nem sikerült frissíteni: %1$s</string>
+    <string name="failed_download">Nem sikerült a letöltés: %1$s</string>
+
+    <string name="error_no_connection">Nincs internetkapcsolat</string>
+    <string name="error_timeout">A szerver túl sokáig nem válaszolt</string>
+    <string name="error_not_a_feed">Ez nem tűnik podcast-hírcsatornának</string>
+    <string name="error_generic">Hiba történt</string>
+    <string name="error_feed_empty">A hírcsatorna üres választ adott</string>
+    <string name="error_feed_too_large">Ez a hírcsatorna túl nagy</string>
+    <!-- %1$d is the HTTP status code, such as 404 -->
+    <string name="error_http">A szerver HTTP %1$d választ adott</string>
+    <string name="error_search_unavailable">A keresés jelenleg nem érhető el</string>
+    <string name="error_episode_not_found">Az epizód nem található</string>
+    <string name="error_episode_no_audio">Az epizódhoz nem tartozik hanganyag</string>
+    <string name="error_empty_response">Üres válasz</string>
+    <string name="error_not_audio">A szerver nem hanganyagot küldött</string>
+    <string name="error_download_too_large">Ez az epizód túl nagy a letöltéshez</string>
+    <string name="error_download_save">Nem sikerült menteni a letöltést</string>
+
+    <string name="playback_error_no_connection">Nincs kapcsolat: nem sikerült lejátszani az epizódot</string>
+    <string name="playback_error_unavailable">Az epizód hanganyaga nem érhető el</string>
+    <string name="playback_error_generic">Nem sikerült lejátszani az epizódot</string>
+</resources>

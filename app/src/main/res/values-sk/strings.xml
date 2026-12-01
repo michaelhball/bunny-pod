@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tabs -->
+    <string name="tab_search">Hľadať</string>
+    <string name="tab_new">Nové</string>
+    <string name="tab_downloads">Stiahnuté</string>
+    <string name="tab_library">Knižnica</string>
+
+    <!-- Actions shared by several screens -->
+    <string name="action_play">Prehrať</string>
+    <string name="action_resume">Pokračovať</string>
+    <string name="action_pause">Pozastaviť</string>
+    <string name="action_download">Stiahnuť</string>
+    <string name="action_delete_download">Odstrániť stiahnutú epizódu</string>
+    <string name="action_mark_played">Označiť ako prehrané</string>
+    <string name="action_mark_unplayed">Označiť ako neprehrané</string>
+    <string name="action_unsubscribe">Prestať odoberať</string>
+    <string name="action_add">Pridať</string>
+    <string name="action_cancel">Zrušiť</string>
+    <string name="action_back">Späť</string>
+    <string name="action_close">Zavrieť</string>
+    <string name="action_more">Viac</string>
+
+    <!-- Episode rows -->
+    <string name="episode_played">✓ Prehrané</string>
+    <string name="episode_downloaded">Stiahnuté</string>
+    <string name="episode_downloading">Sťahuje sa…</string>
+    <string name="episode_options">Možnosti epizódy</string>
+    <!-- %1$s is the time left, such as 12:34 -->
+    <string name="episode_time_remaining">Zostáva %1$s</string>
+    <!-- Short episode length: hours and minutes, or minutes alone -->
+    <string name="duration_hours_minutes">%1$d h %2$d min</string>
+    <string name="duration_minutes">%1$d min</string>
+    <!-- Episode length on the episode details sheet -->
+    <string name="duration_long_hours_minutes">%1$d h %2$d min</string>
+    <string name="duration_long_minutes">%1$d min</string>
+
+    <!-- Library -->
+    <string name="library_empty_title">Zatiaľ žiadne podcasty</string>
+    <string name="library_empty_body">Na karte „Hľadať“ nájdete podcasty a môžete ich začať odoberať</string>
+
+    <!-- Search -->
+    <string name="search_title">Hľadať podcasty</string>
+    <string name="search_add_by_url">Pridať cez URL</string>
+    <string name="search_placeholder">Hľadať podcasty…</string>
+    <!-- %1$s is the reason the search failed -->
+    <string name="search_error">Chyba: %1$s</string>
+    <string name="search_subscribed">Odoberáte</string>
+    <string name="search_subscribe">Odoberať</string>
+
+    <!-- Add a podcast by its feed address -->
+    <string name="add_feed_title">Pridať pomocou adresy RSS</string>
+    <string name="add_feed_body">Pre podcasty, ktoré vo vyhľadávaní nie sú, napríklad súkromné kanály alebo kanály len pre členov.</string>
+    <string name="add_feed_invalid">Toto nie je platná webová adresa</string>
+
+    <!-- New episodes -->
+    <string name="new_title">Nové epizódy</string>
+    <string name="new_empty_title">Zatiaľ žiadne epizódy</string>
+    <string name="new_empty_body">Začnite odoberať podcasty a potiahnutím nadol obnovte zoznam</string>
+    <string name="age_today">Dnes</string>
+    <string name="age_this_week">Tento týždeň</string>
+    <string name="age_earlier">Skôr</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">Stiahnuté</string>
+    <string name="downloads_sort_by_date">Podľa dátumu</string>
+    <string name="downloads_sort_by_podcast">Podľa podcastu</string>
+    <string name="downloads_empty_title">Žiadne stiahnuté epizódy</string>
+    <string name="downloads_empty_body">Sťahujte epizódy z ponuky epizódy a počúvajte ich offline</string>
+    <plurals name="downloads_count">
+        <item quantity="one">Stiahnuté: %1$d</item>
+        <item quantity="few">Stiahnuté: %1$d</item>
+        <item quantity="many">Stiahnuté: %1$d</item>
+        <item quantity="other">Stiahnuté: %1$d</item>
+    </plurals>
+
+    <!-- Podcast screen -->
+    <!-- %1$s is the podcast's title -->
+    <string name="unsubscribe_confirm_title">Prestať odoberať podcast %1$s?</string>
+    <string name="unsubscribe_confirm_body">Odstránia sa tým epizódy, váš postup počúvania a všetky stiahnuté súbory.</string>
+
+    <!-- Player -->
+    <string name="player_close">Zavrieť prehrávač</string>
+    <string name="player_back_10">Späť o 10 sekúnd</string>
+    <string name="player_forward_30">Dopredu o 30 sekúnd</string>
+    <string name="player_episode_details">Podrobnosti o epizóde</string>
+
+    <!-- Media notification -->
+    <string name="notification_channel_name">Prehrávanie</string>
+    <string name="notification_channel_description">Ovládanie prehrávania podcastov</string>
+    <string name="notification_rewind">Pretočiť o 10 sekúnd späť</string>
+    <string name="notification_forward">Pretočiť o 30 sekúnd dopredu</string>
+
+    <!-- Battery prompt -->
+    <string name="battery_title">Prehrávanie bez prerušenia</string>
+    <string name="battery_body">Niektoré telefóny zastavia zvuk, keď aplikáciu odstránite zo zoznamu nedávnych aplikácií. Aby epizódy hrali ďalej na pozadí, povoľte aplikácii bunnypod bežať bez obmedzení batérie: hľadajte možnosť „Povoliť aktivitu na pozadí“ alebo nastavte pre bunnypod „Neoptimalizovať“.</string>
+    <string name="battery_open_settings">Otvoriť nastavenia</string>
+    <string name="battery_not_now">Teraz nie</string>
+
+    <!-- Failure messages. %1$s is the reason, one of the error_ strings below -->
+    <string name="failed_subscribe">Prihlásenie na odber zlyhalo: %1$s</string>
+    <string name="failed_refresh">Obnovenie zlyhalo: %1$s</string>
+    <string name="failed_download">Sťahovanie zlyhalo: %1$s</string>
+
+    <string name="error_no_connection">Žiadne pripojenie na internet</string>
+    <string name="error_timeout">Server príliš dlho neodpovedá</string>
+    <string name="error_not_a_feed">Toto nevyzerá ako kanál podcastu</string>
+    <string name="error_generic">Niečo sa pokazilo</string>
+    <string name="error_feed_empty">Kanál vrátil prázdnu odpoveď</string>
+    <string name="error_feed_too_large">Tento kanál je príliš veľký</string>
+    <!-- %1$d is the HTTP status code, such as 404 -->
+    <string name="error_http">Server vrátil HTTP %1$d</string>
+    <string name="error_search_unavailable">Vyhľadávanie teraz nie je dostupné</string>
+    <string name="error_episode_not_found">Epizóda sa nenašla</string>
+    <string name="error_episode_no_audio">Epizóda nemá zvuk</string>
+    <string name="error_empty_response">Prázdna odpoveď</string>
+    <string name="error_not_audio">Server nevrátil zvukový súbor</string>
+    <string name="error_download_too_large">Táto epizóda je príliš veľká na stiahnutie</string>
+    <string name="error_download_save">Stiahnutý súbor sa nepodarilo uložiť</string>
+
+    <string name="playback_error_no_connection">Bez pripojenia: epizódu sa nepodarilo prehrať</string>
+    <string name="playback_error_unavailable">Zvuk tejto epizódy nie je dostupný</string>
+    <string name="playback_error_generic">Epizódu sa nepodarilo prehrať</string>
+</resources>
