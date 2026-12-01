@@ -138,7 +138,7 @@ fun DownloadsScreen(
 
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
-            title = { Text(stringResource(R.string.tab_downloads)) },
+            title = { Text(stringResource(R.string.downloads_title)) },
             actions = {
                 if (downloadedEpisodes.isNotEmpty()) {
                     TextButton(onClick = {

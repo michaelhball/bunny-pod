@@ -1,6 +1,7 @@
 package com.migspod.ui
 
 import android.net.Uri
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
@@ -27,6 +28,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -89,6 +91,12 @@ private fun NavController.popIfCurrent(route: String) {
     if (currentDestination?.route == route) popBackStack()
 }
 
+// One line: a translation longer than its tab is cut short and never wraps under the icon.
+@Composable
+private fun TabLabel(@StringRes label: Int) {
+    Text(stringResource(label), maxLines = 1, overflow = TextOverflow.Ellipsis)
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BunnypodApp() {
@@ -121,25 +129,25 @@ fun BunnypodApp() {
                     NavigationBar {
                         NavigationBarItem(
                             icon = { Icon(Icons.Default.Search, contentDescription = stringResource(R.string.tab_search)) },
-                            label = { Text(stringResource(R.string.tab_search)) },
+                            label = { TabLabel(R.string.tab_search) },
                             selected = currentRoute == Screen.Search.route,
                             onClick = { navController.navigateToTab(Screen.Search.route) }
                         )
                         NavigationBarItem(
                             icon = { Icon(Icons.Default.RssFeed, contentDescription = stringResource(R.string.tab_new)) },
-                            label = { Text(stringResource(R.string.tab_new)) },
+                            label = { TabLabel(R.string.tab_new) },
                             selected = currentRoute == Screen.NewEpisodes.route,
                             onClick = { navController.navigateToTab(Screen.NewEpisodes.route) }
                         )
                         NavigationBarItem(
                             icon = { Icon(Icons.Default.Download, contentDescription = stringResource(R.string.tab_downloads)) },
-                            label = { Text(stringResource(R.string.tab_downloads)) },
+                            label = { TabLabel(R.string.tab_downloads) },
                             selected = currentRoute == Screen.Downloads.route,
                             onClick = { navController.navigateToTab(Screen.Downloads.route) }
                         )
                         NavigationBarItem(
                             icon = { Icon(Icons.Default.Home, contentDescription = stringResource(R.string.tab_library)) },
-                            label = { Text(stringResource(R.string.tab_library)) },
+                            label = { TabLabel(R.string.tab_library) },
                             selected = currentRoute == Screen.Library.route,
                             onClick = { navController.navigateToTab(Screen.Library.route) }
                         )

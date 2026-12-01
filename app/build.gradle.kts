@@ -68,8 +68,10 @@ android {
         compose = true
     }
     androidResources {
-        // The app is English only; the libraries' translations are dead weight.
-        localeFilters += "en"
+        // Only the app's own languages; the libraries' other translations are dead weight.
+        localeFilters += listOf("en", "de", "es", "fr", "it", "pt")
+        // Lists those languages under the app's language setting in Android 13 and later.
+        generateLocaleConfig = true
     }
 }
 

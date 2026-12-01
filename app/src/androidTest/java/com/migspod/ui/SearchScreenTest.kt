@@ -55,7 +55,7 @@ class SearchScreenTest {
                 SearchScreen(repository = repository)
             }
         }
-        composeTestRule.onNodeWithText("Search for podcasts...").assertIsDisplayed()
+        composeTestRule.onNodeWithText("Search for podcasts…").assertIsDisplayed()
     }
 
     @Test
@@ -75,7 +75,7 @@ class SearchScreenTest {
                 SearchScreen(repository = repository)
             }
         }
-        composeTestRule.onNodeWithText("Search for podcasts...")
+        composeTestRule.onNodeWithText("Search for podcasts…")
             .performTextInput("serial podcast")
         composeTestRule.onNodeWithText("serial podcast").assertIsDisplayed()
     }
@@ -87,7 +87,7 @@ class SearchScreenTest {
                 SearchScreen(repository = repository)
             }
         }
-        composeTestRule.onNodeWithText("Search for podcasts...")
+        composeTestRule.onNodeWithText("Search for podcasts…")
             .performTextInput("This American Life")
         composeTestRule.onNodeWithText("This American Life")
             .performImeAction() // triggers search
@@ -153,7 +153,7 @@ class SearchScreenTest {
                 SearchScreen(repository = repository)
             }
         }
-        composeTestRule.onNodeWithText("Search for podcasts...")
+        composeTestRule.onNodeWithText("Search for podcasts…")
             .performTextInput("feed://example.com/rss")
         composeTestRule.onNodeWithText("feed://example.com/rss").performImeAction()
 

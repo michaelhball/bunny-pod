@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tabs -->
+    <string name="tab_search">Suche</string>
+    <string name="tab_new">Neu</string>
+    <string name="tab_downloads">Downloads</string>
+    <string name="tab_library">Bibliothek</string>
+
+    <!-- Actions shared by several screens -->
+    <string name="action_play">Abspielen</string>
+    <string name="action_resume">Fortsetzen</string>
+    <string name="action_pause">Pausieren</string>
+    <string name="action_download">Herunterladen</string>
+    <string name="action_delete_download">Download löschen</string>
+    <string name="action_mark_played">Als gehört markieren</string>
+    <string name="action_mark_unplayed">Als ungehört markieren</string>
+    <string name="action_unsubscribe">Abo beenden</string>
+    <string name="action_add">Hinzufügen</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_back">Zurück</string>
+    <string name="action_close">Schließen</string>
+    <string name="action_more">Mehr</string>
+
+    <!-- Episode rows -->
+    <string name="episode_played">✓ Gehört</string>
+    <string name="episode_downloaded">Heruntergeladen</string>
+    <string name="episode_downloading">Wird heruntergeladen…</string>
+    <string name="episode_options">Optionen für die Folge</string>
+    <!-- %1$s is the time left, such as 12:34 -->
+    <string name="episode_time_remaining">Noch %1$s</string>
+    <!-- Short episode length: hours and minutes, or minutes alone -->
+    <string name="duration_hours_minutes">%1$d Std. %2$d Min.</string>
+    <string name="duration_minutes">%1$d Min.</string>
+    <!-- Episode length on the episode details sheet -->
+    <string name="duration_long_hours_minutes">%1$d Std. %2$d Min.</string>
+    <string name="duration_long_minutes">%1$d Min.</string>
+
+    <!-- Library -->
+    <string name="library_empty_title">Noch keine Podcasts</string>
+    <string name="library_empty_body">Im Tab „Suche“ findest und abonnierst du Podcasts</string>
+
+    <!-- Search -->
+    <string name="search_title">Podcasts suchen</string>
+    <string name="search_add_by_url">Per URL hinzufügen</string>
+    <string name="search_placeholder">Nach Podcasts suchen…</string>
+    <!-- %1$s is the reason the search failed -->
+    <string name="search_error">Fehler: %1$s</string>
+    <string name="search_subscribed">Abonniert</string>
+    <string name="search_subscribe">Abonnieren</string>
+
+    <!-- Add a podcast by its feed address -->
+    <string name="add_feed_title">Per RSS-URL hinzufügen</string>
+    <string name="add_feed_body">Für Podcasts, die in der Suche fehlen, zum Beispiel private Feeds oder Feeds nur für Mitglieder.</string>
+    <string name="add_feed_invalid">Das ist keine gültige Webadresse</string>
+
+    <!-- New episodes -->
+    <string name="new_title">Neue Folgen</string>
+    <string name="new_empty_title">Noch keine Folgen</string>
+    <string name="new_empty_body">Abonniere Podcasts und ziehe zum Aktualisieren nach unten</string>
+    <string name="age_today">Heute</string>
+    <string name="age_this_week">Diese Woche</string>
+    <string name="age_earlier">Früher</string>
+
+    <!-- Downloads -->
+    <string name="downloads_title">Downloads</string>
+    <string name="downloads_sort_by_date">Nach Datum</string>
+    <string name="downloads_sort_by_podcast">Nach Podcast</string>
+    <string name="downloads_empty_title">Keine Downloads</string>
+    <string name="downloads_empty_body">Lade Folgen über das Menü der Folge herunter, um sie offline zu hören</string>
+    <plurals name="downloads_count">
+        <item quantity="one">%1$d heruntergeladen</item>
+        <item quantity="other">%1$d heruntergeladen</item>
+    </plurals>
+
+    <!-- Podcast screen -->
+    <!-- %1$s is the podcast's title -->
+    <string name="unsubscribe_confirm_title">Abo von %1$s beenden?</string>
+    <string name="unsubscribe_confirm_body">Dadurch werden die Folgen, dein Hörfortschritt und alle Downloads entfernt.</string>
+
+    <!-- Player -->
+    <string name="player_close">Player schließen</string>
+    <string name="player_back_10">10 Sekunden zurück</string>
+    <string name="player_forward_30">30 Sekunden vor</string>
+    <string name="player_episode_details">Details zur Folge</string>
+
+    <!-- Media notification -->
+    <string name="notification_channel_name">Wiedergabe</string>
+    <string name="notification_channel_description">Steuerung der Podcast-Wiedergabe</string>
+    <string name="notification_rewind">10 Sekunden zurück</string>
+    <string name="notification_forward">30 Sekunden vor</string>
+
+    <!-- Battery prompt -->
+    <string name="battery_title">Wiedergabe im Hintergrund sichern</string>
+    <string name="battery_body">Manche Smartphones stoppen die Wiedergabe, wenn du die App aus der Liste der letzten Apps wischst. Damit Folgen im Hintergrund weiterlaufen, erlaube bunnypod, ohne Akkubeschränkungen zu laufen: Suche nach „Hintergrundaktivität zulassen“ oder stelle bunnypod auf „Nicht optimieren“.</string>
+    <string name="battery_open_settings">Einstellungen öffnen</string>
+    <string name="battery_not_now">Nicht jetzt</string>
+
+    <!-- Failure messages. %1$s is the reason, one of the error_ strings below -->
+    <string name="failed_subscribe">Abonnieren fehlgeschlagen: %1$s</string>
+    <string name="failed_refresh">Aktualisieren fehlgeschlagen: %1$s</string>
+    <string name="failed_download">Download fehlgeschlagen: %1$s</string>
+
+    <string name="error_no_connection">Keine Internetverbindung</string>
+    <string name="error_timeout">Der Server hat zu lange nicht geantwortet</string>
+    <string name="error_not_a_feed">Das sieht nicht nach einem Podcast-Feed aus</string>
+    <string name="error_generic">Etwas ist schiefgegangen</string>
+    <string name="error_feed_empty">Der Feed hat eine leere Antwort geliefert</string>
+    <string name="error_feed_too_large">Dieser Feed ist zu groß</string>
+    <!-- %1$d is the HTTP status code, such as 404 -->
+    <string name="error_http">Der Server hat mit HTTP %1$d geantwortet</string>
+    <string name="error_search_unavailable">Die Suche ist gerade nicht verfügbar</string>
+    <string name="error_episode_not_found">Folge nicht gefunden</string>
+    <string name="error_episode_no_audio">Die Folge hat keine Audiodatei</string>
+    <string name="error_empty_response">Leere Antwort</string>
+    <string name="error_not_audio">Der Server hat keine Audiodatei geliefert</string>
+    <string name="error_download_too_large">Diese Folge ist zu groß zum Herunterladen</string>
+    <string name="error_download_save">Der Download konnte nicht gespeichert werden</string>
+
+    <string name="playback_error_no_connection">Keine Verbindung: Die Folge konnte nicht abgespielt werden</string>
+    <string name="playback_error_unavailable">Die Audiodatei dieser Folge ist nicht verfügbar</string>
+    <string name="playback_error_generic">Die Folge konnte nicht abgespielt werden</string>
+</resources>

@@ -44,7 +44,7 @@
     <!-- Search -->
     <string name="search_title">Search Podcasts</string>
     <string name="search_add_by_url">Add by URL</string>
-    <string name="search_placeholder">Search for podcasts...</string>
+    <string name="search_placeholder">Search for podcasts…</string>
     <!-- %1$s is the reason the search failed -->
     <string name="search_error">Error: %1$s</string>
     <string name="search_subscribed">Subscribed</string>
@@ -64,6 +64,7 @@
     <string name="age_earlier">Earlier</string>
 
     <!-- Downloads -->
+    <string name="downloads_title">Downloads</string>
     <string name="downloads_sort_by_date">By date</string>
     <string name="downloads_sort_by_podcast">By podcast</string>
     <string name="downloads_empty_title">No downloads</string>
