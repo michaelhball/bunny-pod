@@ -13,7 +13,18 @@ A personal, ad-free podcast player for Android. Built as a clean alternative to 
 
 ## Screenshots
 
-_Coming soon_
+<p>
+  <img src="fastlane/metadata/android/en-GB/images/phoneScreenshots/1-nowplaying.png" width="30%" alt="Now Playing">
+  <img src="fastlane/metadata/android/en-GB/images/phoneScreenshots/2-episode.png" width="30%" alt="Episode details">
+  <img src="fastlane/metadata/android/en-GB/images/phoneScreenshots/3-podcast.png" width="30%" alt="Podcast">
+</p>
+<p>
+  <img src="fastlane/metadata/android/en-GB/images/phoneScreenshots/4-downloads.png" width="30%" alt="Downloads">
+  <img src="fastlane/metadata/android/en-GB/images/phoneScreenshots/5-library.png" width="30%" alt="Library">
+  <img src="fastlane/metadata/android/en-GB/images/phoneScreenshots/6-new.png" width="30%" alt="New episodes">
+</p>
+
+The Google Play listing's images (icon, feature graphic, and phone screenshots) are in `fastlane/metadata/android/en-GB/images/`, the folder layout that fastlane and F-Droid read.
 
 ## Tech Stack
 

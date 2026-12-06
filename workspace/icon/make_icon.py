@@ -2,7 +2,7 @@
 
 Run from the repo root: python3 workspace/icon/make_icon.py
 Then render the PNGs:
-  rsvg-convert -w 512 -h 512 workspace/icon/bunnypod-icon.svg -o workspace/icon/play-store-icon-512.png
+  rsvg-convert -w 512 -h 512 workspace/icon/bunnypod-icon.svg -o fastlane/metadata/android/en-GB/images/icon.png
 """
 import math
 import os
