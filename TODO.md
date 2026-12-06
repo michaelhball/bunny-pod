@@ -51,3 +51,4 @@
 - [ ] Monitor crash reports (if Crashlytics added)
 - [ ] Respond to Play Store review feedback if any
 - [ ] Keep dependencies updated periodically
+- [ ] **fastlane for the store listing** — once the closed test has passed and Google has granted production access: keep the listing's text and images in `fastlane/metadata/android/` and upload them with fastlane from a GitHub workflow. Download the live listing into the folder first (fastlane overwrites the live listing with the folder's content), and check that the Play key is allowed to edit the listing. The release workflow keeps building and uploading the app.
