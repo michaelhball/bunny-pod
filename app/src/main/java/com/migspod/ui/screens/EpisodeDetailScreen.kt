@@ -219,7 +219,7 @@ fun EpisodeDetailContent(
                 }
             } else if (ep.audioUrl.isNotEmpty()) {
                 OutlinedButton(
-                    onClick = { startDownload(repository, ep.id) },
+                    onClick = { startDownload(ep.id) },
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Icon(Icons.Default.Download, contentDescription = null, modifier = Modifier.size(18.dp))

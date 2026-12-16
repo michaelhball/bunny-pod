@@ -18,6 +18,7 @@ import coil.ImageLoaderFactory
 import coil.disk.DiskCache
 import coil.memory.MemoryCache
 import com.migspod.data.AppDatabase
+import com.migspod.data.DownloadWorker
 import com.migspod.data.FeedRefreshWorker
 import com.migspod.data.PodcastRepository
 import com.migspod.data.toUserMessage
@@ -49,7 +50,17 @@ class BunnypodApp : Application(), ImageLoaderFactory {
         database = AppDatabase.create(this)
         createNotificationChannel()
         scheduleFeedRefresh()
-        appScope.launch { repository.reconcileDownloads() }
+        appScope.launch {
+            var reconciled = false
+            DownloadWorker.queuedEpisodeIds(this@BunnypodApp).collect { episodeIds ->
+                repository.setQueuedDownloads(episodeIds)
+                // After the first set is known, so partial files of queued downloads are kept.
+                if (!reconciled) {
+                    reconciled = true
+                    repository.reconcileDownloads()
+                }
+            }
+        }
     }
 
     fun showToast(message: String) {

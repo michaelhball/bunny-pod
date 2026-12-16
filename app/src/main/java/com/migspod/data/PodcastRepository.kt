@@ -3,16 +3,19 @@ package com.migspod.data
 import android.content.Context
 import androidx.annotation.StringRes
 import com.migspod.R
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
@@ -22,6 +25,7 @@ import okhttp3.Request
 import org.json.JSONObject
 import org.xmlpull.v1.XmlPullParserException
 import java.io.File
+import java.io.FileOutputStream
 import java.io.FilterInputStream
 import java.io.IOException
 import java.io.InputStream
@@ -160,44 +164,140 @@ class PodcastRepository(
 
     fun getDownloadedEpisodes(): Flow<List<Episode>> = episodeDao.getDownloadedEpisodes()
 
+    private val downloadLock = Any()
+    private val transferringIds = HashSet<String>()
+    private var queuedIds: Set<String> = emptySet()
     private val _downloadingIds = MutableStateFlow<Set<String>>(emptySet())
 
-    /** Episodes with a download in flight, shared by every screen. */
+    /** Episodes with a download waiting to run or in flight, shared by every screen. */
     val downloadingIds: StateFlow<Set<String>> = _downloadingIds.asStateFlow()
 
+    /** Replaces the set of episodes whose download is waiting to run or to be retried. */
+    fun setQueuedDownloads(episodeIds: Set<String>) = synchronized(downloadLock) {
+        queuedIds = episodeIds
+        _downloadingIds.value = transferringIds + queuedIds
+    }
+
+    private fun claimTransfer(episodeId: String): Boolean = synchronized(downloadLock) {
+        transferringIds.add(episodeId).also { _downloadingIds.value = transferringIds + queuedIds }
+    }
+
+    private fun releaseTransfer(episodeId: String) = synchronized(downloadLock) {
+        transferringIds.remove(episodeId)
+        _downloadingIds.value = transferringIds + queuedIds
+    }
+
+    /**
+     * Downloads the episode's audio. A failure that a later attempt can get past (see
+     * [isTransient]) or a cancellation keeps the bytes received so far, and the next
+     * call continues from them when the server confirms the audio is unchanged. Any
+     * other failure deletes them.
+     */
     suspend fun downloadEpisode(episodeId: String): Result<Unit> = withContext(Dispatchers.IO) {
-        var claimed = false
-        _downloadingIds.update { claimed = episodeId !in it; it + episodeId }
-        if (!claimed) return@withContext Result.success(Unit) // already downloading
+        if (!claimTransfer(episodeId)) return@withContext Result.success(Unit) // already downloading
 
         val destFile = downloadFileFor(episodeId)
         val partFile = File(destFile.path + PART_SUFFIX)
+        val validatorFile = File(destFile.path + VALIDATOR_SUFFIX)
         try {
             val episode = episodeDao.getEpisode(episodeId) ?: throw UserFacingException(R.string.error_episode_not_found)
             if (episode.audioUrl.isEmpty()) throw UserFacingException(R.string.error_episode_no_audio)
 
             downloadsDir.mkdirs()
-            val request = Request.Builder().url(episode.audioUrl).build()
-            client.newCall(request).execute().use { resp ->
-                if (!resp.isSuccessful) throw UserFacingException(R.string.error_http, resp.code)
-                val body = resp.body ?: throw UserFacingException(R.string.error_empty_response)
-                // e.g. a Wi-Fi captive portal answering with its login page
-                if (body.contentType()?.type == "text") throw UserFacingException(R.string.error_not_audio)
-                partFile.outputStream().use { output ->
-                    CappedInputStream(body.byteStream(), maxDownloadBytes, R.string.error_download_too_large)
-                        .use { input -> input.copyTo(output) }
-                }
-            }
+            fetchAudio(episode.audioUrl, partFile, validatorFile)
             if (!partFile.renameTo(destFile)) throw UserFacingException(R.string.error_download_save)
+            validatorFile.delete()
             if (episodeDao.updateDownloadPath(episodeId, destFile.absolutePath) == 0) {
                 destFile.delete() // podcast was unsubscribed mid-download
             }
             Result.success(Unit)
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
-            partFile.delete()
+            if (!e.isTransient()) {
+                partFile.delete()
+                validatorFile.delete()
+            }
             Result.failure(e)
         } finally {
-            _downloadingIds.update { it - episodeId }
+            releaseTransfer(episodeId)
+        }
+    }
+
+    /** Bytes of the episode's audio kept from an unfinished download. */
+    fun partialDownloadBytes(episodeId: String): Long = File(downloadFileFor(episodeId).path + PART_SUFFIX).length()
+
+    /** Deletes what an unfinished download of the episode left behind. */
+    fun discardPartialDownload(episodeId: String) {
+        val destFile = downloadFileFor(episodeId)
+        File(destFile.path + PART_SUFFIX).delete()
+        File(destFile.path + VALIDATOR_SUFFIX).delete()
+    }
+
+    /**
+     * Writes the audio at [url] to [partFile]. When [partFile] already holds bytes and
+     * [validatorFile] holds the ETag or Last-Modified value the server sent with them,
+     * asks the server for the remaining bytes only, on condition that the audio still
+     * matches that value. Starts from the first byte in every other case.
+     */
+    private suspend fun fetchAudio(url: String, partFile: File, validatorFile: File): Unit = coroutineScope {
+        val validator = if (validatorFile.exists()) validatorFile.readText() else ""
+        val offset = if (validator.isNotEmpty()) partFile.length() else 0L
+        val request = Request.Builder().url(url)
+            // A compressed body would not line up with the byte offsets of a later Range request.
+            .header("Accept-Encoding", "identity")
+            .apply {
+                if (offset > 0) {
+                    header("Range", "bytes=$offset-")
+                    header("If-Range", validator)
+                }
+            }.build()
+        val call = client.newCall(request)
+        // A blocked socket read does not notice cancellation; cancelling the call ends it.
+        val canceller = launch { try { awaitCancellation() } finally { call.cancel() } }
+        var startOver = false
+        try {
+            call.execute().use { resp ->
+                val resumed = offset > 0 && resp.code == 206 &&
+                    resp.header("Content-Range")?.startsWith("bytes $offset-") == true
+                if (offset > 0 && !resumed && (resp.code == 206 || resp.code == 416)) {
+                    startOver = true // the server answered the range with something unusable
+                    return@use
+                }
+                if (!resp.isSuccessful) throw UserFacingException(R.string.error_http, resp.code)
+                val body = resp.body ?: throw UserFacingException(R.string.error_empty_response)
+                // e.g. a Wi-Fi captive portal answering with its login page
+                if (body.contentType()?.type == "text") throw UserFacingException(R.string.error_not_audio)
+                if (!resumed) {
+                    partFile.delete()
+                    // A weak ETag (W/"…") does not promise identical bytes, so it cannot guard a resume.
+                    val etag = resp.header("ETag")?.takeUnless { it.startsWith("W/") }
+                    validatorFile.writeText(etag ?: resp.header("Last-Modified").orEmpty())
+                }
+                val received = if (resumed) offset else 0L
+                FileOutputStream(partFile, resumed).use { output ->
+                    CappedInputStream(body.byteStream(), maxDownloadBytes - received, R.string.error_download_too_large)
+                        .use { input ->
+                            val buffer = ByteArray(64 * 1024)
+                            while (true) {
+                                ensureActive()
+                                val read = input.read(buffer)
+                                if (read < 0) break
+                                output.write(buffer, 0, read)
+                            }
+                        }
+                }
+            }
+        } catch (e: IOException) {
+            ensureActive() // a cancelled call surfaces as an IOException
+            throw e
+        } finally {
+            canceller.cancel()
+        }
+        if (startOver) {
+            partFile.delete()
+            validatorFile.delete()
+            fetchAudio(url, partFile, validatorFile)
         }
     }
 
@@ -218,11 +318,12 @@ class PodcastRepository(
     /**
      * Brings the downloads folder and the database back in line: forgets downloads
      * whose file is gone (e.g. after a backup restore) and deletes files nothing
-     * references (interrupted downloads, older unsubscribes).
+     * references (abandoned downloads, older unsubscribes).
      */
     suspend fun reconcileDownloads() = withContext(Dispatchers.IO) {
-        // Snapshot in-flight downloads first so one finishing mid-scan is never deleted.
-        val inFlightNames = _downloadingIds.value.map { downloadFileFor(it).name }.toSet()
+        // Snapshot queued and in-flight downloads first: their partial files are still
+        // needed, and one finishing mid-scan must never be deleted.
+        val inFlightNames = downloadingIds.value.map { downloadFileFor(it).name }.toSet()
         // Canonical paths: a stored /data/data/… path and a listed /data/user/0/… one
         // are the same file, and must never be mistaken for an orphan.
         val referencedPaths = HashSet<String>()
@@ -234,7 +335,7 @@ class PodcastRepository(
         }
         downloadsDir.listFiles()?.forEach { file ->
             val referenced = file.canonicalPath in referencedPaths
-            val inFlight = file.name.removeSuffix(PART_SUFFIX) in inFlightNames
+            val inFlight = file.name.removeSuffix(PART_SUFFIX).removeSuffix(VALIDATOR_SUFFIX) in inFlightNames
             if (!referenced && !inFlight) file.delete()
         }
     }
@@ -335,10 +436,14 @@ private class CappedInputStream(
 }
 
 private const val PART_SUFFIX = ".part"
+private const val VALIDATOR_SUFFIX = ".validator"
 private const val MAX_PARALLEL_REFRESHES = 8
 
 /** A failure whose reason is one of the app's own messages, shown in the phone's language. */
 class UserFacingException(@StringRes val messageRes: Int, vararg val args: Any) : IOException()
+
+/** True for a connection failure, which a later attempt can get past. */
+fun Throwable.isTransient(): Boolean = this is IOException && this !is UserFacingException
 
 /** A short, human-readable reason for a failed network/feed operation. */
 fun Throwable.toUserMessage(context: Context): String = when (this) {

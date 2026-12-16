@@ -4,14 +4,18 @@ import android.content.Context
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
+import okhttp3.mockwebserver.SocketPolicy
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -404,6 +408,110 @@ class PodcastRepositoryTest {
         assertTrue(results.all { it.isSuccess })
         assertEquals(1, server.requestCount - requestsBefore)
         assertNotNull(db.episodeDao().getEpisode("ep-d")!!.downloadPath)
+    }
+
+    // --- Interrupted downloads ---
+
+    private val longAudio = "0123456789".repeat(400)
+
+    /** Sends part of [longAudio], then drops the connection. */
+    private fun interruptedAudioResponse(etag: String) = audioResponse(longAudio)
+        .setHeader("ETag", etag)
+        .setSocketPolicy(SocketPolicy.DISCONNECT_DURING_RESPONSE_BODY)
+
+    /** Starts a download that loses its connection midway; returns the bytes it kept. */
+    private suspend fun interruptDownload(etag: String = "\"v1\""): Long {
+        subscribeWithEpisode("/ep.mp3")
+        server.enqueue(interruptedAudioResponse(etag))
+        val failure = repository.downloadEpisode("ep-d").exceptionOrNull()
+        assertTrue(failure!!.isTransient())
+        server.takeRequest() // feed
+        server.takeRequest() // first audio request
+        return repository.partialDownloadBytes("ep-d")
+    }
+
+    private suspend fun downloadedText() = File(db.episodeDao().getEpisode("ep-d")!!.downloadPath!!).readText()
+
+    @Test
+    fun interruptedDownloadContinuesFromTheBytesAlreadyReceived() = runTest {
+        val received = interruptDownload()
+        assertTrue(received in 1 until longAudio.length)
+        server.enqueue(
+            audioResponse(longAudio.substring(received.toInt()))
+                .setResponseCode(206)
+                .setHeader("Content-Range", "bytes $received-${longAudio.length - 1}/${longAudio.length}")
+        )
+
+        assertTrue(repository.downloadEpisode("ep-d").isSuccess)
+
+        val request = server.takeRequest()
+        assertEquals("bytes=$received-", request.getHeader("Range"))
+        assertEquals("\"v1\"", request.getHeader("If-Range"))
+        assertEquals(longAudio, downloadedText())
+        assertEquals(1, downloadsDir.list()!!.size) // no partial file or validator left
+    }
+
+    @Test
+    fun interruptedDownloadStartsOverWhenTheServerSendsTheWholeFileAgain() = runTest {
+        interruptDownload()
+        server.enqueue(audioResponse(longAudio)) // 200: the audio changed, or the server ignores ranges
+
+        assertTrue(repository.downloadEpisode("ep-d").isSuccess)
+
+        assertEquals(longAudio, downloadedText())
+    }
+
+    @Test
+    fun interruptedDownloadStartsOverWhenTheServerRejectsTheRange() = runTest {
+        interruptDownload()
+        server.enqueue(MockResponse().setResponseCode(416))
+        server.enqueue(audioResponse(longAudio))
+
+        assertTrue(repository.downloadEpisode("ep-d").isSuccess)
+
+        server.takeRequest() // the rejected range request
+        assertNull(server.takeRequest().getHeader("Range"))
+        assertEquals(longAudio, downloadedText())
+    }
+
+    @Test
+    fun interruptedDownloadStartsOverWithoutAStrongValidator() = runTest {
+        interruptDownload(etag = "W/\"v1\"")
+        server.enqueue(audioResponse(longAudio))
+
+        assertTrue(repository.downloadEpisode("ep-d").isSuccess)
+
+        assertNull(server.takeRequest().getHeader("Range"))
+        assertEquals(longAudio, downloadedText())
+    }
+
+    @Test
+    fun cancelledDownloadKeepsItsBytesAndReleasesTheEpisode() = runTest {
+        subscribeWithEpisode("/ep.mp3")
+        server.enqueue(
+            audioResponse(longAudio).setHeader("ETag", "\"v1\"").throttleBody(200, 50, TimeUnit.MILLISECONDS)
+        )
+        val download = launch(Dispatchers.IO) { repository.downloadEpisode("ep-d") }
+        while (repository.partialDownloadBytes("ep-d") == 0L) Thread.sleep(20)
+
+        download.cancelAndJoin()
+
+        assertTrue(repository.partialDownloadBytes("ep-d") in 1 until longAudio.length)
+        assertTrue(repository.downloadingIds.value.isEmpty())
+        assertNull(db.episodeDao().getEpisode("ep-d")!!.downloadPath)
+    }
+
+    @Test
+    fun reconcileKeepsPartialFilesOnlyForQueuedDownloads() = runTest {
+        interruptDownload()
+
+        repository.setQueuedDownloads(setOf("ep-d"))
+        repository.reconcileDownloads()
+        assertTrue(repository.partialDownloadBytes("ep-d") > 0)
+
+        repository.setQueuedDownloads(emptySet())
+        repository.reconcileDownloads()
+        assertTrue(downloadsDir.list().isNullOrEmpty())
     }
 
     @Test

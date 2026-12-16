@@ -160,7 +160,7 @@ fun NewEpisodesScreen(
                                 podcastArtworkUrl = podcast?.artworkUrl ?: "",
                                 isDownloading = episode.id in downloadingIds,
                                 onClick = { onEpisodeClick(episode.id) },
-                                onDownload = { startDownload(repository, episode.id) },
+                                onDownload = { startDownload(episode.id) },
                             )
                         }
                     }

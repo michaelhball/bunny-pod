@@ -1,19 +1,23 @@
 package com.migspod.ui
 
+import android.net.ConnectivityManager
 import com.migspod.BunnypodApp
 import com.migspod.R
+import com.migspod.data.DownloadWorker
 import com.migspod.data.PodcastRepository
+import com.migspod.data.UserFacingException
 import com.migspod.player.PlayerController
 import kotlinx.coroutines.launch
 
-/** Downloads run on the app scope so they survive navigating away from the screen. */
-fun startDownload(repository: PodcastRepository, episodeId: String) {
+/** Downloads run as background work, so they continue after the app leaves the screen. */
+fun startDownload(episodeId: String) {
     val app = BunnypodApp.instance
-    app.appScope.launch {
-        repository.downloadEpisode(episodeId).onFailure {
-            app.showFailureToast(R.string.failed_download, it)
-        }
+    // A queued download waits for a connection, so with none the failure is reported here.
+    if (app.getSystemService(ConnectivityManager::class.java).activeNetwork == null) {
+        app.showFailureToast(R.string.failed_download, UserFacingException(R.string.error_no_connection))
+        return
     }
+    DownloadWorker.enqueue(app, episodeId)
 }
 
 fun deleteDownload(repository: PodcastRepository, episodeId: String) {

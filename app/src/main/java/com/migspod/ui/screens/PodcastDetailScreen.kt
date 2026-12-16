@@ -166,7 +166,7 @@ fun PodcastDetailScreen(
                         repository = repository,
                         isDownloading = episode.id in downloadingIds,
                         onClick = { onEpisodeClick(episode.id) },
-                        onDownload = { startDownload(repository, episode.id) },
+                        onDownload = { startDownload(episode.id) },
                     )
                 }
             }

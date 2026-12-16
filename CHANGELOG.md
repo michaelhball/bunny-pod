@@ -16,6 +16,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Each title and description takes its text direction from its own first letter, so an English title inside an Arabic interface keeps its numbers and punctuation in place
 - Every piece of interface text sits in the string resources (`res/values/strings.xml`), so a translation is one added file per language
 
+### Fixed
+- A download continues when you switch to another app. It failed with "Software caused connection abort": Android 14 and later freeze an app a few seconds after it leaves the screen and close its connections, and downloads ran without telling Android about the work. Downloads run as background work (WorkManager), which Android keeps alive
+- A download that loses its connection keeps the bytes it has and continues from them when the connection returns, if the server confirms the audio is unchanged; it started again from zero or failed. The same holds when Android pauses the work or the app is closed mid-download: the download resumes when Android runs the work again or when you next open the app
+- Episodes show "Downloading…" while a download waits for a connection or a retry, and after the app restarts
+
 ## [0.1.4] - 2026-11-29
 
 ### Added
