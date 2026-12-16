@@ -13,6 +13,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
@@ -24,6 +25,8 @@ import com.migspod.ui.screens.EpisodeDetailContent
 import com.migspod.ui.theme.BunnypodTheme
 import kotlinx.coroutines.test.runTest
 import org.junit.After
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -195,5 +198,30 @@ class EpisodeDetailScreenTest {
             composeTestRule.onAllNodesWithText("Delete download").fetchSemanticsNodes().isNotEmpty()
         }
         composeTestRule.onNodeWithText("Delete download").assertIsDisplayed()
+    }
+
+    @Test
+    fun marksAPlayedEpisodeUnplayedAndBack() = runTest {
+        db.podcastDao().upsertPodcast(Podcast(feedUrl = "feed-1", title = "Science Show", author = "Dr. Smith"))
+        db.episodeDao().insertEpisodes(listOf(
+            Episode(id = "ep-played", podcastFeedUrl = "feed-1", title = "Already Heard", isCompleted = true)
+        ))
+        composeTestRule.setContent {
+            BunnypodTheme {
+                EpisodeDetailContent(episodeId = "ep-played", repository = repository, onNowPlaying = {})
+            }
+        }
+        fun waitForText(text: String) = composeTestRule.waitUntil(5000) {
+            composeTestRule.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
+        }
+
+        waitForText("Mark unplayed")
+        composeTestRule.onNodeWithText("Mark unplayed").performClick()
+        waitForText("Mark played")
+        assertFalse(db.episodeDao().getEpisode("ep-played")!!.isCompleted)
+
+        composeTestRule.onNodeWithText("Mark played").performClick()
+        waitForText("Mark unplayed")
+        assertTrue(db.episodeDao().getEpisode("ep-played")!!.isCompleted)
     }
 }

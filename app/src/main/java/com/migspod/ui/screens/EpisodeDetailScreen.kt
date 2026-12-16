@@ -14,8 +14,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Done
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.RemoveDone
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -43,6 +45,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
+import com.migspod.BunnypodApp
 import com.migspod.R
 import com.migspod.data.Podcast
 import com.migspod.data.PodcastRepository
@@ -226,6 +229,25 @@ fun EpisodeDetailContent(
                     Spacer(Modifier.width(4.dp))
                     Text(stringResource(R.string.action_download))
                 }
+            }
+
+            val showsDownloadButton =
+                if (ep.downloadPath != null) showDeleteAction else isDownloading || ep.audioUrl.isNotEmpty()
+            if (showsDownloadButton) Spacer(Modifier.height(8.dp))
+
+            OutlinedButton(
+                onClick = {
+                    BunnypodApp.instance.appScope.launch { repository.markCompleted(ep.id, !ep.isCompleted) }
+                },
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Icon(
+                    if (ep.isCompleted) Icons.Default.RemoveDone else Icons.Default.Done,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(Modifier.width(4.dp))
+                Text(stringResource(if (ep.isCompleted) R.string.action_mark_unplayed else R.string.action_mark_played))
             }
 
             // Description
