@@ -3,7 +3,9 @@ package com.migspod.ui
 import android.content.Context
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
@@ -129,5 +131,34 @@ class NewEpisodesScreenTest {
         }
         composeTestRule.onNodeWithText("This Week").assertIsDisplayed()
         composeTestRule.onNodeWithText("Earlier").assertIsDisplayed()
+    }
+
+    @Test
+    fun downloadingEpisodeOffersCancelInPlaceOfDownload() = runTest {
+        db.podcastDao().upsertPodcast(Podcast(feedUrl = "feed-1", title = "My Favorite Show"))
+        db.episodeDao().insertEpisodes(listOf(
+            Episode(
+                id = "ep-1",
+                podcastFeedUrl = "feed-1",
+                title = "Great Episode",
+                audioUrl = "https://example.com/ep-1.mp3",
+                publishedDate = 1704067200000,
+            ),
+        ))
+        composeTestRule.setContent {
+            BunnypodTheme {
+                NewEpisodesScreen(repository = repository, onEpisodeClick = {})
+            }
+        }
+        composeTestRule.waitUntil(timeoutMillis = 5000) {
+            composeTestRule.onAllNodesWithContentDescription("Download").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        repository.setQueuedDownloads(setOf("ep-1"))
+
+        composeTestRule.waitUntil(timeoutMillis = 5000) {
+            composeTestRule.onAllNodesWithContentDescription("Cancel download").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeTestRule.onNodeWithContentDescription("Download").assertDoesNotExist()
     }
 }

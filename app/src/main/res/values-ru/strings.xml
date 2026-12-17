@@ -13,6 +13,7 @@
     <string name="action_pause">Пауза</string>
     <string name="action_download">Скачать</string>
     <string name="action_delete_download">Удалить загрузку</string>
+    <string name="action_cancel_download">Отменить загрузку</string>
     <string name="action_mark_played">Отметить как прослушанный</string>
     <string name="action_mark_unplayed">Отметить как непрослушанный</string>
     <string name="action_unsubscribe">Отписаться</string>

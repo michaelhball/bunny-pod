@@ -13,6 +13,7 @@
     <string name="action_pause">일시중지</string>
     <string name="action_download">다운로드</string>
     <string name="action_delete_download">다운로드 삭제</string>
+    <string name="action_cancel_download">다운로드 취소</string>
     <string name="action_mark_played">재생함으로 표시</string>
     <string name="action_mark_unplayed">재생 안 함으로 표시</string>
     <string name="action_unsubscribe">구독 해지</string>

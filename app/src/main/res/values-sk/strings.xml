@@ -13,6 +13,7 @@
     <string name="action_pause">Pozastaviť</string>
     <string name="action_download">Stiahnuť</string>
     <string name="action_delete_download">Odstrániť stiahnutú epizódu</string>
+    <string name="action_cancel_download">Zrušiť sťahovanie</string>
     <string name="action_mark_played">Označiť ako prehrané</string>
     <string name="action_mark_unplayed">Označiť ako neprehrané</string>
     <string name="action_unsubscribe">Prestať odoberať</string>

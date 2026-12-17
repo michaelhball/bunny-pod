@@ -64,9 +64,15 @@ class DownloadWorker(
                 .addTag(TAG)
                 .addTag(EPISODE_TAG_PREFIX + episodeId)
                 .build()
-            WorkManager.getInstance(context)
-                .enqueueUniqueWork("$TAG:${sha256Hex(episodeId)}", ExistingWorkPolicy.KEEP, request)
+            WorkManager.getInstance(context).enqueueUniqueWork(workName(episodeId), ExistingWorkPolicy.KEEP, request)
         }
+
+        /** Stops the episode's download, whether the download is waiting or running. */
+        fun cancel(context: Context, episodeId: String) {
+            WorkManager.getInstance(context).cancelUniqueWork(workName(episodeId))
+        }
+
+        private fun workName(episodeId: String) = "$TAG:${sha256Hex(episodeId)}"
 
         /** Episodes whose download is waiting, running, or due to be retried. */
         fun queuedEpisodeIds(context: Context): Flow<Set<String>> =

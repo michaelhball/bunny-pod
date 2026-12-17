@@ -502,6 +502,50 @@ class PodcastRepositoryTest {
     }
 
     @Test
+    fun runningDownloadReportsTheFractionReceived() = runTest {
+        subscribeWithEpisode("/ep.mp3")
+        server.enqueue(
+            audioResponse(longAudio).setHeader("ETag", "\"v1\"").throttleBody(200, 50, TimeUnit.MILLISECONDS)
+        )
+        val download = async(Dispatchers.IO) { repository.downloadEpisode("ep-d") }
+        while (repository.partialDownloadBytes("ep-d") == 0L) Thread.sleep(20)
+
+        val fraction = repository.downloadProgress.value["ep-d"]
+        assertNotNull(fraction)
+        assertTrue(fraction!! >= 0f && fraction < 1f)
+
+        download.await().getOrThrow()
+        assertTrue(repository.downloadProgress.value.isEmpty())
+    }
+
+    @Test
+    fun discardingARunningDownloadDeletesItsBytesOnceTheTransferStops() = runTest {
+        subscribeWithEpisode("/ep.mp3")
+        server.enqueue(
+            audioResponse(longAudio).setHeader("ETag", "\"v1\"").throttleBody(200, 50, TimeUnit.MILLISECONDS)
+        )
+        val download = launch(Dispatchers.IO) { repository.downloadEpisode("ep-d") }
+        while (repository.partialDownloadBytes("ep-d") == 0L) Thread.sleep(20)
+
+        repository.discardPartialDownload("ep-d")
+        download.cancelAndJoin()
+
+        assertTrue(downloadsDir.list().isNullOrEmpty())
+        assertTrue(repository.downloadProgress.value.isEmpty())
+        assertTrue(repository.downloadingIds.value.isEmpty())
+    }
+
+    @Test
+    fun discardingAnInterruptedDownloadDeletesItsBytesAtOnce() = runTest {
+        interruptDownload()
+
+        repository.discardPartialDownload("ep-d")
+
+        assertTrue(downloadsDir.list().isNullOrEmpty())
+        assertTrue(repository.downloadProgress.value.isEmpty())
+    }
+
+    @Test
     fun reconcileKeepsPartialFilesOnlyForQueuedDownloads() = runTest {
         interruptDownload()
 

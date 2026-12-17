@@ -13,6 +13,7 @@
     <string name="action_pause">إيقاف مؤقت</string>
     <string name="action_download">تنزيل</string>
     <string name="action_delete_download">حذف التنزيل</string>
+    <string name="action_cancel_download">إلغاء التنزيل</string>
     <string name="action_mark_played">تمييز كمسموعة</string>
     <string name="action_mark_unplayed">تمييز كغير مسموعة</string>
     <string name="action_unsubscribe">إنهاء الاشتراك</string>

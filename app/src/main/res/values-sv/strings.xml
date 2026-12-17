@@ -13,6 +13,7 @@
     <string name="action_pause">Pausa</string>
     <string name="action_download">Ladda ned</string>
     <string name="action_delete_download">Ta bort nedladdning</string>
+    <string name="action_cancel_download">Avbryt nedladdning</string>
     <string name="action_mark_played">Markera som spelat</string>
     <string name="action_mark_unplayed">Markera som ospelat</string>
     <string name="action_unsubscribe">Sluta prenumerera</string>

@@ -19,7 +19,6 @@ import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.RemoveDone
 import androidx.compose.material3.Button
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -50,8 +49,10 @@ import com.migspod.R
 import com.migspod.data.Podcast
 import com.migspod.data.PodcastRepository
 import com.migspod.player.PlayerController
+import com.migspod.ui.components.DownloadProgressRing
 import com.migspod.ui.components.LeftToRight
 import com.migspod.ui.components.LinkifiedText
+import com.migspod.ui.cancelDownload
 import com.migspod.ui.deleteDownload
 import com.migspod.ui.formatFullDate
 import com.migspod.ui.startDownload
@@ -96,6 +97,7 @@ fun EpisodeDetailContent(
     var podcast by remember { mutableStateOf<Podcast?>(null) }
     val downloadingIds by repository.downloadingIds.collectAsStateWithLifecycle()
     val isDownloading = episodeId in downloadingIds
+    val downloadProgress by repository.downloadProgress.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(episode?.podcastFeedUrl) {
@@ -212,13 +214,12 @@ fun EpisodeDetailContent(
                 }
             } else if (isDownloading) {
                 OutlinedButton(
-                    onClick = {},
-                    enabled = false,
+                    onClick = { cancelDownload(repository, ep.id) },
                     modifier = Modifier.fillMaxWidth(),
                 ) {
-                    CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
-                    Spacer(Modifier.width(4.dp))
-                    Text(stringResource(R.string.episode_downloading))
+                    DownloadProgressRing(downloadProgress[ep.id], Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(stringResource(R.string.action_cancel_download))
                 }
             } else if (ep.audioUrl.isNotEmpty()) {
                 OutlinedButton(

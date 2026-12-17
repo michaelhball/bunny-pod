@@ -13,6 +13,7 @@
     <string name="action_pause">Jeda</string>
     <string name="action_download">Muat turun</string>
     <string name="action_delete_download">Padam muat turun</string>
+    <string name="action_cancel_download">Batalkan muat turun</string>
     <string name="action_mark_played">Tandakan sebagai dimainkan</string>
     <string name="action_mark_unplayed">Tandakan sebagai belum dimainkan</string>
     <string name="action_unsubscribe">Berhenti melanggan</string>

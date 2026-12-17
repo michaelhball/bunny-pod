@@ -13,6 +13,7 @@
     <string name="action_pause">مکث</string>
     <string name="action_download">بارگیری</string>
     <string name="action_delete_download">حذف بارگیری</string>
+    <string name="action_cancel_download">لغو بارگیری</string>
     <string name="action_mark_played">علامت‌گذاری به‌عنوان پخش‌شده</string>
     <string name="action_mark_unplayed">علامت‌گذاری به‌عنوان پخش‌نشده</string>
     <string name="action_unsubscribe">حذف اشتراک</string>

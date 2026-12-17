@@ -55,6 +55,7 @@ import com.migspod.player.PlaybackState
 import com.migspod.player.PlayerController
 import com.migspod.ui.components.LeftToRight
 import com.migspod.ui.components.LinkifiedText
+import com.migspod.ui.cancelDownload
 import com.migspod.ui.deleteDownload
 import com.migspod.ui.formatDayAndYear
 import com.migspod.ui.formatDuration
@@ -321,6 +322,15 @@ private fun EpisodeRow(
                         onClick = {
                             menuOpen = false
                             onDownload()
+                        },
+                    )
+                }
+                if (episode.downloadPath == null && isDownloading) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.action_cancel_download)) },
+                        onClick = {
+                            menuOpen = false
+                            cancelDownload(repository, episode.id)
                         },
                     )
                 }

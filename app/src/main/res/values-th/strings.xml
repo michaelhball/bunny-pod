@@ -13,6 +13,7 @@
     <string name="action_pause">หยุดชั่วคราว</string>
     <string name="action_download">ดาวน์โหลด</string>
     <string name="action_delete_download">ลบรายการที่ดาวน์โหลด</string>
+    <string name="action_cancel_download">ยกเลิกการดาวน์โหลด</string>
     <string name="action_mark_played">ทำเครื่องหมายว่าฟังแล้ว</string>
     <string name="action_mark_unplayed">ทำเครื่องหมายว่ายังไม่ได้ฟัง</string>
     <string name="action_unsubscribe">เลิกติดตาม</string>

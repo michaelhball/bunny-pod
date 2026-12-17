@@ -13,6 +13,7 @@
     <string name="action_pause">Пауза</string>
     <string name="action_download">Изтегляне</string>
     <string name="action_delete_download">Изтриване на изтегления епизод</string>
+    <string name="action_cancel_download">Отказ от изтеглянето</string>
     <string name="action_mark_played">Отбелязване като изслушан</string>
     <string name="action_mark_unplayed">Отбелязване като неизслушан</string>
     <string name="action_unsubscribe">Отписване</string>

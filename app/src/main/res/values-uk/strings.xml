@@ -13,6 +13,7 @@
     <string name="action_pause">Пауза</string>
     <string name="action_download">Завантажити</string>
     <string name="action_delete_download">Видалити завантаження</string>
+    <string name="action_cancel_download">Скасувати завантаження</string>
     <string name="action_mark_played">Позначити як прослуханий</string>
     <string name="action_mark_unplayed">Позначити як непрослуханий</string>
     <string name="action_unsubscribe">Відписатися</string>

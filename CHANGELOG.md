@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 35 languages besides English: the app shows in the phone's language. On Android 13 and later, the system's app settings can set a language for bunnypod alone. The languages are Arabic, Bulgarian, Catalan, Chinese (Simplified and Traditional), Croatian, Czech, Danish, Dutch, Finnish, French, German, Greek, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Malay, Norwegian, Persian, Polish, Portuguese, Romanian, Russian, Serbian, Slovak, Spanish, Swedish, Thai, Turkish, Ukrainian and Vietnamese
 - Right-to-left layout for Arabic, Hebrew and Persian; the seek bar, the skip buttons and the progress bars keep running left to right
 - The episode sheet has a "Mark played" / "Mark unplayed" button, so an episode can be marked from the New tab, Downloads and Now Playing; the choice was only in the ⋮ menu on a podcast's page
+- A running download shows a ring that fills as the audio arrives; the ring spins while the download waits for a connection or when the server does not state the audio's length
+- A download can be cancelled: tap the ring on the New tab, "Cancel download" on the episode sheet, or "Cancel download" in the ⋮ menu on a podcast's page. Cancelling deletes the bytes received so far
 
 ### Changed
 - Dates follow the phone's language and region: a phone set to British English shows "10 Nov 2026" where a phone set to US English shows "Nov 10, 2026"

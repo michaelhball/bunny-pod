@@ -13,6 +13,7 @@
     <string name="action_pause">Pauză</string>
     <string name="action_download">Descărcați</string>
     <string name="action_delete_download">Ștergeți descărcarea</string>
+    <string name="action_cancel_download">Anulați descărcarea</string>
     <string name="action_mark_played">Marcați ca redat</string>
     <string name="action_mark_unplayed">Marcați ca neredat</string>
     <string name="action_unsubscribe">Dezabonați-vă</string>

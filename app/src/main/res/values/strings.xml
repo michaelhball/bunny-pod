@@ -14,6 +14,7 @@
     <string name="action_pause">Pause</string>
     <string name="action_download">Download</string>
     <string name="action_delete_download">Delete download</string>
+    <string name="action_cancel_download">Cancel download</string>
     <string name="action_mark_played">Mark played</string>
     <string name="action_mark_unplayed">Mark unplayed</string>
     <string name="action_unsubscribe">Unsubscribe</string>

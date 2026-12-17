@@ -20,6 +20,13 @@ fun startDownload(episodeId: String) {
     DownloadWorker.enqueue(app, episodeId)
 }
 
+/** Stops the episode's download and deletes the bytes received so far. */
+fun cancelDownload(repository: PodcastRepository, episodeId: String) {
+    val app = BunnypodApp.instance
+    DownloadWorker.cancel(app, episodeId)
+    app.appScope.launch { repository.discardPartialDownload(episodeId) }
+}
+
 fun deleteDownload(repository: PodcastRepository, episodeId: String) {
     // Stop first: the file is about to be removed out from under the player.
     PlayerController.stopIfCurrent(episodeId)

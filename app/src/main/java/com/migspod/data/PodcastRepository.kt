@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
@@ -167,10 +168,18 @@ class PodcastRepository(
     private val downloadLock = Any()
     private val transferringIds = HashSet<String>()
     private var queuedIds: Set<String> = emptySet()
+    private val discardOnRelease = HashSet<String>()
     private val _downloadingIds = MutableStateFlow<Set<String>>(emptySet())
+    private val _downloadProgress = MutableStateFlow<Map<String, Float>>(emptyMap())
 
     /** Episodes with a download waiting to run or in flight, shared by every screen. */
     val downloadingIds: StateFlow<Set<String>> = _downloadingIds.asStateFlow()
+
+    /**
+     * Fraction (0 to 1) of each episode's audio received so far. An episode is absent
+     * until its server has stated the audio's length.
+     */
+    val downloadProgress: StateFlow<Map<String, Float>> = _downloadProgress.asStateFlow()
 
     /** Replaces the set of episodes whose download is waiting to run or to be retried. */
     fun setQueuedDownloads(episodeIds: Set<String>) = synchronized(downloadLock) {
@@ -185,6 +194,14 @@ class PodcastRepository(
     private fun releaseTransfer(episodeId: String) = synchronized(downloadLock) {
         transferringIds.remove(episodeId)
         _downloadingIds.value = transferringIds + queuedIds
+        if (discardOnRelease.remove(episodeId)) deletePartialFiles(episodeId)
+    }
+
+    private fun deletePartialFiles(episodeId: String) {
+        val destFile = downloadFileFor(episodeId)
+        File(destFile.path + PART_SUFFIX).delete()
+        File(destFile.path + VALIDATOR_SUFFIX).delete()
+        _downloadProgress.update { it - episodeId }
     }
 
     /**
@@ -204,9 +221,12 @@ class PodcastRepository(
             if (episode.audioUrl.isEmpty()) throw UserFacingException(R.string.error_episode_no_audio)
 
             downloadsDir.mkdirs()
-            fetchAudio(episode.audioUrl, partFile, validatorFile)
+            fetchAudio(episode.audioUrl, partFile, validatorFile) { fraction ->
+                _downloadProgress.update { it + (episodeId to fraction) }
+            }
             if (!partFile.renameTo(destFile)) throw UserFacingException(R.string.error_download_save)
             validatorFile.delete()
+            _downloadProgress.update { it - episodeId }
             if (episodeDao.updateDownloadPath(episodeId, destFile.absolutePath) == 0) {
                 destFile.delete() // podcast was unsubscribed mid-download
             }
@@ -214,10 +234,7 @@ class PodcastRepository(
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            if (!e.isTransient()) {
-                partFile.delete()
-                validatorFile.delete()
-            }
+            if (!e.isTransient()) synchronized(downloadLock) { deletePartialFiles(episodeId) }
             Result.failure(e)
         } finally {
             releaseTransfer(episodeId)
@@ -227,11 +244,12 @@ class PodcastRepository(
     /** Bytes of the episode's audio kept from an unfinished download. */
     fun partialDownloadBytes(episodeId: String): Long = File(downloadFileFor(episodeId).path + PART_SUFFIX).length()
 
-    /** Deletes what an unfinished download of the episode left behind. */
-    fun discardPartialDownload(episodeId: String) {
-        val destFile = downloadFileFor(episodeId)
-        File(destFile.path + PART_SUFFIX).delete()
-        File(destFile.path + VALIDATOR_SUFFIX).delete()
+    /**
+     * Deletes what an unfinished download of the episode left behind. While a transfer
+     * of the episode is still writing, the deletion waits for that transfer to stop.
+     */
+    fun discardPartialDownload(episodeId: String) = synchronized(downloadLock) {
+        if (episodeId in transferringIds) discardOnRelease.add(episodeId) else deletePartialFiles(episodeId)
     }
 
     /**
@@ -240,7 +258,12 @@ class PodcastRepository(
      * asks the server for the remaining bytes only, on condition that the audio still
      * matches that value. Starts from the first byte in every other case.
      */
-    private suspend fun fetchAudio(url: String, partFile: File, validatorFile: File): Unit = coroutineScope {
+    private suspend fun fetchAudio(
+        url: String,
+        partFile: File,
+        validatorFile: File,
+        onProgress: (Float) -> Unit,
+    ): Unit = coroutineScope {
         val validator = if (validatorFile.exists()) validatorFile.readText() else ""
         val offset = if (validator.isNotEmpty()) partFile.length() else 0L
         val request = Request.Builder().url(url)
@@ -274,7 +297,19 @@ class PodcastRepository(
                     val etag = resp.header("ETag")?.takeUnless { it.startsWith("W/") }
                     validatorFile.writeText(etag ?: resp.header("Last-Modified").orEmpty())
                 }
-                val received = if (resumed) offset else 0L
+                var received = if (resumed) offset else 0L
+                val total = body.contentLength().let { if (it > 0) received + it else 0L }
+                // Reports each whole percent once, so a screen redraws at most 100 times per download.
+                var reportedPercent = -1
+                fun reportProgress() {
+                    if (total <= 0) return
+                    val percent = (received * 100 / total).toInt().coerceAtMost(100)
+                    if (percent != reportedPercent) {
+                        reportedPercent = percent
+                        onProgress(percent / 100f)
+                    }
+                }
+                reportProgress()
                 FileOutputStream(partFile, resumed).use { output ->
                     CappedInputStream(body.byteStream(), maxDownloadBytes - received, R.string.error_download_too_large)
                         .use { input ->
@@ -284,6 +319,8 @@ class PodcastRepository(
                                 val read = input.read(buffer)
                                 if (read < 0) break
                                 output.write(buffer, 0, read)
+                                received += read
+                                reportProgress()
                             }
                         }
                 }
@@ -297,7 +334,7 @@ class PodcastRepository(
         if (startOver) {
             partFile.delete()
             validatorFile.delete()
-            fetchAudio(url, partFile, validatorFile)
+            fetchAudio(url, partFile, validatorFile, onProgress)
         }
     }
 

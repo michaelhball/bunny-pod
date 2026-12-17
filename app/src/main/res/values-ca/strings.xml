@@ -13,6 +13,7 @@
     <string name="action_pause">Posa en pausa</string>
     <string name="action_download">Baixa</string>
     <string name="action_delete_download">Suprimeix la baixada</string>
+    <string name="action_cancel_download">Cancel·la la baixada</string>
     <string name="action_mark_played">Marca com a escoltat</string>
     <string name="action_mark_unplayed">Marca com a no escoltat</string>
     <string name="action_unsubscribe">Anul·la la subscripció</string>

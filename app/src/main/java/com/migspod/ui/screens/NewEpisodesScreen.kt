@@ -18,7 +18,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Download
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -53,6 +52,8 @@ import com.migspod.data.PodcastRepository
 import com.migspod.ui.components.LeftToRight
 import com.migspod.ui.formatDay
 import com.migspod.ui.formatDuration
+import com.migspod.ui.cancelDownload
+import com.migspod.ui.components.CancelDownloadButton
 import com.migspod.ui.startDownload
 import kotlinx.coroutines.launch
 import java.time.Instant
@@ -90,6 +91,7 @@ fun NewEpisodesScreen(
     val sections = remember(episodes) { episodes.groupBy { episodeAge(it.publishedDate) } }
     var isRefreshing by remember { mutableStateOf(false) }
     val downloadingIds by repository.downloadingIds.collectAsStateWithLifecycle()
+    val downloadProgress by repository.downloadProgress.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
 
     // Cache podcast metadata for display — single batch query
@@ -159,8 +161,10 @@ fun NewEpisodesScreen(
                                 podcastTitle = podcast?.title ?: "",
                                 podcastArtworkUrl = podcast?.artworkUrl ?: "",
                                 isDownloading = episode.id in downloadingIds,
+                                downloadProgress = downloadProgress[episode.id],
                                 onClick = { onEpisodeClick(episode.id) },
                                 onDownload = { startDownload(episode.id) },
+                                onCancelDownload = { cancelDownload(repository, episode.id) },
                             )
                         }
                     }
@@ -176,8 +180,10 @@ private fun NewEpisodeRow(
     podcastTitle: String,
     podcastArtworkUrl: String,
     isDownloading: Boolean,
+    downloadProgress: Float?,
     onClick: () -> Unit,
     onDownload: () -> Unit,
+    onCancelDownload: () -> Unit,
 ) {
 
     Row(
@@ -262,10 +268,7 @@ private fun NewEpisodeRow(
                 modifier = Modifier.size(20.dp),
             )
         } else if (isDownloading) {
-            CircularProgressIndicator(
-                modifier = Modifier.size(20.dp),
-                strokeWidth = 2.dp,
-            )
+            CancelDownloadButton(progress = downloadProgress, onCancel = onCancelDownload)
         } else {
             IconButton(onClick = onDownload) {
                 Icon(

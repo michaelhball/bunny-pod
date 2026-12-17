@@ -13,6 +13,7 @@
     <string name="action_pause">一時停止</string>
     <string name="action_download">ダウンロード</string>
     <string name="action_delete_download">ダウンロードを削除</string>
+    <string name="action_cancel_download">ダウンロードをキャンセル</string>
     <string name="action_mark_played">再生済みにする</string>
     <string name="action_mark_unplayed">未再生にする</string>
     <string name="action_unsubscribe">登録解除</string>

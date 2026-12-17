@@ -13,6 +13,7 @@
     <string name="action_pause">Паузирај</string>
     <string name="action_download">Преузми</string>
     <string name="action_delete_download">Избриши преузимање</string>
+    <string name="action_cancel_download">Откажи преузимање</string>
     <string name="action_mark_played">Означи као преслушано</string>
     <string name="action_mark_unplayed">Означи као непреслушано</string>
     <string name="action_unsubscribe">Укини претплату</string>

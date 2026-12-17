@@ -13,6 +13,7 @@
     <string name="action_pause">Παύση</string>
     <string name="action_download">Λήψη</string>
     <string name="action_delete_download">Διαγραφή λήψης</string>
+    <string name="action_cancel_download">Ακύρωση λήψης</string>
     <string name="action_mark_played">Σήμανση ως ακουσμένου</string>
     <string name="action_mark_unplayed">Σήμανση ως μη ακουσμένου</string>
     <string name="action_unsubscribe">Κατάργηση εγγραφής</string>

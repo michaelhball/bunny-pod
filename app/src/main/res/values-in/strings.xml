@@ -13,6 +13,7 @@
     <string name="action_pause">Jeda</string>
     <string name="action_download">Download</string>
     <string name="action_delete_download">Hapus download</string>
+    <string name="action_cancel_download">Batalkan download</string>
     <string name="action_mark_played">Tandai sudah diputar</string>
     <string name="action_mark_unplayed">Tandai belum diputar</string>
     <string name="action_unsubscribe">Berhenti berlangganan</string>

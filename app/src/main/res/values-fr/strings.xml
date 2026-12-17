@@ -13,6 +13,7 @@
     <string name="action_pause">Mettre en pause</string>
     <string name="action_download">Télécharger</string>
     <string name="action_delete_download">Supprimer le téléchargement</string>
+    <string name="action_cancel_download">Annuler le téléchargement</string>
     <string name="action_mark_played">Marquer comme lu</string>
     <string name="action_mark_unplayed">Marquer comme non lu</string>
     <string name="action_unsubscribe">Se désabonner</string>

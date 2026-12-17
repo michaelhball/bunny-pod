@@ -13,6 +13,7 @@
     <string name="action_pause">Keskeytä</string>
     <string name="action_download">Lataa</string>
     <string name="action_delete_download">Poista lataus</string>
+    <string name="action_cancel_download">Peruuta lataus</string>
     <string name="action_mark_played">Merkitse kuunnelluksi</string>
     <string name="action_mark_unplayed">Merkitse kuuntelemattomaksi</string>
     <string name="action_unsubscribe">Lopeta tilaus</string>

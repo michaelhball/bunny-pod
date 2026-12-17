@@ -13,6 +13,7 @@
     <string name="action_pause">Tạm dừng</string>
     <string name="action_download">Tải xuống</string>
     <string name="action_delete_download">Xoá bản tải xuống</string>
+    <string name="action_cancel_download">Huỷ tải xuống</string>
     <string name="action_mark_played">Đánh dấu là đã nghe</string>
     <string name="action_mark_unplayed">Đánh dấu là chưa nghe</string>
     <string name="action_unsubscribe">Bỏ theo dõi</string>

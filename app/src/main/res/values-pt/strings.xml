@@ -13,6 +13,7 @@
     <string name="action_pause">Pausar</string>
     <string name="action_download">Baixar</string>
     <string name="action_delete_download">Excluir download</string>
+    <string name="action_cancel_download">Cancelar download</string>
     <string name="action_mark_played">Marcar como reproduzido</string>
     <string name="action_mark_unplayed">Marcar como não reproduzido</string>
     <string name="action_unsubscribe">Remover inscrição</string>

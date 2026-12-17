@@ -13,6 +13,7 @@
     <string name="action_pause">रोकें</string>
     <string name="action_download">डाउनलोड करें</string>
     <string name="action_delete_download">डाउनलोड मिटाएं</string>
+    <string name="action_cancel_download">डाउनलोड रद्द करें</string>
     <string name="action_mark_played">“सुना गया” के तौर पर मार्क करें</string>
     <string name="action_mark_unplayed">“नहीं सुना गया” के तौर पर मार्क करें</string>
     <string name="action_unsubscribe">अनसब्सक्राइब करें</string>

@@ -13,6 +13,7 @@
     <string name="action_pause">暫停</string>
     <string name="action_download">下載</string>
     <string name="action_delete_download">刪除下載項目</string>
+    <string name="action_cancel_download">取消下載</string>
     <string name="action_mark_played">標示為已播放</string>
     <string name="action_mark_unplayed">標示為未播放</string>
     <string name="action_unsubscribe">退訂</string>

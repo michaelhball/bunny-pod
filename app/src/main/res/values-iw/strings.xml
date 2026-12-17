@@ -13,6 +13,7 @@
     <string name="action_pause">השהיה</string>
     <string name="action_download">הורדה</string>
     <string name="action_delete_download">מחיקת ההורדה</string>
+    <string name="action_cancel_download">ביטול ההורדה</string>
     <string name="action_mark_played">סימון כ״הושמע״</string>
     <string name="action_mark_unplayed">סימון כ״לא הושמע״</string>
     <string name="action_unsubscribe">הסרת ההרשמה</string>

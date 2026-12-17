@@ -13,6 +13,7 @@
     <string name="action_pause">Wstrzymaj</string>
     <string name="action_download">Pobierz</string>
     <string name="action_delete_download">Usuń pobrany odcinek</string>
+    <string name="action_cancel_download">Anuluj pobieranie</string>
     <string name="action_mark_played">Oznacz jako odtworzony</string>
     <string name="action_mark_unplayed">Oznacz jako nieodtworzony</string>
     <string name="action_unsubscribe">Usuń subskrypcję</string>
