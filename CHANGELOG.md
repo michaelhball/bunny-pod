@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-12-17
+
 ### Added
 - 35 languages besides English: the app shows in the phone's language. On Android 13 and later, the system's app settings can set a language for bunnypod alone. The languages are Arabic, Bulgarian, Catalan, Chinese (Simplified and Traditional), Croatian, Czech, Danish, Dutch, Finnish, French, German, Greek, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Malay, Norwegian, Persian, Polish, Portuguese, Romanian, Russian, Serbian, Slovak, Spanish, Swedish, Thai, Turkish, Ukrainian and Vietnamese
 - Right-to-left layout for Arabic, Hebrew and Persian; the seek bar, the skip buttons and the progress bars keep running left to right
